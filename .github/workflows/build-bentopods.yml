@@ -1,0 +1,37 @@
+name: Build BentoPods test APK (FOSS debug)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/build-bentopods.yml'
+      - 'app/build.gradle.kts'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Assemble FOSS debug APK
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd #v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Set up Java, the Android SDK and Gradle
+        uses: d4rken-org/.github/actions/android-setup@76913f2f622f7c0f2e6fc020ee9aaf455753b29b
+        with:
+          java-version: '17'
+
+      - name: Build FOSS debug APK
+        run: ./gradlew app:assembleFossDebug
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bentopods-foss-debug
+          path: app/build/outputs/apk/foss/debug/*.apk
+          if-no-files-found: error
