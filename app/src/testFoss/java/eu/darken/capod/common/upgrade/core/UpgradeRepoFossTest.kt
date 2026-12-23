@@ -90,7 +90,8 @@ class UpgradeRepoFossTest : BaseTest() {
                 repo.upgradeInfo.first().apply {
                     // Type and message: a bare non-null check would also pass on a swallow-and-wrap.
                     error.shouldBeInstanceOf<IOException>().message shouldBe "cache broken"
-                    isPro shouldBe false
+                    // BentoPods fork: Pro is unconditional, even when the cache read fails.
+                    isPro shouldBe true
                     // The UI must be able to render this: an unsettled error is an endless spinner.
                     isSettled shouldBe true
                 }
@@ -116,7 +117,7 @@ class UpgradeRepoFossTest : BaseTest() {
         }
     }
 
-    @Test fun `a stored unlock record beats an earlier free read when a later read fails`(): Unit = runBlocking {
+    @Test fun `Pro stays on from the first read and survives a later cache failure`(): Unit = runBlocking {
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         try {
             val repo = createRepo(
@@ -130,7 +131,8 @@ class UpgradeRepoFossTest : BaseTest() {
 
             withTimeout(10_000) {
                 val infos = repo.upgradeInfo.take(2).toList()
-                infos[0].isPro shouldBe false
+                // BentoPods fork: no record is needed, the first read is already Pro.
+                infos[0].isPro shouldBe true
                 infos[1].apply {
                     isPro shouldBe true
                     error.shouldBeInstanceOf<IOException>()
