@@ -15,6 +15,7 @@ android {
 
     defaultConfig {
         namespace = projectConfig.packageName
+        applicationId = "com.mohamedbastawy.bentopods"
 
         minSdk = projectConfig.minSdk
         targetSdk = projectConfig.targetSdk
