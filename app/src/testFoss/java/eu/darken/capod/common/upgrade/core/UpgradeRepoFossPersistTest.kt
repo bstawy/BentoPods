@@ -167,10 +167,14 @@ class UpgradeRepoFossPersistTest : BaseTest() {
     }
 
     @Test
-    fun `no supporter record is free`() = runTest {
+    fun `no supporter record is still unlocked`() = runTest {
         val harness = buildHarness("no_record")
 
         harness.cache.hasUpgradeRecord() shouldBe false
-        harness.repo.upgradeInfo.first().isPro shouldBe false
+        // BentoPods fork: every feature is unlocked, no supporter record needed.
+        harness.repo.upgradeInfo.first().apply {
+            isPro shouldBe true
+            upgradedAt shouldBe null
+        }
     }
 }
