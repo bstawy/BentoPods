@@ -1,78 +1,41 @@
-<img src="https://github.com/d4rken-org/capod/raw/main/.assets/banner.png" width="400" alt="CAPod banner">
+# BentoPods
 
-# Companion App for AirPods (CAPod)
+A companion app that adds AirPods-specific features to Android:
 
-[![GitHub release (latest SemVer including pre-releases)](https://img.shields.io/github/v/release/d4rken-org/capod?include_prereleases)](https://github.com/d4rken-org/capod/releases/latest)
-[![RB Status](https://shields.rbtlog.dev/simple/eu.darken.capod)](https://shields.rbtlog.dev/eu.darken.capod)
-[![Code tests & eval](https://github.com/d4rken-org/capod/actions/workflows/code-checks.yml/badge.svg)](https://github.com/d4rken-org/capod/actions/workflows/code-checks.yml)
-[![Crowdin](https://badges.crowdin.net/capod/localized.svg)](https://crowdin.com/project/capod)
-[![Github Downloads](https://img.shields.io/github/downloads/d4rken-org/capod/total.svg?label=GitHub%20Downloads&logo=github)](https://github.com/d4rken-org/capod#download)
-[![Google Play Downloads](https://img.shields.io/endpoint?color=green&logo=google-play&logoColor=green&url=https%3A%2F%2Fplay.cuzi.workers.dev%2Fplay%3Fi%3Deu.darken.capod%26l%3DGoogle%2520Play%26m%3D%24totalinstalls)](https://github.com/d4rken-org/capod#download)
+* Battery level for pods & case, with charging status
+* Ear detection with automatic play/pause
+* Automatically connect phone & AirPods
+* Popup when the case is opened or the device connects
+* Home-screen widgets
+* Theme customization and device controls (noise modes, stem actions)
 
-A companion app that adds support for AirPod specific features to Android:
+**Every feature is unlocked.** BentoPods has no ads, no tracking and no
+in-app purchases.
 
-* Battery level for pods & cases.
-* Charging status for pods & case.
-* Additional infos about connection, microphone & case.
-* Can receive and show all nearby devices.
-* Ear detection with automatic play/pause.
-* Automatically connect phone & AirPods.
-* Show popup when case is opened.
-* Widgets
+## About this fork
 
-CAPod is ad-free. Some additional features require an in-app purchase.
+BentoPods is a fork of [CAPod](https://github.com/d4rken-org/capod) by
+Matthias Urhahn / d4rken-org, based on version 5.8.0-rc1. The connectivity
+engine is upstream CAPod's; BentoPods rebrands the app, unlocks the
+Pro/sponsor-gated features for everyone, and is being redesigned with a
+premium, iOS-inspired interface.
 
-See the [supported AirPods and Beats models](https://capod.darken.eu/compatibility) and the
-[user guide](https://capod.darken.eu/setup).
+Upstream credit and licensing: see [NOTICE.md](NOTICE.md). The code is
+licensed under the GNU General Public License v3.0 (see LICENSE). CAPod
+icons, logos and marketing assets are not covered by that license and are
+not used here; BentoPods uses its own name and icon.
 
-## Download
+3D model credit: "AirPods 4" by Falah3D (@3dFalah) on Sketchfab, licensed
+under Creative Commons Attribution (CC BY):
+https://sketchfab.com/3d-models/airpods-4-e44730974131402eb496352cab19c82e
 
-| Source                                                                       | Status                                                                                                                                                                                                                                                         |
-|------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Google Play](https://play.google.com/store/apps/details?id=eu.darken.capod) | [![https://play.google.com/store/apps/details?id=eu.darken.capod](https://img.shields.io/endpoint?color=green&logo=google-play&logoColor=green&url=https%3A%2F%2Fplay.cuzi.workers.dev%2Fplay%3Fi%3Deu.darken.capod%26l%3DGoogle%2520Play%26m%3D%24version)](https://play.google.com/store/apps/details?id=eu.darken.capod) |
-| [Google Play Beta](https://play.google.com/apps/testing/eu.darken.capod)     | [![https://play.google.com/apps/testing/eu.darken.capod](https://img.shields.io/badge/Google%20Play-Beta-yellowgreen?style=flat&logo=google-play)](https://play.google.com/apps/testing/eu.darken.capod)                                                                                                           |                                                                                                                  |
-| [Github (Release)](https://github.com/d4rken-org/capod/releases)             | ![https://github.com/d4rken-org/capod/releases](https://img.shields.io/github/v/release/d4rken-org/capod?display_name=release&logo=github&label=GitHub%20(Release)) ![](https://img.shields.io/github/downloads/d4rken-org/capod/latest/total?label=%20)                                                   |
-| [Github (Pre-Release)](https://github.com/d4rken-org/capod/releases)         | ![https://github.com/d4rken-org/capod/releases](https://img.shields.io/github/v/release/d4rken-org/capod?include_prereleases&display_name=release&logo=github&label=GitHub%20(Pre-Release)) ![](https://img.shields.io/github/downloads-pre/d4rken-org/capod/latest/total?label=%20)                       |
-| [F-Droid](https://f-droid.org/en/packages/eu.darken.capod/)                  | [![https://f-droid.org/en/packages/eu.darken.capod/](https://img.shields.io/f-droid/v/eu.darken.capod)](https://f-droid.org/en/packages/eu.darken.capod/)                                                                                                                                                      |
-| [F-Droid (IzzyOnDroid)](https://apt.izzysoft.de/packages/eu.darken.capod/)   | [![https://apt.izzysoft.de/packages/eu.darken.capod/](https://img.shields.io/endpoint?url=https://apt.izzysoft.de/fdroid/api/v1/shield/eu.darken.capod)](https://apt.izzysoft.de/packages/eu.darken.capod/)                                                                             |
+## Building
 
-## Support the project
+See [BUILDING-BENTOPODS.md](BUILDING-BENTOPODS.md). Short version:
+`./gradlew :app:assembleFossDebug` (JDK 21), or use the GitHub Actions
+workflow in this repository.
 
-* Buy the CAPod Pro In-App purchase on [Google Play](https://play.google.com/store/apps/details?id=eu.darken.capod)
-* [Sponsor development](https://github.com/sponsors/d4rken) on GitHub
-* Help translate CAPod [on Crowdin](https://crowdin.com/project/capod)
+## Privacy
 
-## Get help
-
-* [User guide & FAQ](https://capod.darken.eu/faq)
-* [Github Issues](https://github.com/d4rken-org/capod/issues)
-* [Discord](https://discord.gg/rrxxng35jq)
-
-## Screenshots
-
-<img src="https://github.com/d4rken-org/capod/raw/main/fastlane/metadata/android/en-US/images/phoneScreenshots/1_dashboard_light.png" width="100"><img src="https://github.com/d4rken-org/capod/raw/main/fastlane/metadata/android/en-US/images/phoneScreenshots/2_dashboard_dark.png" width="100"><img src="https://github.com/d4rken-org/capod/raw/main/fastlane/metadata/android/en-US/images/phoneScreenshots/3_case_popup.png" width="100"><img src="https://github.com/d4rken-org/capod/raw/main/fastlane/metadata/android/en-US/images/phoneScreenshots/4_widget_configuration.png" width="100"><img src="https://github.com/d4rken-org/capod/raw/main/fastlane/metadata/android/en-US/images/phoneScreenshots/5_device_profiles.png" width="100"><img src="https://github.com/d4rken-org/capod/raw/main/fastlane/metadata/android/en-US/images/phoneScreenshots/6_add_profile.png" width="100"><img src="https://github.com/d4rken-org/capod/raw/main/fastlane/metadata/android/en-US/images/phoneScreenshots/7_device_settings_reactions.png" width="100">
-
-## Thanks to
-
-* The [OpenPods](https://github.com/adolfintel/OpenPods) project,
-  specifically [@adolfintel](https://github.com/adolfintel) and [@Electric1447](https://github.com/Electric1447)
-* Martin, Jeremy & Alpuche, Douglas & Bodeman, Kristina & Brown, Lamont & Fenske, Ellis & Foppe, Lucas & Mayberry,
-  Travis & Rye, Erik & Sipes, Brandon & Teplov, Sam. (2019). Handoff All Your Privacy – A Review of Apple’s Bluetooth
-  Low Energy Continuity Protocol. Proceedings on Privacy Enhancing Technologies. 2019. 34-53. 10.2478/popets-2019-0057.
-* Celosia, Guillaume. (2020). Privacy Challenges in Wireless Communications of the Internet of Things.
-* The [MagicPods](https://github.com/steam3d/MagicPods-Windows) project. If you are looking for "CAPod for Windows",
-  check it out.
-* [@kavishdevar](https://github.com/kavishdevar/librepods) and
-  his [LibrePods project](https://github.com/kavishdevar/librepods) for sharing a lot of cool stuff.
-* [Crowdin](https://crowdin.com/) for supporting open-source projects.
-
-## License
-
-CAPod's code is available under a GPL v3 license, this excludes:
-
-* CAPod icons, logos, mascots and marketing materials/assets.
-* CAPod animations and videos.
-* CAPod documentation.
-* Google Play screenshots.
-* Google Play texts & descriptions.
-* Translations.
+See [PRIVACY.md](PRIVACY.md). Short version: no ads, no data collection;
+everything stays on your device.

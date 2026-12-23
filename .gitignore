@@ -42,3 +42,4 @@ vendor/bundle/
 /docs/assets/device-settings.png
 /docs/_data/translation_status.json
 /tooling/docs/__pycache__/
+signing/

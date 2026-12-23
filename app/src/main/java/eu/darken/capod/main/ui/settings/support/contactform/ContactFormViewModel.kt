@@ -190,7 +190,7 @@ class ContactFormViewModel @Inject constructor(
                 .take(8)
                 .joinToString(" ")
 
-            val subject = "[CAPod][$categoryTag] $firstWords"
+            val subject = "[BentoPods][$categoryTag] $firstWords"
 
             val body = buildString {
                 appendLine(currentState.description.trim())

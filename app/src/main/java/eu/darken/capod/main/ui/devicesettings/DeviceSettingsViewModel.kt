@@ -702,11 +702,11 @@ class DeviceSettingsViewModel @Inject constructor(
     }
 
     fun openIssueTracker() {
-        webpageTool.open("https://github.com/d4rken-org/capod/issues")
+        webpageTool.open("https://github.com/bstawy/BentoPods/issues")
     }
 
     fun openAapCompatibilityTracker() {
-        webpageTool.open("https://github.com/d4rken-org/capod/issues/538")
+        webpageTool.open("https://github.com/bstawy/BentoPods/issues")
     }
 
     companion object {

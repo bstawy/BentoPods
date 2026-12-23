@@ -46,15 +46,14 @@ class UpgradeRepoFoss @Inject constructor(
         .flatMapLatest {
             fossCache.upgradeStrict.flow
                 .map { data ->
-                    if (data == null) {
-                        Info()
-                    } else {
-                        Info(
-                            isPro = true,
-                            upgradedAt = data.upgradedAt,
-                            upgradeReason = data.reason,
-                        )
-                    }
+                    // BentoPods fork: every feature is unlocked for everyone, always.
+                    // No sponsor record is required; an existing record only supplies
+                    // the "supporter since" date shown on the status screen.
+                    Info(
+                        isPro = true,
+                        upgradedAt = data?.upgradedAt,
+                        upgradeReason = data?.reason,
+                    )
                 }
                 // Same coroutine as the throw below, so the ordering is guaranteed. Only
                 // successfully mapped elements pass here — catch emissions go straight downstream
@@ -75,8 +74,10 @@ class UpgradeRepoFoss @Inject constructor(
                     // A stored record is the unlock even when it no longer reads, and it beats an
                     // earlier free read (the record may have been written since). Kept, so a later
                     // failure doesn't have to find it again. No record at all is free.
+                    // BentoPods fork: Pro is unconditional, so even a cache read
+                    // failure keeps every feature unlocked.
                     val fallback = lastKnownInfo?.takeIf { it.isPro }
-                        ?: if (hasUpgradeRecord()) Info(isPro = true).also { lastKnownInfo = it } else lastKnownInfo ?: Info()
+                        ?: Info(isPro = true).also { lastKnownInfo = it }
                     emit(fallback.copy(error = e))
                 }
         }
@@ -155,9 +156,9 @@ class UpgradeRepoFoss @Inject constructor(
     }
 
     companion object {
-        private const val STORE_SITE = "https://github.com/d4rken-org/capod/releases"
-        private const val UPGRADE_SITE = "https://github.com/sponsors/d4rken"
-        private const val BETA_SITE = "https://github.com/d4rken-org/capod/releases"
+        private const val STORE_SITE = "https://github.com/bstawy/BentoPods/releases"
+        private const val UPGRADE_SITE = "https://github.com/bstawy/BentoPods"
+        private const val BETA_SITE = "https://github.com/bstawy/BentoPods/releases"
         private val TAG = logTag("Upgrade", "Foss", "Repo")
     }
 }
