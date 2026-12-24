@@ -1,5 +1,6 @@
 package eu.darken.capod.main.ui.devicesettings.components
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,6 +17,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -34,8 +36,8 @@ internal fun <T> SegmentedSettingRow(
     subtitle: String? = null,
 ) {
     Surface(
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.surface,
+        shape = RoundedCornerShape(20.dp),
         modifier = modifier.padding(horizontal = 8.dp, vertical = 4.dp),
     ) {
         Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp)) {
@@ -46,13 +48,29 @@ internal fun <T> SegmentedSettingRow(
                 enabled = enabled,
             )
             Spacer(modifier = Modifier.height(12.dp))
-            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+            // BentoPods: iOS segmented control — gray track, white selected pill.
+            SingleChoiceSegmentedButtonRow(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(11.dp))
+                    .background(MaterialTheme.colorScheme.surfaceVariant)
+                    .padding(2.dp),
+            ) {
                 options.forEachIndexed { index, (label, value) ->
                     SegmentedButton(
                         selected = value == selected,
                         onClick = { if (enabled) onSelected(value) },
                         enabled = enabled,
-                        shape = SegmentedButtonDefaults.itemShape(index, options.size),
+                        shape = RoundedCornerShape(9.dp),
+                        colors = SegmentedButtonDefaults.colors(
+                            activeContainerColor = MaterialTheme.colorScheme.surface,
+                            activeContentColor = MaterialTheme.colorScheme.onSurface,
+                            inactiveContainerColor = androidx.compose.ui.graphics.Color.Transparent,
+                            inactiveContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            activeBorderColor = androidx.compose.ui.graphics.Color.Transparent,
+                            inactiveBorderColor = androidx.compose.ui.graphics.Color.Transparent,
+                        ),
+                        icon = {},
                         label = {
                             Text(
                                 text = label,

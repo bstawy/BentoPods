@@ -5,6 +5,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
+import androidx.compose.ui.graphics.Color
+import eu.darken.capod.common.theming.BentoPalette
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -34,6 +37,17 @@ fun CompactSwitch(
             checked = checked,
             onCheckedChange = null,
             enabled = enabled,
+            // BentoPods: Apple-style switch — green track, white thumb, no outline/icon.
+            colors = SwitchDefaults.colors(
+                checkedThumbColor = Color.White,
+                checkedTrackColor = BentoPalette.Green,
+                checkedBorderColor = Color.Transparent,
+                checkedIconColor = Color.Transparent,
+                uncheckedThumbColor = Color.White,
+                uncheckedTrackColor = Color(0xFFE9E9EA),
+                uncheckedBorderColor = Color.Transparent,
+                uncheckedIconColor = Color.Transparent,
+            ),
             modifier = Modifier.scaledLayout(SWITCH_SCALE),
         )
     }

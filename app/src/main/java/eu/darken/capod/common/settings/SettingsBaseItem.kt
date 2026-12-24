@@ -1,5 +1,6 @@
 package eu.darken.capod.common.settings
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -8,9 +9,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.twotone.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -19,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -31,6 +33,7 @@ import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import eu.darken.capod.common.compose.BentoIcons
 import eu.darken.capod.common.compose.Preview2
 import eu.darken.capod.common.compose.PreviewWrapper
 import kotlin.math.roundToInt
@@ -79,7 +82,7 @@ fun SettingsBaseItem(
         val contentAlpha = if (enabled) 1f else DISABLED_ALPHA
         val hasIcon = icon != null || iconPainter != null
         val tint = if (iconTinted) {
-            MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = contentAlpha)
+            MaterialTheme.colorScheme.primary.copy(alpha = contentAlpha)
         } else {
             Color.Unspecified
         }
@@ -88,21 +91,22 @@ fun SettingsBaseItem(
         val firstLineCenter = remember { IntArray(1) }
         Row {
             val centered = Modifier.alignBy { it.measuredHeight / 2 }
-            val iconModifier = centered.testTag(SettingsItemTags.ICON).size(iconSize)
-            if (icon != null) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    modifier = iconModifier,
-                    tint = tint,
-                )
-            } else if (iconPainter != null) {
-                Icon(
-                    painter = iconPainter,
-                    contentDescription = null,
-                    modifier = iconModifier,
-                    tint = tint,
-                )
+            // BentoPods: iOS-style tinted icon tile.
+            if (hasIcon) {
+                Box(
+                    modifier = centered
+                        .size(32.dp)
+                        .clip(RoundedCornerShape(9.dp))
+                        .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = contentAlpha)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    val iconModifier = Modifier.testTag(SettingsItemTags.ICON).size(19.dp)
+                    if (icon != null) {
+                        Icon(imageVector = icon, contentDescription = null, modifier = iconModifier, tint = tint)
+                    } else if (iconPainter != null) {
+                        Icon(painter = iconPainter, contentDescription = null, modifier = iconModifier, tint = tint)
+                    }
+                }
             }
 
             Row(
@@ -159,7 +163,7 @@ fun SettingsBaseItem(
         }
 
         if (value != null) {
-            val valueColor = MaterialTheme.colorScheme.primary.copy(alpha = contentAlpha)
+            val valueColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = contentAlpha)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -177,7 +181,7 @@ fun SettingsBaseItem(
                 )
                 if (showValueArrow && enabled && !requiresUpgrade) {
                     Icon(
-                        imageVector = Icons.Filled.ArrowDropDown,
+                        imageVector = BentoIcons.ChevronRight,
                         contentDescription = null,
                         tint = valueColor,
                         modifier = Modifier

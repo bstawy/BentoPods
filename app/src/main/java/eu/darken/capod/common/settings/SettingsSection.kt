@@ -2,6 +2,7 @@ package eu.darken.capod.common.settings
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -20,10 +21,12 @@ fun SettingsSection(
     title: String? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    // BentoPods: iOS grouped inset list — white card, hairline border, generous radius.
     Surface(
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        shape = RoundedCornerShape(16.dp),
-        modifier = modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+        color = MaterialTheme.colorScheme.surface,
+        shape = RoundedCornerShape(24.dp),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        modifier = modifier.padding(horizontal = 16.dp, vertical = 6.dp),
     ) {
         Column {
             if (title != null) {

@@ -105,6 +105,18 @@ object BentoIcons {
         }
     }
 
+    val ChevronLeft: ImageVector by lazy {
+        lucideIcon("bento-chevron-left") {
+            moveTo(15f, 5f); lineTo(8f, 12f); lineTo(15f, 19f)
+        }
+    }
+
+    val ChevronRight: ImageVector by lazy {
+        lucideIcon("bento-chevron-right") {
+            moveTo(9f, 5f); lineTo(16f, 12f); lineTo(9f, 19f)
+        }
+    }
+
     val Bluetooth: ImageVector by lazy {
         lucideIcon("bento-bluetooth") {
             moveTo(7f, 7f)

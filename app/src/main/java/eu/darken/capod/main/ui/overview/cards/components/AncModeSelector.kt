@@ -118,7 +118,7 @@ fun AncModeSelector(
     }
 
     val accent = MaterialTheme.colorScheme.primary
-    val activeContent = if (isPending) accent else MaterialTheme.colorScheme.onPrimary
+    val activeContent = if (isPending) accent else MaterialTheme.colorScheme.onSurface
     val idleContent = MaterialTheme.colorScheme.onSurfaceVariant
 
     Surface(
@@ -126,9 +126,8 @@ fun AncModeSelector(
             .fillMaxWidth()
             .then(if (enabled) Modifier else Modifier.alpha(0.5f)),
         shape = TrackShape,
-        // Same tonal step as the battery panel above it, so the two read as siblings and the thumb
-        // is the only thing in the card competing with the gauges for attention.
-        tonalElevation = 4.dp,
+        // BentoPods: iOS segmented track (gray) with a white selected pill.
+        color = MaterialTheme.colorScheme.surfaceVariant,
     ) {
         BoxWithConstraints(
             modifier = Modifier
@@ -159,7 +158,7 @@ fun AncModeSelector(
                     .fillMaxHeight()
                     .alpha(thumbAlpha)
                     .clip(ThumbShape)
-                    .background(if (isPending) accent.copy(alpha = pendingFill) else accent)
+                    .background(if (isPending) accent.copy(alpha = pendingFill) else MaterialTheme.colorScheme.surface)
                     .then(if (isPending) Modifier.border(1.5.dp, accent, ThumbShape) else Modifier),
             )
 
