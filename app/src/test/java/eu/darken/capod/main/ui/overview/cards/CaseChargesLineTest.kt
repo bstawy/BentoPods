@@ -2,7 +2,10 @@ package eu.darken.capod.main.ui.overview.cards
 
 import android.content.Context
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
@@ -15,6 +18,7 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -49,6 +53,9 @@ class CaseChargesLineTest : BaseComposeRobolectricTest() {
     ) {
         composeRule.setContent {
             PreviewWrapper {
+                // The redesigned card (3D hero + rings) is taller than the default
+                // Robolectric viewport; on device it lives in the scrollable Home list.
+                Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 wrapper {
                     DualPodsCard(
                         device = device,
@@ -56,8 +63,13 @@ class CaseChargesLineTest : BaseComposeRobolectricTest() {
                         now = MOCK_NOW,
                     )
                 }
+                }
             }
         }
+    }
+
+    private fun assertLineDisplayed(text: String) {
+        composeRule.onNodeWithText(text).performScrollTo().assertIsDisplayed()
     }
 
     private fun assertAdequacy(line: String, expected: Int) {
@@ -71,7 +83,7 @@ class CaseChargesLineTest : BaseComposeRobolectricTest() {
         setCard(device(case = 0.60f))
 
         // 4.0 x 0.60 = 2.4
-        composeRule.onNodeWithText(charges(2)).assertIsDisplayed()
+        assertLineDisplayed(charges(2))
     }
 
     @Test
@@ -123,7 +135,7 @@ class CaseChargesLineTest : BaseComposeRobolectricTest() {
     fun `an empty case says so instead of counting`() {
         setCard(device(case = 0f))
 
-        composeRule.onNodeWithText(context.getString(R.string.battery_case_charges_empty)).assertIsDisplayed()
+        assertLineDisplayed(context.getString(R.string.battery_case_charges_empty))
         composeRule.onAllNodesWithText(context.getString(R.string.battery_case_charges_less_than_one))
             .assertCountEquals(0)
     }
@@ -144,8 +156,8 @@ class CaseChargesLineTest : BaseComposeRobolectricTest() {
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) { card() }
         }
 
-        composeRule.onNodeWithText(charges(2)).assertIsDisplayed()
-        composeRule.onNodeWithText("60%").assertIsDisplayed()
+        assertLineDisplayed(charges(2))
+        assertLineDisplayed("60%")
     }
 
     @Test
@@ -154,8 +166,8 @@ class CaseChargesLineTest : BaseComposeRobolectricTest() {
             Box(modifier = Modifier.width(240.dp)) { card() }
         }
 
-        composeRule.onNodeWithText(charges(2)).assertIsDisplayed()
-        composeRule.onNodeWithText("60%").assertIsDisplayed()
+        assertLineDisplayed(charges(2))
+        assertLineDisplayed("60%")
     }
 
     @Test
@@ -164,7 +176,7 @@ class CaseChargesLineTest : BaseComposeRobolectricTest() {
             CompositionLocalProvider(LocalDensity provides Density(density = 1f, fontScale = 2f)) { card() }
         }
 
-        composeRule.onNodeWithText(charges(2)).assertIsDisplayed()
-        composeRule.onNodeWithText("60%").assertIsDisplayed()
+        assertLineDisplayed(charges(2))
+        assertLineDisplayed("60%")
     }
 }
