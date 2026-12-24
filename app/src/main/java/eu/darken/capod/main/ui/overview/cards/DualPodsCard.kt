@@ -63,7 +63,7 @@ import eu.darken.capod.main.ui.overview.cards.components.SignalIndicator
 import eu.darken.capod.main.ui.overview.cards.components.StatusChip
 import eu.darken.capod.main.ui.overview.cards.components.StatusChipRow
 import eu.darken.capod.main.ui.overview.cards.components.GlyphKind
-import eu.darken.capod.main.ui.overview.cards.components.PodsHero
+import eu.darken.capod.main.ui.overview.cards.components.Pods3DHero
 import eu.darken.capod.main.ui.overview.cards.components.RingGlyph
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.ui.text.font.FontWeight
@@ -260,10 +260,13 @@ private fun ColumnScope.DualPodsCardExpanded(
     Spacer(modifier = Modifier.height(16.dp))
 
     // Hero: animated case + buds driven by live lid / in-ear state
-    PodsHero(
+    Pods3DHero(
         lidState = device.caseLidState,
         leftInEar = device.isLeftInEar,
         rightInEar = device.isRightInEar,
+        leftCharging = device.isLeftPodCharging == true,
+        rightCharging = device.isRightPodCharging == true,
+        caseCharging = device.isCaseCharging == true,
         isLive = device.isLive,
     )
 
