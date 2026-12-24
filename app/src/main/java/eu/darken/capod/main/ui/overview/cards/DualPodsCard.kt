@@ -52,7 +52,6 @@ import androidx.compose.ui.unit.dp
 import eu.darken.capod.R
 import eu.darken.capod.monitor.core.visibleAncModes
 import eu.darken.capod.main.ui.overview.cards.components.AncModeSelector
-import eu.darken.capod.main.ui.overview.cards.components.BatteryCapsule
 import eu.darken.capod.main.ui.overview.cards.components.CompanionLinkBanner
 import eu.darken.capod.main.ui.overview.cards.components.CompactBatterySummary
 import eu.darken.capod.main.ui.overview.cards.components.batteryTierState
@@ -63,6 +62,12 @@ import eu.darken.capod.main.ui.overview.cards.components.MissingPairedDeviceBann
 import eu.darken.capod.main.ui.overview.cards.components.SignalIndicator
 import eu.darken.capod.main.ui.overview.cards.components.StatusChip
 import eu.darken.capod.main.ui.overview.cards.components.StatusChipRow
+import eu.darken.capod.main.ui.overview.cards.components.GlyphKind
+import eu.darken.capod.main.ui.overview.cards.components.PodsHero
+import eu.darken.capod.main.ui.overview.cards.components.RingGlyph
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import eu.darken.capod.common.SystemTimeSource
 import eu.darken.capod.common.compose.Preview2
 import eu.darken.capod.common.compose.PreviewWrapper
@@ -113,9 +118,13 @@ fun DualPodsCard(
     ElevatedCard(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(8.dp),
-        shape = RoundedCornerShape(16.dp),
-        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp),
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        shape = RoundedCornerShape(24.dp),
+        colors = CardDefaults.elevatedCardColors(
+            containerColor = MaterialTheme.colorScheme.surface,
+        ),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 0.dp),
     ) {
         Column(
             modifier = Modifier
@@ -150,7 +159,7 @@ fun DualPodsCard(
                     ) {
                         Text(
                             text = device.label ?: "?",
-                            style = MaterialTheme.typography.titleMedium,
+                            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f, fill = false),
@@ -250,60 +259,77 @@ private fun ColumnScope.DualPodsCardExpanded(
     val context = LocalContext.current
     Spacer(modifier = Modifier.height(16.dp))
 
-    // Circular battery gauges side by side
-    Surface(
+    // Hero: animated case + buds driven by live lid / in-ear state
+    PodsHero(
+        lidState = device.caseLidState,
+        leftInEar = device.isLeftInEar,
+        rightInEar = device.isRightInEar,
+        isLive = device.isLive,
+    )
+
+    // Battery rings: 3D-style glyphs instead of Left/Right/Case labels
+    Row(
         modifier = Modifier
             .fillMaxWidth()
             .then(if (!device.isLive) Modifier.alpha(0.7f) else Modifier),
-        shape = RoundedCornerShape(12.dp),
-        tonalElevation = 4.dp,
+        horizontalArrangement = Arrangement.SpaceEvenly,
     ) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceEvenly,
-            ) {
-                PodGauge(
-                    iconRes = device.leftPodIcon,
-                    batteryPercent = device.batteryLeft,
-                    chargingState = device.leftPodChargingState
-                        ?: device.isLeftPodCharging?.let { if (it) AapPodState.ChargingState.CHARGING else null },
-                    isInEar = device.isLeftInEar ?: false,
-                    showEarDetection = device.hasEarDetection && device.hasDualPods,
-                    isMicrophone = device.isLeftPodMicrophone ?: false,
-                    showMicrophone = device.hasDualMicrophone,
-                    modifier = Modifier.weight(1f),
-                    timeRemaining = batteryEstimate?.left?.let { formatBatteryDurationShort(context, it.minutesRemaining) },
-                    untilCharged = batteryEstimate?.left?.minutesUntilCharged?.let { formatBatteryDurationShort(context, it) },
-                )
+        PodGauge(
+            glyph = GlyphKind.LEFT_BUD,
+            batteryPercent = device.batteryLeft,
+            chargingState = device.leftPodChargingState
+                ?: device.isLeftPodCharging?.let { if (it) AapPodState.ChargingState.CHARGING else null },
+            isInEar = device.isLeftInEar ?: false,
+            showEarDetection = device.hasEarDetection && device.hasDualPods,
+            isMicrophone = device.isLeftPodMicrophone ?: false,
+            showMicrophone = device.hasDualMicrophone,
+            modifier = Modifier.weight(1f),
+            timeRemaining = batteryEstimate?.left?.let { formatBatteryDurationShort(context, it.minutesRemaining) },
+            untilCharged = batteryEstimate?.left?.minutesUntilCharged?.let { formatBatteryDurationShort(context, it) },
+        )
 
-                PodGauge(
-                    iconRes = device.rightPodIcon,
-                    batteryPercent = device.batteryRight,
-                    chargingState = device.rightPodChargingState
-                        ?: device.isRightPodCharging?.let { if (it) AapPodState.ChargingState.CHARGING else null },
-                    isInEar = device.isRightInEar ?: false,
-                    showEarDetection = device.hasEarDetection && device.hasDualPods,
-                    isMicrophone = device.isRightPodMicrophone ?: false,
-                    showMicrophone = device.hasDualMicrophone,
-                    modifier = Modifier.weight(1f),
-                    timeRemaining = batteryEstimate?.right?.let { formatBatteryDurationShort(context, it.minutesRemaining) },
-                    untilCharged = batteryEstimate?.right?.minutesUntilCharged?.let { formatBatteryDurationShort(context, it) },
-                )
-            }
+        PodGauge(
+            glyph = GlyphKind.RIGHT_BUD,
+            batteryPercent = device.batteryRight,
+            chargingState = device.rightPodChargingState
+                ?: device.isRightPodCharging?.let { if (it) AapPodState.ChargingState.CHARGING else null },
+            isInEar = device.isRightInEar ?: false,
+            showEarDetection = device.hasEarDetection && device.hasDualPods,
+            isMicrophone = device.isRightPodMicrophone ?: false,
+            showMicrophone = device.hasDualMicrophone,
+            modifier = Modifier.weight(1f),
+            timeRemaining = batteryEstimate?.right?.let { formatBatteryDurationShort(context, it.minutesRemaining) },
+            untilCharged = batteryEstimate?.right?.minutesUntilCharged?.let { formatBatteryDurationShort(context, it) },
+        )
 
-            // Case row
-            if (device.hasCase) {
-                HorizontalDivider(
-                    modifier = Modifier.padding(vertical = 8.dp),
-                    color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f),
-                )
-
-                CaseRow(device = device)
-            }
+        if (device.hasCase) {
+            PodGauge(
+                glyph = GlyphKind.CASE,
+                batteryPercent = device.batteryCase,
+                chargingState = device.caseChargingState
+                    ?: device.isCaseCharging?.let { if (it) AapPodState.ChargingState.CHARGING else null },
+                isInEar = false,
+                showEarDetection = false,
+                isMicrophone = false,
+                showMicrophone = false,
+                modifier = Modifier.weight(1f),
+                extraChip = when (device.caseLidState) {
+                    LidState.OPEN -> stringResource(R.string.pods_case_status_open_label)
+                    LidState.CLOSED -> stringResource(R.string.pods_case_status_closed_label)
+                    else -> null
+                },
+            )
         }
+    }
+
+    val charges = if (device.hasCase) {
+        caseCharges(device.model.caseSpec, device.batteryCaseReading)
+    } else {
+        null
+    }
+    if (charges != null) {
+        Spacer(modifier = Modifier.height(8.dp))
+        CaseChargesLine(charges = charges)
     }
 
     // Cached battery indicator
@@ -343,7 +369,7 @@ private fun ColumnScope.DualPodsCardExpanded(
 
 @Composable
 private fun PodGauge(
-    iconRes: Int,
+    glyph: GlyphKind,
     batteryPercent: Float,
     chargingState: AapPodState.ChargingState?,
     isInEar: Boolean,
@@ -353,6 +379,7 @@ private fun PodGauge(
     modifier: Modifier = Modifier,
     timeRemaining: String? = null,
     untilCharged: String? = null,
+    extraChip: String? = null,
 ) {
     val context = LocalContext.current
     val tier = batteryTier(batteryPercent)
@@ -372,15 +399,15 @@ private fun PodGauge(
         // Ring with icon inside
         Box(
             contentAlignment = Alignment.Center,
-            modifier = Modifier.size(68.dp),
+            modifier = Modifier.size(86.dp),
         ) {
             // Track ring
             CircularProgressIndicator(
                 progress = { 1f },
-                modifier = Modifier.size(68.dp),
-                color = MaterialTheme.colorScheme.surfaceVariant,
-                strokeWidth = 6.dp,
-                trackColor = MaterialTheme.colorScheme.surfaceVariant,
+                modifier = Modifier.size(86.dp),
+                color = MaterialTheme.colorScheme.outline,
+                strokeWidth = 7.dp,
+                trackColor = MaterialTheme.colorScheme.outline,
                 strokeCap = StrokeCap.Round,
             )
 
@@ -388,19 +415,18 @@ private fun PodGauge(
             if (isKnown) {
                 CircularProgressIndicator(
                     progress = { animatedProgress },
-                    modifier = Modifier.size(68.dp),
+                    modifier = Modifier.size(86.dp),
                     color = ringColor,
-                    strokeWidth = 6.dp,
-                    trackColor = MaterialTheme.colorScheme.surfaceVariant,
+                    strokeWidth = 7.dp,
+                    trackColor = MaterialTheme.colorScheme.outline,
                     strokeCap = StrokeCap.Round,
                 )
             }
 
-            // Pod icon
-            Image(
-                painter = painterResource(iconRes),
-                contentDescription = null,
-                modifier = Modifier.size(36.dp),
+            // 3D-style glyph instead of a Left/Right/Case text label
+            RingGlyph(
+                kind = glyph,
+                modifier = Modifier.size(44.dp),
             )
         }
 
@@ -410,7 +436,7 @@ private fun PodGauge(
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
                 text = formatBatteryPercent(context, batteryPercent),
-                style = MaterialTheme.typography.titleMedium,
+                style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold, fontSize = 20.sp),
                 color = tier.textColorOrNull() ?: if (isKnown) {
                     MaterialTheme.colorScheme.onSurface
                 } else {
@@ -443,84 +469,11 @@ private fun PodGauge(
             microphoneLabel = stringResource(R.string.pods_microphone_label),
             chargingDetail = untilCharged,
         )
-    }
-}
-
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun CaseRow(
-    device: PodDevice,
-) {
-    val context = LocalContext.current
-    val tier = batteryTier(device.batteryCase)
-    val charges = caseCharges(device.model.caseSpec, device.batteryCaseReading)
-
-    Column(modifier = Modifier.fillMaxWidth()) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier
-                .fillMaxWidth()
-                .batteryTierState(tier),
-        ) {
-            Image(
-                painter = painterResource(device.caseIcon),
-                contentDescription = null,
-                modifier = Modifier.size(28.dp),
-            )
-
-            Spacer(modifier = Modifier.width(8.dp))
-
-            Text(
-                text = formatBatteryPercent(context, device.batteryCase),
-                style = MaterialTheme.typography.bodyMedium,
-                color = tier.textColorOrNull() ?: LocalContentColor.current,
-                modifier = Modifier.padding(end = 8.dp),
-            )
-
-            BatteryCapsule(
-                percent = device.batteryCase,
-                modifier = Modifier
-                    .weight(1f)
-                    .height(8.dp),
-            )
-
-            Spacer(modifier = Modifier.width(8.dp))
-
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                when (val caseState = device.caseChargingState
-                    ?: device.isCaseCharging?.let { if (it) AapPodState.ChargingState.CHARGING else null }) {
-                    AapPodState.ChargingState.CHARGING_OPTIMIZED -> StatusChip(
-                        icon = Icons.TwoTone.BatteryChargingFull,
-                        label = stringResource(R.string.pods_charging_optimized_label),
-                    )
-                    AapPodState.ChargingState.CHARGING -> StatusChip(
-                        icon = Icons.TwoTone.BatteryChargingFull,
-                        label = stringResource(R.string.pods_charging_label),
-                    )
-                    else -> Unit
-                }
-
-                val lidState = device.caseLidState
-                if (lidState == LidState.OPEN || lidState == LidState.CLOSED) {
-                    StatusChip(
-                        icon = Icons.TwoTone.GridView,
-                        label = when (lidState) {
-                            LidState.OPEN -> stringResource(R.string.pods_case_status_open_label)
-                            LidState.CLOSED -> stringResource(R.string.pods_case_status_closed_label)
-                            else -> ""
-                        },
-                    )
-                }
-            }
-        }
-
-        if (charges != null) {
-            CaseChargesLine(
-                charges = charges,
-                modifier = Modifier.padding(top = 2.dp),
+        if (extraChip != null) {
+            Spacer(modifier = Modifier.height(4.dp))
+            StatusChip(
+                icon = Icons.TwoTone.GridView,
+                label = extraChip,
             )
         }
     }

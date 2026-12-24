@@ -699,4 +699,10 @@
 
     <string name="general_navigate_up_action">Navigate up</string>
     <string name="general_progress_loading">Loading</string>
+    <string name="nav_home_label">Home</string>
+    <string name="nav_device_label">Device</string>
+    <string name="nav_widget_label">Widget</string>
+    <string name="nav_home_title">AirPods</string>
+    <string name="nav_home_connected">● Connected</string>
+    <string name="nav_home_not_connected">Not connected</string>
 </resources>

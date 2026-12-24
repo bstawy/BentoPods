@@ -28,6 +28,12 @@ fun CapodTheme(
         when {
             dynamicColors && darkTheme -> dynamicDarkColorScheme(context)
             dynamicColors && !darkTheme -> dynamicLightColorScheme(context)
+            // BentoPods default: Apple palette (mockups v3). Other user-picked
+            // colors/styles keep their existing schemes.
+            state.style == ThemeStyle.DEFAULT && state.color == ThemeColor.BLUE && darkTheme ->
+                bentoDarkColorScheme()
+            state.style == ThemeStyle.DEFAULT && state.color == ThemeColor.BLUE ->
+                bentoLightColorScheme()
             darkTheme -> ThemeColorProvider.getDarkColorScheme(state.color, state.style)
             else -> ThemeColorProvider.getLightColorScheme(state.color, state.style)
         }
@@ -38,6 +44,7 @@ fun CapodTheme(
     ) {
         MaterialTheme(
             colorScheme = colorScheme,
+            shapes = BentoShapes,
             content = content,
         )
     }

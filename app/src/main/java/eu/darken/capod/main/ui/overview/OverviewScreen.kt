@@ -28,6 +28,16 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.foundation.layout.Column
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import eu.darken.capod.common.compose.BentoIcons
+import eu.darken.capod.common.theming.BentoPalette
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -270,10 +280,81 @@ fun OverviewScreen(
     onReviewDismiss: () -> Unit = {},
 ) {
     Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
+        bottomBar = {
+            NavigationBar(
+                containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
+                tonalElevation = 0.dp,
+            ) {
+                val navColors = NavigationBarItemDefaults.colors(
+                    selectedIconColor = BentoPalette.Blue,
+                    selectedTextColor = BentoPalette.Blue,
+                    unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    indicatorColor = Color.Transparent,
+                )
+                NavigationBarItem(
+                    selected = true,
+                    onClick = {},
+                    icon = { Icon(BentoIcons.Home, contentDescription = null) },
+                    label = { Text(stringResource(R.string.nav_home_label)) },
+                    colors = navColors,
+                )
+                NavigationBarItem(
+                    selected = false,
+                    onClick = {
+                        val first = state.visibleProfiledDevices.firstOrNull()
+                        if (first != null) onDeviceSettings(first) else onManageDevices()
+                    },
+                    icon = { Icon(BentoIcons.Headphones, contentDescription = null) },
+                    label = { Text(stringResource(R.string.nav_device_label)) },
+                    colors = navColors,
+                )
+                NavigationBarItem(
+                    selected = false,
+                    // Widget screen arrives in its own redesign step; settings
+                    // holds widget options until then.
+                    onClick = onSettings,
+                    icon = { Icon(BentoIcons.LayoutGrid, contentDescription = null) },
+                    label = { Text(stringResource(R.string.nav_widget_label)) },
+                    colors = navColors,
+                )
+                NavigationBarItem(
+                    selected = false,
+                    onClick = onSettings,
+                    icon = { Icon(BentoIcons.SlidersHorizontal, contentDescription = null) },
+                    label = { Text(stringResource(R.string.settings_general_label)) },
+                    colors = navColors,
+                )
+            }
+        },
         topBar = {
             TopAppBar(
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.background,
+                ),
                 title = {
-                    ToolbarTitle(upgradeInfo = state.upgradeInfo)
+                    Column {
+                        Text(
+                            text = stringResource(R.string.nav_home_title),
+                            style = MaterialTheme.typography.headlineLarge.copy(
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 32.sp,
+                            ),
+                        )
+                        val anyLive = state.visibleProfiledDevices.any { it.isLive }
+                        Text(
+                            text = stringResource(
+                                if (anyLive) R.string.nav_home_connected else R.string.nav_home_not_connected
+                            ),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = if (anyLive) {
+                                BentoPalette.Green
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            },
+                        )
+                    }
                 },
                 actions = {
                     // Bluetooth status icon
@@ -281,11 +362,7 @@ fun OverviewScreen(
                     if (btState != OverviewViewModel.BluetoothIconState.HIDDEN) {
                         IconButton(onClick = onBluetoothSettings) {
                             Icon(
-                                imageVector = when (btState) {
-                                    OverviewViewModel.BluetoothIconState.CONNECTED -> Icons.TwoTone.BluetoothAudio
-                                    OverviewViewModel.BluetoothIconState.NEARBY -> Icons.TwoTone.Sensors
-                                    else -> Icons.TwoTone.Bluetooth
-                                },
+                                imageVector = BentoIcons.Bluetooth,
                                 contentDescription = stringResource(
                                     when (btState) {
                                         OverviewViewModel.BluetoothIconState.DISABLED -> R.string.overview_bluetooth_disabled_icon_cd
@@ -325,14 +402,14 @@ fun OverviewScreen(
 
                     IconButton(onClick = onManageDevices) {
                         Icon(
-                            imageVector = Icons.TwoTone.DevicesOther,
+                            imageVector = BentoIcons.Headphones,
                             contentDescription = stringResource(R.string.settings_devices_label),
                         )
                     }
 
                     IconButton(onClick = onSettings) {
                         Icon(
-                            imageVector = Icons.TwoTone.Settings,
+                            imageVector = BentoIcons.SlidersHorizontal,
                             contentDescription = stringResource(R.string.settings_general_label),
                         )
                     }
@@ -343,7 +420,7 @@ fun OverviewScreen(
     ) { innerPadding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = innerPadding + PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+            contentPadding = innerPadding + PaddingValues(horizontal = 0.dp, vertical = 4.dp),
         ) {
             // 1. Permission cards
             items(
@@ -679,23 +756,5 @@ private fun OverviewScreenMonitoringOffPreview() = PreviewWrapper {
         onSettings = {},
         onUpgrade = {},
         onToggleUnmatched = {},
-    )
-}
-
-@Composable
-private fun ToolbarTitle(upgradeInfo: UpgradeRepo.Info) {
-    // The tier word and its wording come from the flavor's own resources, so the title no longer
-    // needs a per-type string lookup — only the tint still differs between the two.
-    val highlight = when (upgradeInfo.type) {
-        UpgradeRepo.Type.FOSS -> colorResource(R.color.brand_secondary)
-        UpgradeRepo.Type.GPLAY -> colorResource(R.color.brand_tertiary)
-    }
-
-    Text(
-        text = brandTitle(
-            includeQualifier = upgradeInfo.isPro,
-            highlightQualifier = upgradeInfo.isPro,
-            highlightColor = highlight,
-        ),
     )
 }
