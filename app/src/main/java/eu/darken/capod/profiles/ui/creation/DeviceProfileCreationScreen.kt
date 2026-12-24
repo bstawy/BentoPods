@@ -5,6 +5,7 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -484,10 +485,11 @@ private fun DeviceInfoCard(
                 label = { Text(text = stringResource(R.string.profiles_model_label)) },
                 leadingIcon = selectedModel?.let {
                     {
-                        Icon(
+                        // Image, not Icon: Icon tints the illustration to a flat silhouette
+                        Image(
                             painter = painterResource(it.iconRes),
                             contentDescription = null,
-                            modifier = Modifier.size(20.dp),
+                            modifier = Modifier.size(28.dp),
                         )
                     }
                 },
@@ -504,10 +506,10 @@ private fun DeviceInfoCard(
                     DropdownMenuItem(
                         text = {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(
+                                Image(
                                     painter = painterResource(model.iconRes),
                                     contentDescription = null,
-                                    modifier = Modifier.size(24.dp),
+                                    modifier = Modifier.size(36.dp),
                                 )
                                 Spacer(modifier = Modifier.width(12.dp))
                                 Text(text = model.label)

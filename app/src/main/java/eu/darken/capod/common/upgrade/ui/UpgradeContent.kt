@@ -322,9 +322,9 @@ internal fun UpgradeMascot(
     happy: Boolean = true,
 ) {
     Image(
-        // capod has no mascot; splash_graphic2 stands in for it. The happy/grumpy split stays in
+        // The app's own AirPods illustration stands in as mascot. The happy/grumpy split stays in
         // the tags so the mood is still expressed to tests and future artwork.
-        painter = painterResource(R.drawable.splash_graphic2),
+        painter = painterResource(R.drawable.device_airpods_gen4anc_both),
         contentDescription = null,
         modifier = modifier
             .size(size)

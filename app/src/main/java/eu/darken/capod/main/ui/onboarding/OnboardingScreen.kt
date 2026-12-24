@@ -58,9 +58,9 @@ fun OnboardingScreen(
             Spacer(modifier = Modifier.height(48.dp))
 
             Image(
-                painter = painterResource(R.drawable.splash_graphic2),
+                painter = painterResource(R.drawable.device_airpods_gen4anc_both),
                 contentDescription = null,
-                modifier = Modifier.size(96.dp),
+                modifier = Modifier.size(144.dp),
             )
 
             Spacer(modifier = Modifier.height(16.dp))

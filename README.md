@@ -25,9 +25,6 @@ licensed under the GNU General Public License v3.0 (see LICENSE). CAPod
 icons, logos and marketing assets are not covered by that license and are
 not used here; BentoPods uses its own name and icon.
 
-3D model credit: "AirPods 4" by Falah3D (@3dFalah) on Sketchfab, licensed
-under Creative Commons Attribution (CC BY):
-https://sketchfab.com/3d-models/airpods-4-e44730974131402eb496352cab19c82e
 
 ## Building
 

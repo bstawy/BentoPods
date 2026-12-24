@@ -62,9 +62,8 @@ import eu.darken.capod.main.ui.overview.cards.components.MissingPairedDeviceBann
 import eu.darken.capod.main.ui.overview.cards.components.SignalIndicator
 import eu.darken.capod.main.ui.overview.cards.components.StatusChip
 import eu.darken.capod.main.ui.overview.cards.components.StatusChipRow
-import eu.darken.capod.main.ui.overview.cards.components.GlyphKind
-import eu.darken.capod.main.ui.overview.cards.components.Pods3DHero
-import eu.darken.capod.main.ui.overview.cards.components.RingGlyph
+import eu.darken.capod.main.ui.overview.cards.components.PodsIllustrationHero
+import eu.darken.capod.main.ui.overview.cards.components.RingIllustration
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
@@ -258,18 +257,17 @@ private fun ColumnScope.DualPodsCardExpanded(
     val context = LocalContext.current
     Spacer(modifier = Modifier.height(16.dp))
 
-    // Hero: animated case + buds driven by live lid / in-ear state
-    Pods3DHero(
-        lidState = device.caseLidState,
-        leftInEar = device.isLeftInEar,
-        rightInEar = device.isRightInEar,
-        leftCharging = device.isLeftPodCharging == true,
-        rightCharging = device.isRightPodCharging == true,
-        caseCharging = device.isCaseCharging == true,
+    // Hero: the app's own per-model illustrations, same artwork as the case-open popup
+    PodsIllustrationHero(
+        leftPodIcon = device.leftPodIcon,
+        caseIcon = if (device.hasCase) device.caseIcon else null,
+        rightPodIcon = device.rightPodIcon,
         isLive = device.isLive,
     )
 
-    // Battery rings: 3D-style glyphs instead of Left/Right/Case labels
+    Spacer(modifier = Modifier.height(16.dp))
+
+    // Battery rings: bud/case illustrations instead of Left/Right/Case labels
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -277,7 +275,7 @@ private fun ColumnScope.DualPodsCardExpanded(
         horizontalArrangement = Arrangement.SpaceEvenly,
     ) {
         PodGauge(
-            glyph = GlyphKind.LEFT_BUD,
+            iconRes = device.leftPodIcon,
             batteryPercent = device.batteryLeft,
             chargingState = device.leftPodChargingState
                 ?: device.isLeftPodCharging?.let { if (it) AapPodState.ChargingState.CHARGING else null },
@@ -291,7 +289,7 @@ private fun ColumnScope.DualPodsCardExpanded(
         )
 
         PodGauge(
-            glyph = GlyphKind.RIGHT_BUD,
+            iconRes = device.rightPodIcon,
             batteryPercent = device.batteryRight,
             chargingState = device.rightPodChargingState
                 ?: device.isRightPodCharging?.let { if (it) AapPodState.ChargingState.CHARGING else null },
@@ -306,7 +304,7 @@ private fun ColumnScope.DualPodsCardExpanded(
 
         if (device.hasCase) {
             PodGauge(
-                glyph = GlyphKind.CASE,
+                iconRes = device.caseIcon,
                 batteryPercent = device.batteryCase,
                 chargingState = device.caseChargingState
                     ?: device.isCaseCharging?.let { if (it) AapPodState.ChargingState.CHARGING else null },
@@ -371,7 +369,7 @@ private fun ColumnScope.DualPodsCardExpanded(
 
 @Composable
 private fun PodGauge(
-    glyph: GlyphKind,
+    iconRes: Int,
     batteryPercent: Float,
     chargingState: AapPodState.ChargingState?,
     isInEar: Boolean,
@@ -425,10 +423,10 @@ private fun PodGauge(
                 )
             }
 
-            // 3D-style glyph instead of a Left/Right/Case text label
-            RingGlyph(
-                kind = glyph,
-                modifier = Modifier.size(44.dp),
+            // Bud/case illustration instead of a Left/Right/Case text label
+            RingIllustration(
+                iconRes = iconRes,
+                modifier = Modifier.size(50.dp),
             )
         }
 
