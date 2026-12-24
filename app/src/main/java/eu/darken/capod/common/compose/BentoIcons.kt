@@ -5,7 +5,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.graphics.vector.PathData
+import androidx.compose.ui.graphics.vector.PathBuilder
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
@@ -15,7 +15,7 @@ import androidx.compose.ui.unit.dp
  * Hand-authored vectors (no new dependency); swap for the Lucide library
  * later without changing call sites.
  */
-private fun lucideIcon(name: String, block: PathData.() -> Unit): ImageVector =
+private fun lucideIcon(name: String, block: PathBuilder.() -> Unit): ImageVector =
     ImageVector.Builder(
         name = name,
         defaultWidth = 24.dp,
