@@ -7,7 +7,7 @@
     <string name="upgrades_gplay_already_owned_description">Google Play бұл жаңартуды сіздің иеленгеніңізді көрсетеді, бірақ оны қалпына келтіру мүмкін болмады. Сатып алған Google аккаунтын пайдаланып тұрғаныңызға көз жеткізіңіз. Play Store синхрондауы уақыт алуы мүмкін. Қайта іске қосып көріңіз, Google Play кэшін тазалаңыз немесе жай ғана күтіңіз.</string>
     <string name="upgrade_badge_label">Pro</string>
     <string name="upgrade_screen_title_template">%1$s алу</string>
-    <string name="upgrade_preamble">CAPod бір адаммен әзірленеді. Жаңарту қосымша мүмкіндіктерді ашады және қолданбаны қолдауға көмектеседі.</string>
+    <string name="upgrade_preamble">BentoPods бір адаммен әзірленеді. Жаңарту қосымша мүмкіндіктерді ашады және қолданбаны қолдауға көмектеседі.</string>
     <string name="upgrade_screen_subscription_trial_action">Тегін сынақты бастау</string>
     <string name="upgrade_screen_subscription_action">Жыл сайын жазылу</string>
     <string name="upgrade_screen_iap_action">Бір рет сатып алу</string>
@@ -19,9 +19,9 @@
     <string name="upgrade_screen_restore_success_message">Сатып алу қалпына келтірілді.</string>
     <string name="upgrade_screen_restore_status_title">Күй дұрыс емес пе?</string>
     <string name="upgrade_screen_restore_status_body">Мұнда көрсетілмеген жаңартуды сатып алған болсаңыз, сатып алуды қалпына келтіріңіз.</string>
-    <string name="upgrade_screen_owned_hero_title">Сізде CAPod Pro бар!</string>
-    <string name="upgrade_screen_owned_hero_sub_body">Жазылымыңыз арқылы ашылған. CAPod-ты қолдағаныңыз үшін рахмет!</string>
-    <string name="upgrade_screen_owned_hero_iap_body">Бір реттік сатып алу арқылы ашылған. CAPod-ты қолдағаныңыз үшін рахмет!</string>
+    <string name="upgrade_screen_owned_hero_title">Сізде BentoPods Pro бар!</string>
+    <string name="upgrade_screen_owned_hero_sub_body">Жазылымыңыз арқылы ашылған. BentoPods-ты қолдағаныңыз үшін рахмет!</string>
+    <string name="upgrade_screen_owned_hero_iap_body">Бір реттік сатып алу арқылы ашылған. BentoPods-ты қолдағаныңыз үшін рахмет!</string>
     <string name="upgrade_screen_owned_sub_renewing_body">Жазылымыңыз белсенді және автоматты түрде ұзартылады. Төлем Google Play арқылы басқарылады.</string>
     <string name="upgrade_screen_owned_sub_not_renewing_body">Жазылымыңыз белсенді, бірақ автоматты түрде ұзартылмайды. Pro ағымдағы кезең аяқталғанға дейін қол жетімді болады.</string>
     <string name="upgrade_screen_owned_iap_title">Бір реттік сатып алу</string>
@@ -51,11 +51,11 @@
     <string name="upgrade_screen_iap_offer_body">Бір рет төлем, автоматты ұзарту жоқ.</string>
     <string name="upgrade_screen_benefits_title">Жаңарту артықшылықтары</string>
     <string name="upgrade_screen_restore_body">Қалпына келтіру Google Play-ден ағымдағы аккаунт үшін осы қолданбаның сатып алуларын қайта тексеруді сұрайды. Жаңа сатып алуды бастамайды.</string>
-    <string name="upgrade_screen_restore_checked_message">CAPod Google Play-ді тексерді, бірақ Google Play бұл қолданба үшін пайдаланып жатқан аккаунт үшін Pro сатып алуын растай алмады.</string>
+    <string name="upgrade_screen_restore_checked_message">BentoPods Google Play-ді тексерді, бірақ Google Play бұл қолданба үшін пайдаланып жатқан аккаунт үшін Pro сатып алуын растай алмады.</string>
     <string name="upgrade_screen_restore_contact_hint">Әлі шешілмеді ме? Сатып алу жасалған электрондық пошта арқылы қолдау қызметіне хабарласыңыз және Google Play тапсырыс нөмірін қосыңыз.</string>
     <string name="upgrade_screen_contact_support_action">Қолдауға хабарласу</string>
     <string name="settings_upgrade_status_description">Жаңарту және сатып алу күйі.</string>
-    <string name="upgrades_gplay_unavailable_error_description">CAPod Google Play-ге қоса алмайды. Google Play орнатылған және жаңартылған ба? Google аккаунтына кірілген бе? Google Play қолданбасының кэшін тазалап, құрылғыны қайта іске қосып көріңіз.</string>
+    <string name="upgrades_gplay_unavailable_error_description">BentoPods Google Play-ге қоса алмайды. Google Play орнатылған және жаңартылған ба? Google аккаунтына кірілген бе? Google Play қолданбасының кэшін тазалап, құрылғыны қайта іске қосып көріңіз.</string>
     <string name="upgrades_gplay_not_installed_message">Google Play ашылмады. Ол құрылғыда жоқ, өшірілген немесе шектелген болуы мүмкін.</string>
     <string name="upgrades_gplay_internal_error_title">Google Play қатесі</string>
     <string name="upgrades_gplay_internal_error_description">Google Play-дің ішкі қатесі орын алды. Мына әрекеттерді орындап көріңіз:\n\n• Құрылғыны қайта іске қосыңыз\n• Google Play Store кэшін тазалаңыз\n• Кейінірек қайталап көріңіз</string>

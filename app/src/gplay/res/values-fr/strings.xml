@@ -7,7 +7,7 @@
     <string name="upgrades_gplay_already_owned_description">Google Play indique que vous avez déjà acheté cette version payante, mais que votre achat n’a pas pu être rétabli. Assurez-vous d’utiliser le compte Google avec lequel vous avez effectué l’achat. La synchronisation du magasin Google Play peut prendre du temps : essayez de redémarrer votre appareil, de vider le cache de l’appli Google Play ou simplement d’attendre.</string>
     <string name="upgrade_badge_label">Pro</string>
     <string name="upgrade_screen_title_template">Obtenir %1$s</string>
-    <string name="upgrade_preamble">CAPod est développée par une seule personne. Passer à la version Pro déverrouille des fonctions supplémentaires et contribue à la pérennité de l’appli.</string>
+    <string name="upgrade_preamble">BentoPods est développée par une seule personne. Passer à la version Pro déverrouille des fonctions supplémentaires et contribue à la pérennité de l’appli.</string>
     <string name="upgrade_screen_subscription_trial_action">Commencer l’essai gratuit</string>
     <string name="upgrade_screen_subscription_action">S’abonner à l’année</string>
     <string name="upgrade_screen_iap_action">Acheter sans abonnement</string>
@@ -19,9 +19,9 @@
     <string name="upgrade_screen_restore_success_message">Votre achat a été rétabli.</string>
     <string name="upgrade_screen_restore_status_title">L’état de votre achat semble incorrect ?</string>
     <string name="upgrade_screen_restore_status_body">Si vous possédez déjà cette version payante, mais qu’elle n’apparaît pas ici, rétablissez votre achat.</string>
-    <string name="upgrade_screen_owned_hero_title">Vous avez CAPod Pro !</string>
-    <string name="upgrade_screen_owned_hero_sub_body">Votre abonnement vous donne accès à Pro. Merci de soutenir CAPod.</string>
-    <string name="upgrade_screen_owned_hero_iap_body">Votre achat unique vous donne accès à Pro. Merci de soutenir CAPod.</string>
+    <string name="upgrade_screen_owned_hero_title">Vous avez BentoPods Pro !</string>
+    <string name="upgrade_screen_owned_hero_sub_body">Votre abonnement vous donne accès à Pro. Merci de soutenir BentoPods.</string>
+    <string name="upgrade_screen_owned_hero_iap_body">Votre achat unique vous donne accès à Pro. Merci de soutenir BentoPods.</string>
     <string name="upgrade_screen_owned_sub_renewing_body">Votre abonnement est actif et son renouvellement automatique est activé. La facturation est gérée par Google Play.</string>
     <string name="upgrade_screen_owned_sub_not_renewing_body">Votre abonnement est actif, mais son renouvellement automatique est désactivé. La version Pro reste accessible jusqu’à la fin de la période en cours.</string>
     <string name="upgrade_screen_owned_iap_title">Achat unique</string>
@@ -51,11 +51,11 @@
     <string name="upgrade_screen_iap_offer_body">Un paiement unique, pas de renouvellement.</string>
     <string name="upgrade_screen_benefits_title">Avantages de la version Pro</string>
     <string name="upgrade_screen_restore_body">L’option « Rétablir l’achat » demande à Google Play de vérifier de nouveau les achats effectués dans cette appli avec le compte actuel. Elle ne lance aucun nouvel achat.</string>
-    <string name="upgrade_screen_restore_checked_message">CAPod vient d’interroger Google Play, mais aucun achat de la version Pro n’a pu être confirmé pour le compte que Google Play utilise pour cette appli.</string>
+    <string name="upgrade_screen_restore_checked_message">BentoPods vient d’interroger Google Play, mais aucun achat de la version Pro n’a pu être confirmé pour le compte que Google Play utilise pour cette appli.</string>
     <string name="upgrade_screen_restore_contact_hint">Vous rencontrez toujours un problème ? Contactez l’assistance à partir de l’adresse courriel associée à l’achat et indiquez votre numéro de commande Google Play.</string>
     <string name="upgrade_screen_contact_support_action">Contacter l’assistance</string>
     <string name="settings_upgrade_status_description">État de votre accès Pro et de vos achats.</string>
-    <string name="upgrades_gplay_unavailable_error_description">CAPod ne parvient pas à se connecter à Google Play. L’appli Google Play est-elle installée et à jour ? Une session est-elle ouverte sur cet appareil avec votre compte Google ? Essayez de vider le cache de l’appli Google Play et de redémarrer votre appareil.</string>
+    <string name="upgrades_gplay_unavailable_error_description">BentoPods ne parvient pas à se connecter à Google Play. L’appli Google Play est-elle installée et à jour ? Une session est-elle ouverte sur cet appareil avec votre compte Google ? Essayez de vider le cache de l’appli Google Play et de redémarrer votre appareil.</string>
     <string name="upgrades_gplay_not_installed_message">L’ouverture de Google Play a échoué. L’appli est peut-être absente, désactivée ou soumise à des restrictions sur cet appareil.</string>
     <string name="upgrades_gplay_internal_error_title">Erreur de Google Play</string>
     <string name="upgrades_gplay_internal_error_description">Une erreur interne de Google Play est survenue. Essayez les solutions suivantes :\n\n• Redémarrez votre appareil\n• Videz le cache du magasin Google Play\n• Réessayez plus tard</string>
