@@ -72,6 +72,10 @@ android {
         debug {
             isMinifyEnabled = false
             isShrinkResources = false
+            val releaseFossSigning = signingConfigs["releaseFoss"]
+            if (releaseFossSigning.storeFile?.exists() == true) {
+                signingConfig = releaseFossSigning
+            }
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
             proguardFiles(*customProguardRules.toList().toTypedArray())
             proguardFiles("proguard-rules-debug.pro")
