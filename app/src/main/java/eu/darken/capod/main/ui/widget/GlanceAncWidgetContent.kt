@@ -180,14 +180,14 @@ private fun DividerCellIcon(
     }
     Box(
         modifier = bgModifier
-            .size(36.dp)
-            .cornerRadius(18.dp),
+            .size(40.dp)
+            .cornerRadius(20.dp),
         contentAlignment = Alignment.Center,
     ) {
         Image(
             provider = ImageProvider(item.iconRes),
             contentDescription = item.label,
-            modifier = GlanceModifier.size(22.dp),
+            modifier = GlanceModifier.size(24.dp),
             colorFilter = tint,
         )
     }
@@ -301,8 +301,8 @@ private fun AncGridButton(
     Box(
         modifier = bgModifier
             .padding(4.dp)
-            .size(48.dp)
-            .cornerRadius(12.dp)
+            .size(52.dp)
+            .cornerRadius(16.dp)
             .clickable(ancModeAction(item, appWidgetId)),
         contentAlignment = Alignment.Center,
     ) {
@@ -385,7 +385,7 @@ private fun ColumnScope.AncColumnItem(
         modifier = bgModifier
             .fillMaxWidth()
             .defaultWeight()
-            .cornerRadius(12.dp)
+            .cornerRadius(16.dp)
             .clickable(ancModeAction(item, appWidgetId))
             .padding(horizontal = 12.dp, vertical = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -436,7 +436,7 @@ private fun AncLabeledButton(
         Row(
             modifier = bgModifier
                 .fillMaxWidth()
-                .cornerRadius(12.dp)
+                .cornerRadius(16.dp)
                 .clickable(ancModeAction(item, appWidgetId))
                 .padding(horizontal = 12.dp, vertical = 6.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -458,7 +458,7 @@ private fun AncLabeledButton(
         Column(
             modifier = bgModifier
                 .padding(horizontal = 14.dp, vertical = 10.dp)
-                .cornerRadius(14.dp)
+                .cornerRadius(16.dp)
                 .clickable(ancModeAction(item, appWidgetId)),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
@@ -521,7 +521,7 @@ private fun AncWidgetRoot(
         modifier = extraModifier
             .fillMaxSize()
             .background(fixedAncColor(bgColor))
-            .cornerRadius(16.dp)
+            .cornerRadius(24.dp)
             .padding(horizontal = 8.dp, vertical = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalAlignment = Alignment.CenterVertically,
@@ -541,8 +541,8 @@ private fun GlanceAncDeviceLabel(
             text = label,
             style = TextStyle(
                 color = fixedAncColor(textColor),
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Bold,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Medium,
                 textAlign = TextAlign.Center,
             ),
             maxLines = 1,

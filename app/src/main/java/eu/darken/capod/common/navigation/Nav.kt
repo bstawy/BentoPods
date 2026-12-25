@@ -30,6 +30,9 @@ object Nav {
 
         @Serializable
         data class Equalizer(val profileId: String) : Main
+
+        @Serializable
+        data object Widgets : Main
     }
 
     sealed interface Settings : NavigationDestination {

@@ -18,12 +18,14 @@ data class WidgetTheme(
         @ColorInt val presetBg: Int?,
         @ColorInt val presetFg: Int?,
     ) {
+        // BentoPods: Apple palette (BentoPalette). MATERIAL_YOU stays dynamic:
+        // resolved colors follow the system light/dark theme at render time.
         MATERIAL_YOU(null, null),
-        CLASSIC_DARK(0xFF1E1E1E.toInt(), 0xFFFFFFFF.toInt()),
-        CLASSIC_LIGHT(0xFFFFFFFF.toInt(), 0xFF1E1E1E.toInt()),
-        BLUE(0xFF1565C0.toInt(), 0xFFFFFFFF.toInt()),
-        GREEN(0xFF2E7D32.toInt(), 0xFFFFFFFF.toInt()),
-        RED(0xFFC62828.toInt(), 0xFFFFFFFF.toInt()),
+        CLASSIC_DARK(0xFF1C1C1E.toInt(), 0xFFF5F5F7.toInt()),
+        CLASSIC_LIGHT(0xFFFFFFFF.toInt(), 0xFF1D1D1F.toInt()),
+        BLUE(0xFF0071E3.toInt(), 0xFFFFFFFF.toInt()),
+        GREEN(0xFF248A3D.toInt(), 0xFFFFFFFF.toInt()),
+        RED(0xFFFF3B30.toInt(), 0xFFFFFFFF.toInt()),
     }
 
     companion object {
@@ -81,7 +83,19 @@ data class WidgetTheme(
 
         fun matchPreset(theme: WidgetTheme): Preset? = Preset.entries.firstOrNull { preset ->
             preset.presetBg == theme.backgroundColor && preset.presetFg == theme.foregroundColor
-        }
+        } ?: LEGACY_PRESETS.firstOrNull { (_, bg, fg) ->
+            // Widgets configured with the pre-BentoPods preset colors keep
+            // rendering their stored colors; only the selected chip is mapped.
+            bg == theme.backgroundColor && fg == theme.foregroundColor
+        }?.first
+
+        private val LEGACY_PRESETS = listOf(
+            Triple(Preset.CLASSIC_DARK, 0xFF1E1E1E.toInt(), 0xFFFFFFFF.toInt()),
+            Triple(Preset.CLASSIC_LIGHT, 0xFFFFFFFF.toInt(), 0xFF1E1E1E.toInt()),
+            Triple(Preset.BLUE, 0xFF1565C0.toInt(), 0xFFFFFFFF.toInt()),
+            Triple(Preset.GREEN, 0xFF2E7D32.toInt(), 0xFFFFFFFF.toInt()),
+            Triple(Preset.RED, 0xFFC62828.toInt(), 0xFFFFFFFF.toInt()),
+        )
     }
 
 }

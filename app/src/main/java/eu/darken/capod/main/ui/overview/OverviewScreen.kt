@@ -236,6 +236,7 @@ fun OverviewScreenHost(vm: OverviewViewModel = hiltViewModel()) {
         },
         onManageDevices = { vm.goToDeviceManager() },
         onSettings = { vm.goToSettings() },
+        onWidgets = { vm.goToWidgets() },
         onTroubleShooter = { vm.goToTroubleShooter() },
         onUpgrade = { vm.onUpgrade() },
         onToggleUnmatched = { vm.toggleUnmatchedDevices() },
@@ -267,6 +268,7 @@ fun OverviewScreen(
     onBluetoothSettings: () -> Unit,
     onManageDevices: () -> Unit,
     onSettings: () -> Unit,
+    onWidgets: () -> Unit = {},
     onTroubleShooter: () -> Unit = {},
     onUpgrade: () -> Unit,
     onToggleUnmatched: () -> Unit,
@@ -312,9 +314,7 @@ fun OverviewScreen(
                 )
                 NavigationBarItem(
                     selected = false,
-                    // Widget screen arrives in its own redesign step; settings
-                    // holds widget options until then.
-                    onClick = onSettings,
+                    onClick = onWidgets,
                     icon = { Icon(BentoIcons.LayoutGrid, contentDescription = null) },
                     label = { Text(stringResource(R.string.nav_widget_label)) },
                     colors = navColors,

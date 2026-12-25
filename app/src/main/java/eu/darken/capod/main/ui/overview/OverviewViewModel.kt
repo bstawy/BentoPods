@@ -443,6 +443,11 @@ class OverviewViewModel @Inject constructor(
         navTo(Nav.Settings.Index)
     }
 
+    fun goToWidgets() {
+        log(TAG, INFO) { "goToWidgets()" }
+        navTo(Nav.Main.Widgets)
+    }
+
     fun goToTroubleShooter() {
         log(TAG, INFO) { "goToTroubleShooter()" }
         navTo(Nav.Main.TroubleShooter)

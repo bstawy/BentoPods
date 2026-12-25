@@ -59,10 +59,10 @@ private fun GlanceDualPod(
 
     when (state.layout) {
         BatteryLayout.WIDE -> {
-            val textStyle = TextStyle(color = fixedColor(state.resolvedTextColor), fontSize = 12.sp)
+            val textStyle = TextStyle(color = fixedColor(state.resolvedTextColor), fontSize = 13.sp, fontWeight = FontWeight.Medium)
             GlanceWidgetRoot(state.resolvedBgColor, clickModifier) {
                 Row(
-                    modifier = GlanceModifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp),
+                    modifier = GlanceModifier.fillMaxWidth().padding(top = 10.dp, bottom = 6.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -75,7 +75,7 @@ private fun GlanceDualPod(
         }
 
         BatteryLayout.NARROW -> {
-            val textStyle = TextStyle(color = fixedColor(state.resolvedTextColor), fontSize = 12.sp)
+            val textStyle = TextStyle(color = fixedColor(state.resolvedTextColor), fontSize = 13.sp, fontWeight = FontWeight.Medium)
             GlanceWidgetRoot(state.resolvedBgColor, clickModifier) {
                 Column(horizontalAlignment = Alignment.Start) {
                     GlancePodItem(state.leftIcon, state.leftPercent, state.leftCharging, state.leftInEar, textStyle, iconTint, estimate = state.leftEstimate)
@@ -87,7 +87,7 @@ private fun GlanceDualPod(
         }
 
         BatteryLayout.TINY_COLUMN -> {
-            val textStyle = TextStyle(color = fixedColor(state.resolvedTextColor), fontSize = 12.sp)
+            val textStyle = TextStyle(color = fixedColor(state.resolvedTextColor), fontSize = 13.sp, fontWeight = FontWeight.Medium)
             GlanceWidgetRoot(
                 bgColor = state.resolvedBgColor,
                 clickModifier = clickModifier,
@@ -113,7 +113,7 @@ private fun GlanceSinglePod(
 
     when (state.layout) {
         BatteryLayout.WIDE, BatteryLayout.NARROW -> {
-            val textStyle = TextStyle(color = fixedColor(state.resolvedTextColor), fontSize = 12.sp)
+            val textStyle = TextStyle(color = fixedColor(state.resolvedTextColor), fontSize = 13.sp, fontWeight = FontWeight.Medium)
             GlanceWidgetRoot(state.resolvedBgColor, clickModifier) {
                 Row(
                     modifier = GlanceModifier.fillMaxWidth(),
@@ -154,7 +154,7 @@ private fun GlanceSinglePod(
         }
 
         BatteryLayout.TINY_COLUMN -> {
-            val textStyle = TextStyle(color = fixedColor(state.resolvedTextColor), fontSize = 12.sp)
+            val textStyle = TextStyle(color = fixedColor(state.resolvedTextColor), fontSize = 13.sp, fontWeight = FontWeight.Medium)
             GlanceWidgetRoot(
                 bgColor = state.resolvedBgColor,
                 clickModifier = clickModifier,
@@ -199,7 +199,7 @@ private fun GlanceMessage(
                 text = state.secondaryText,
                 style = TextStyle(
                     color = fixedColor(state.resolvedTextColor),
-                    fontSize = 12.sp,
+                    fontSize = 11.sp,
                     textAlign = TextAlign.Center,
                 ),
                 modifier = GlanceModifier.fillMaxWidth(),
@@ -246,7 +246,7 @@ private fun GlanceWidgetRoot(
         modifier = clickModifier
             .fillMaxSize()
             .background(fixedColor(bgColor))
-            .cornerRadius(16.dp)
+            .cornerRadius(24.dp)
             .padding(horizontal = horizontalPadding, vertical = verticalPadding),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalAlignment = Alignment.CenterVertically,
@@ -350,8 +350,8 @@ private fun GlanceDeviceLabel(
             text = label,
             style = TextStyle(
                 color = fixedColor(textColor),
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Bold,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Medium,
                 textAlign = TextAlign.Center,
             ),
         )

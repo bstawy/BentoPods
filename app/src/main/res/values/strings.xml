@@ -705,4 +705,20 @@
     <string name="nav_home_title">AirPods</string>
     <string name="nav_home_connected">● Connected</string>
     <string name="nav_home_not_connected">Not connected</string>
+
+    <!-- Widgets screen (BentoPods) -->
+    <string name="widgets_screen_title">Widget</string>
+    <string name="widgets_screen_subtitle">See your AirPods battery right on your home screen.</string>
+    <plurals name="widgets_screen_placed_count">
+        <item quantity="one">%1$d widget on your home screen</item>
+        <item quantity="other">%1$d widgets on your home screen</item>
+    </plurals>
+    <string name="widgets_screen_placed_none">No widgets on your home screen yet</string>
+    <string name="widgets_screen_add_battery_action">Add battery widget</string>
+    <string name="widgets_screen_add_unsupported">Your launcher doesn\'t support adding widgets from here. Use the steps below instead.</string>
+    <string name="widgets_screen_instructions_title">Add it manually</string>
+    <string name="widgets_screen_instructions_step1">Long-press an empty spot on your home screen.</string>
+    <string name="widgets_screen_instructions_step2">Tap Widgets, then find BentoPods.</string>
+    <string name="widgets_screen_instructions_step3">Drag the battery or noise-control widget where you want it, and resize it to fit.</string>
+    <string name="widgets_screen_configure_note">Tap a placed widget to configure it — choose the device, colors and transparency.</string>
 </resources>

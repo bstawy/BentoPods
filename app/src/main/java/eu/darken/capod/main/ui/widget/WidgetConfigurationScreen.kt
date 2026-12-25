@@ -53,7 +53,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -70,6 +69,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import eu.darken.capod.R
@@ -77,6 +77,8 @@ import eu.darken.capod.common.compose.Preview2
 import eu.darken.capod.common.compose.PreviewWrapper
 import eu.darken.capod.common.compose.preview.MockPodDataProvider
 import eu.darken.capod.common.compose.systemBarsAndCutoutInsets
+import eu.darken.capod.common.settings.CompactSwitch
+import eu.darken.capod.common.settings.SettingsSection
 import eu.darken.capod.pods.core.apple.PodModel
 import eu.darken.capod.profiles.core.DeviceProfile
 
@@ -102,6 +104,7 @@ fun WidgetConfigurationScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
             .imePadding(),
     ) {
         Column(
@@ -113,7 +116,8 @@ fun WidgetConfigurationScreen(
         ) {
             Text(
                 text = stringResource(R.string.widget_config_screen_title),
-                style = MaterialTheme.typography.headlineSmall,
+                style = MaterialTheme.typography.headlineLarge,
+                fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onBackground,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -126,34 +130,27 @@ fun WidgetConfigurationScreen(
                         .fillMaxWidth()
                         .padding(horizontal = screenHPad),
                     colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                        containerColor = MaterialTheme.colorScheme.primaryContainer,
                     ),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(20.dp),
                 ) {
                     Text(
                         text = stringResource(R.string.anc_widget_config_aap_required_hint),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onTertiaryContainer,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
                         modifier = Modifier.padding(16.dp),
                     )
                 }
                 Spacer(modifier = Modifier.height(16.dp))
             }
 
-            // Card A — Select Device
-            Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = screenHPad),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                ),
-                shape = RoundedCornerShape(16.dp),
-            ) {
+            // Card A — Select Device (iOS grouped card)
+            SettingsSection(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(cardPad)) {
                     Text(
                         text = stringResource(R.string.widget_configuration_title),
                         style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.SemiBold,
                     )
                     Text(
                         text = stringResource(R.string.widget_configuration_description),
@@ -177,22 +174,15 @@ fun WidgetConfigurationScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Card B — Appearance
-            Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = screenHPad),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                ),
-                shape = RoundedCornerShape(16.dp),
-            ) {
+            // Card B — Appearance (iOS grouped card)
+            SettingsSection(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(cardPad)) {
                     // Appearance header + reset
                     Column(modifier = Modifier.fillMaxWidth()) {
                         Text(
                             text = stringResource(R.string.widget_config_appearance_label),
                             style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.SemiBold,
                         )
                         TextButton(
                             onClick = onReset,
@@ -260,7 +250,7 @@ fun WidgetConfigurationScreen(
                             style = MaterialTheme.typography.bodyLarge,
                             modifier = Modifier.weight(1f),
                         )
-                        Switch(
+                        CompactSwitch(
                             checked = state.theme.showDeviceLabel,
                             onCheckedChange = onSetShowDeviceLabel,
                         )
@@ -347,7 +337,7 @@ fun WidgetConfigurationScreen(
         }
 
         // Bottom bar
-        Surface(tonalElevation = 3.dp) {
+        Surface(color = MaterialTheme.colorScheme.surface, tonalElevation = 0.dp) {
             Column(modifier = Modifier.windowInsetsPadding(systemBarsAndCutoutInsets.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal))) {
                 if (!state.isPro) {
                     Text(
@@ -366,13 +356,19 @@ fun WidgetConfigurationScreen(
                         .padding(horizontal = 24.dp, vertical = 12.dp),
                     horizontalArrangement = Arrangement.End,
                 ) {
-                    OutlinedButton(onClick = onCancel) {
+                    OutlinedButton(
+                        onClick = onCancel,
+                        modifier = Modifier.height(48.dp),
+                        shape = RoundedCornerShape(24.dp),
+                    ) {
                         Text(text = stringResource(android.R.string.cancel))
                     }
                     Spacer(modifier = Modifier.width(8.dp))
                     Button(
                         onClick = onConfirm,
                         enabled = if (state.isPro) state.canConfirm else true,
+                        modifier = Modifier.height(48.dp),
+                        shape = RoundedCornerShape(24.dp),
                     ) {
                         Text(
                             text = if (state.isPro) {
@@ -420,7 +416,7 @@ private fun ProfileSelectionItem(
 
     OutlinedCard(
         onClick = onClick,
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(16.dp),
         border = BorderStroke(borderWidth, borderColor),
         colors = CardDefaults.outlinedCardColors(
             containerColor = containerColor,
@@ -435,7 +431,7 @@ private fun ProfileSelectionItem(
             androidx.compose.foundation.Image(
                 painter = androidx.compose.ui.res.painterResource(profile.model.iconRes),
                 contentDescription = null,
-                modifier = Modifier.size(28.dp),
+                modifier = Modifier.size(36.dp),
             )
 
             Spacer(modifier = Modifier.width(16.dp))
@@ -444,6 +440,7 @@ private fun ProfileSelectionItem(
                 Text(
                     text = profile.label,
                     style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.Medium,
                 )
                 val modelText = when (profile.model) {
                     PodModel.UNKNOWN -> stringResource(R.string.pods_unknown_label)
@@ -476,9 +473,9 @@ private fun WidgetConfigPreview(
 
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
-        color = MaterialTheme.colorScheme.surfaceContainerHighest,
-        tonalElevation = 2.dp,
+        shape = RoundedCornerShape(20.dp),
+        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+        tonalElevation = 0.dp,
     ) {
         Box(
             modifier = Modifier
