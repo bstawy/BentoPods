@@ -363,9 +363,6 @@
     <string name="support_debuglog_failed_corrupt_zip">विफल: zip फ़ाइल दूषित है</string>
     <string name="support_debuglog_failed_zip_failed">विफल: संपीड़न विफल हुआ</string>
     <string name="support_contact_label">डेवलपर से संपर्क करें</string>
-    <string name="support_contact_desc">डेवलपर को ईमेल भेजने के लिए एक फ़ॉर्म भरें।</string>
-    <string name="support_contact_welcome">मैं हर संदेश खुद पढ़ता हूं और बेहतरीन प्रयास करता हूं, लेकिन चूंकि मैं यह अकेले करता हूं, इसमें कुछ समय लग सकता है। आपके धैर्य के लिए धन्यवाद।</string>
-    <string name="support_contact_footer">आपका संदेश ईमेल द्वारा भेजा जाएगा। डिवाइस और सेटअप जानकारी स्वचालित रूप से जोड़ी जाती है। आप ईमेल में स्क्रीनशॉट या वीडियो शामिल कर सकते हैं। ईमेल के कुछ भाग अंग्रेज़ी में होंगे ताकि डेवलपर आसानी से समझ सकें।</string>
     <string name="support_contact_category_label">श्रेणी</string>
     <string name="support_contact_category_question_label">प्रश्न</string>
     <string name="support_contact_category_feature_label">फ़ीचर अनुरोध</string>
@@ -384,14 +381,10 @@
     <string name="support_contact_debuglog_picker_hint">कोई मौजूदा डीबग लॉग जोड़ें, या नया रिकॉर्ड करें।</string>
     <string name="support_contact_debuglog_picker_empty">कोई डीबग लॉग नहीं मिली। पहले एक रिकॉर्ड करें।</string>
     <string name="support_contact_debuglog_zip_error">डीबग लॉग संपीड़ित करने में विफल</string>
-    <string name="support_contact_send_action">ईमेल ऐप खोलें</string>
-    <string name="support_contact_no_email_app">इस डिवाइस पर कोई ईमेल ऐप नहीं मिला।</string>
     <string name="support_contact_debuglog_delete_title">डीबग लॉग हटाएं?</string>
     <string name="support_contact_debuglog_delete_message">यह डीबग लॉग स्थायी रूप से हटा दी जाएगी।</string>
     <string name="support_debuglog_sent_title">लॉग भेजा गया?</string>
     <string name="support_debuglog_sent_message">क्या डीबग लॉग सफलतापूर्वक भेजा गया? लॉग हटा दिया जाएगा।</string>
-    <string name="support_contact_sent_title">ईमेल भेजा गया?</string>
-    <string name="support_contact_sent_message">क्या ईमेल सफलतापूर्वक भेजा गया? संलग्न डीबग लॉग हटा दिया जाएगा।</string>
     <string name="device_settings_title">डिवाइस सेटिंग्स</string>
     <string name="device_settings_subtitle_profile_prefix">प्रोफ़ाइल: %s</string>
     <string name="device_settings_info_bt_name_label">Bluetooth डिवाइस लेबल</string>

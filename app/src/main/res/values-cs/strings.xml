@@ -375,9 +375,6 @@
     <string name="support_debuglog_failed_corrupt_zip">Chyba: soubor zip je poškozený</string>
     <string name="support_debuglog_failed_zip_failed">Chyba: komprimování selhalo</string>
     <string name="support_contact_label">Kontaktovat vývojáře</string>
-    <string name="support_contact_desc">Vyplňte formulář a odešlete vývojáři e-mail.</string>
-    <string name="support_contact_welcome">Všechny zprávy čtu sám a snažím se na ně odpovídat, ale protože na tom pracuji sám, může to chvíli trvat. Děkuji za trpělivost.</string>
-    <string name="support_contact_footer">Vaše zpráva bude odeslána e-mailem. Informace o zařízení a nastavení se připojí automaticky. K e-mailu můžete připojit snímky obrazovky nebo video. Některé části e-mailu budou v angličtině, aby je vývojář mohl snadno pochopit.</string>
     <string name="support_contact_category_label">Kategorie</string>
     <string name="support_contact_category_question_label">Dotaz</string>
     <string name="support_contact_category_feature_label">Žádost o funkci</string>
@@ -398,14 +395,10 @@
     <string name="support_contact_debuglog_picker_hint">Připojte existující log ladění, nebo nahrajte nový.</string>
     <string name="support_contact_debuglog_picker_empty">Nebyly nalezeny žádné logy ladění. Nejdříve je zaznamenejte.</string>
     <string name="support_contact_debuglog_zip_error">Nepodařilo se komprimovat log ladění</string>
-    <string name="support_contact_send_action">Otevřít e-mailovou aplikaci</string>
-    <string name="support_contact_no_email_app">V tomto zařízení nebyla nalezena žádná e-mailová aplikace.</string>
     <string name="support_contact_debuglog_delete_title">Smazat log ladění?</string>
     <string name="support_contact_debuglog_delete_message">Tento log ladění bude trvale smazán.</string>
     <string name="support_debuglog_sent_title">Log odeslán?</string>
     <string name="support_debuglog_sent_message">Byl log ladění úspěšně odeslán? Log bude smazán.</string>
-    <string name="support_contact_sent_title">E-mail odeslán?</string>
-    <string name="support_contact_sent_message">Byl e-mail úspěšně odeslán? Přiložený log ladění bude smazán.</string>
     <string name="device_settings_title">Nastavení zařízení</string>
     <string name="device_settings_subtitle_profile_prefix">Profil: %s</string>
     <string name="device_settings_status_not_nearby">Není v dosahu</string>

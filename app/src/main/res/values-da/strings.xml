@@ -363,9 +363,6 @@
     <string name="support_debuglog_failed_corrupt_zip">Mislykkedes: zip-fil er beskadiget</string>
     <string name="support_debuglog_failed_zip_failed">Mislykkedes: komprimering fejlede</string>
     <string name="support_contact_label">Kontakt udvikleren</string>
-    <string name="support_contact_desc">Udfyld en formular for at sende udvikleren en e-mail.</string>
-    <string name="support_contact_welcome">Jeg læser hver besked selv og gør mit bedste for at svare, men da jeg arbejder alene på dette, kan det tage lidt tid. Tak for din tålmodighed.</string>
-    <string name="support_contact_footer">Din besked vil blive sendt via e-mail. Enheds- og konfigurationsoplysninger vedlægges automatisk. Du kan vedlægge skærmskud eller en video til e-mailen. Nogle dele af e-mailen vil være på engelsk, så udvikleren nemt kan forstå den.</string>
     <string name="support_contact_category_label">Kategori</string>
     <string name="support_contact_category_question_label">Spørgsmål</string>
     <string name="support_contact_category_feature_label">Funktionsanmodning</string>
@@ -384,14 +381,10 @@
     <string name="support_contact_debuglog_picker_hint">Vedlæg en eksisterende fejllog, eller optag en ny.</string>
     <string name="support_contact_debuglog_picker_empty">Ingen fejllogs fundet. Optag en først.</string>
     <string name="support_contact_debuglog_zip_error">Kunne ikke komprimere fejllog</string>
-    <string name="support_contact_send_action">Åbn e-mail-app</string>
-    <string name="support_contact_no_email_app">Ingen e-mail-app fundet på denne enhed.</string>
     <string name="support_contact_debuglog_delete_title">Slet fejllog?</string>
     <string name="support_contact_debuglog_delete_message">Denne fejllog vil blive slettet permanent.</string>
     <string name="support_debuglog_sent_title">Log sendt?</string>
     <string name="support_debuglog_sent_message">Blev fejlloggen sendt korrekt? Loggen vil blive slettet.</string>
-    <string name="support_contact_sent_title">E-mail sendt?</string>
-    <string name="support_contact_sent_message">Blev e-mailen sendt korrekt? Den vedhæftede fejllog vil blive slettet.</string>
     <string name="device_settings_title">Enhedsindstillinger</string>
     <string name="device_settings_subtitle_profile_prefix">Profil: %s</string>
     <string name="device_settings_status_not_nearby">Ikke i nærheden</string>

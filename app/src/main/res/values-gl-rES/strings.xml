@@ -363,9 +363,6 @@
     <string name="support_debuglog_failed_corrupt_zip">Fallou: o ficheiro zip está corrompido</string>
     <string name="support_debuglog_failed_zip_failed">Fallou: a compresión fallou</string>
     <string name="support_contact_label">Contactar co desenvolvedor</string>
-    <string name="support_contact_desc">Enche un formulario para enviarlle un correo electrónico ao desenvolvedor.</string>
-    <string name="support_contact_welcome">Leo cada mensaxe persoalmente e fago o posible por responder, pero como traballo nisto só, pode levar algo de tempo. Grazas pola túa paciencia.</string>
-    <string name="support_contact_footer">A túa mensaxe enviarase por correo electrónico. A información do dispositivo e da configuración adxúntase automaticamente. Podes adxuntar capturas de pantalla ou un vídeo ao correo. Algunhas partes do correo estarán en inglés para que o desenvolvedor poida entendelo facilmente.</string>
     <string name="support_contact_category_label">Categoría</string>
     <string name="support_contact_category_question_label">Pregunta</string>
     <string name="support_contact_category_feature_label">Solicitude de funcionalidade</string>
@@ -384,14 +381,10 @@
     <string name="support_contact_debuglog_picker_hint">Adxunta un rexistro de depuración existente ou grava un novo.</string>
     <string name="support_contact_debuglog_picker_empty">Non se atoparon rexistros de depuración. Grava un primeiro.</string>
     <string name="support_contact_debuglog_zip_error">Fallou ao comprimir o rexistro de depuración</string>
-    <string name="support_contact_send_action">Abrir a aplicación de correo</string>
-    <string name="support_contact_no_email_app">Non se atopou ningunha aplicación de correo neste dispositivo.</string>
     <string name="support_contact_debuglog_delete_title">Eliminar rexistro de depuración?</string>
     <string name="support_contact_debuglog_delete_message">Este rexistro de depuración eliminarase de forma permanente.</string>
     <string name="support_debuglog_sent_title">Rexistro enviado?</string>
     <string name="support_debuglog_sent_message">Enviouse correctamente o rexistro de depuración? O rexistro será eliminado.</string>
-    <string name="support_contact_sent_title">Correo electrónico enviado?</string>
-    <string name="support_contact_sent_message">Enviouse correctamente o correo electrónico? O rexistro de depuración adxunto será eliminado.</string>
     <string name="device_settings_title">Configuración do dispositivo</string>
     <string name="device_settings_subtitle_profile_prefix">Perfil: %s</string>
     <string name="device_settings_status_not_nearby">Non preto</string>

@@ -363,9 +363,6 @@
     <string name="support_debuglog_failed_corrupt_zip">Epäonnistui: zip-tiedosto on vioittunut</string>
     <string name="support_debuglog_failed_zip_failed">Epäonnistui: pakkaaminen epäonnistui</string>
     <string name="support_contact_label">Ota yhteyttä kehittäjään</string>
-    <string name="support_contact_desc">Täytä lomake lähettääksesi kehittäjälle sähköpostia.</string>
-    <string name="support_contact_welcome">Luen jokaisen viestin itse ja teen parhaani vastatakseni, mutta koska työskentelen tämän parissa yksin, se voi viedä hetken. Kiitos kärsivällisyydestäsi.</string>
-    <string name="support_contact_footer">Viestisi lähetetään sähköpostitse. Laite- ja asetustiedot liitetään automaattisesti. Voit liittää kuvakaappauksia tai videon sähköpostiin. Osa sähköpostista on englanniksi, jotta kehittäjä ymmärtää sen helposti.</string>
     <string name="support_contact_category_label">Luokka</string>
     <string name="support_contact_category_question_label">Kysymys</string>
     <string name="support_contact_category_feature_label">Ominaisuuspyyntö</string>
@@ -384,14 +381,10 @@
     <string name="support_contact_debuglog_picker_hint">Liitä olemassa oleva virheenjäljitysloki tai tallenna uusi.</string>
     <string name="support_contact_debuglog_picker_empty">Virheenjäljityslokeja ei löydy. Tallenna ensin yksi.</string>
     <string name="support_contact_debuglog_zip_error">Virheenjäljityslokin pakkaaminen epäonnistui</string>
-    <string name="support_contact_send_action">Avaa sähköpostiohjelma</string>
-    <string name="support_contact_no_email_app">Tällä laitteella ei ole sähköpostiohjelmaa.</string>
     <string name="support_contact_debuglog_delete_title">Poistetaanko virheenjäljitysloki?</string>
     <string name="support_contact_debuglog_delete_message">Tämä virheenjäljitysloki poistetaan pysyvästi.</string>
     <string name="support_debuglog_sent_title">Loki lähetetty?</string>
     <string name="support_debuglog_sent_message">Lähetettiin virheenkorjausloki onnistuneesti? Loki poistetaan.</string>
-    <string name="support_contact_sent_title">Sähköposti lähetetty?</string>
-    <string name="support_contact_sent_message">Lähetettiin sähköposti onnistuneesti? Liitetty virheenkorjausloki poistetaan.</string>
     <string name="device_settings_title">Laiteasetukset</string>
     <string name="device_settings_subtitle_profile_prefix">Profiili: %s</string>
     <string name="device_settings_status_not_nearby">Ei lähellä</string>

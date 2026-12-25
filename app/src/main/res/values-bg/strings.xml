@@ -363,9 +363,6 @@
     <string name="support_debuglog_failed_corrupt_zip">Неуспешно: zip файлът е повреден</string>
     <string name="support_debuglog_failed_zip_failed">Неуспешно: компресирането не успя</string>
     <string name="support_contact_label">Свържете се с разработчика</string>
-    <string name="support_contact_desc">Попълнете формуляр, за да изпратите имейл на разработчика.</string>
-    <string name="support_contact_welcome">Чета всяко съобщение лично и се старая да отговаря, но тъй като работя само, може да отнеме малко време. Благодаря за търпението ви.</string>
-    <string name="support_contact_footer">Съобщението ви ще бъде изпратено по имейл. Информация за устройството и настройката се прикачва автоматично. Можете да прикачите снимки или видео към имейла. Някои части от имейла ще бъдат на английски, за да може разработчикът лесно да го разбере.</string>
     <string name="support_contact_category_label">Категория</string>
     <string name="support_contact_category_question_label">Въпрос</string>
     <string name="support_contact_category_feature_label">Заявка за функция</string>
@@ -384,14 +381,10 @@
     <string name="support_contact_debuglog_picker_hint">Прикачете съществуващ журнал за отстраняване на грешки или запишете нов.</string>
     <string name="support_contact_debuglog_picker_empty">Няма намерени журнали за отстраняване на грешки. Първо запишете един.</string>
     <string name="support_contact_debuglog_zip_error">Неуспешно компресиране на журнала за отстраняване на грешки</string>
-    <string name="support_contact_send_action">Отворете приложението за имейл</string>
-    <string name="support_contact_no_email_app">Няма намерено приложение за имейл на това устройство.</string>
     <string name="support_contact_debuglog_delete_title">Изтриване на журнала за отстраняване на грешки?</string>
     <string name="support_contact_debuglog_delete_message">Този журнал за отстраняване на грешки ще бъде изтрит завинаги.</string>
     <string name="support_debuglog_sent_title">Логът изпратен ли е?</string>
     <string name="support_debuglog_sent_message">Изпратен ли е успешно дневникът за отстраняване на грешки? Логът ще бъде изтрит.</string>
-    <string name="support_contact_sent_title">Имейлът изпратен ли е?</string>
-    <string name="support_contact_sent_message">Изпратен ли е успешно имейлът? Прикаченият дневник за отстраняване на грешки ще бъде изтрит.</string>
     <string name="device_settings_title">Настройки на устройството</string>
     <string name="device_settings_subtitle_profile_prefix">Профил: %s</string>
     <string name="device_settings_status_not_nearby">Не е наблизо</string>

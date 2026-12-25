@@ -387,9 +387,6 @@
     <string name="support_debuglog_failed_corrupt_zip">فشل: ملف zip تالف</string>
     <string name="support_debuglog_failed_zip_failed">فشل: فشل الضغط</string>
     <string name="support_contact_label">تواصل مع المطور</string>
-    <string name="support_contact_desc">املأ نموذجاً لإرسال بريد إلكتروني إلى المطور.</string>
-    <string name="support_contact_welcome">أقرأ كل رسالة بنفسي وأبذل قصارى جهدي للرد، ولكن بما أنني أعمل على هذا بمفردي، قد يستغرق الأمر بعض الوقت. شكراً لصبرك.</string>
-    <string name="support_contact_footer">سيتم إرسال رسالتك عبر البريد الإلكتروني. تُرفق معلومات الجهاز والإعداد تلقائياً. يمكنك إرفاق لقطات شاشة أو فيديو بالبريد الإلكتروني. بعض أجزاء البريد ستكون باللغة الإنجليزية حتى يتمكن المطور من فهمها بسهولة.</string>
     <string name="support_contact_category_label">الفئة</string>
     <string name="support_contact_category_question_label">سؤال</string>
     <string name="support_contact_category_feature_label">طلب ميزة</string>
@@ -412,14 +409,10 @@
     <string name="support_contact_debuglog_picker_hint">أرفق سجل تصحيح موجود، أو سجل سجلاً جديداً.</string>
     <string name="support_contact_debuglog_picker_empty">لم يُعثَر على سجلّات تصحيح أخطاء. سجّل واحدًا أوّلًا.</string>
     <string name="support_contact_debuglog_zip_error">فشل ضغط سجل التصحيح</string>
-    <string name="support_contact_send_action">فتح تطبيق البريد الإلكتروني</string>
-    <string name="support_contact_no_email_app">لم يُعثَر على تطبيق بريدٍ إلكترونيٍّ على هذا الجهاز.</string>
     <string name="support_contact_debuglog_delete_title">حذف سجل التصحيح؟</string>
     <string name="support_contact_debuglog_delete_message">سيتم حذف سجل التصحيح هذا نهائياً.</string>
     <string name="support_debuglog_sent_title">هل تم إرسال السجل؟</string>
     <string name="support_debuglog_sent_message">هل تم إرسال سجل التصحيح بنجاح؟ سيتم حذف السجل.</string>
-    <string name="support_contact_sent_title">هل تم إرسال البريد الإلكتروني؟</string>
-    <string name="support_contact_sent_message">هل تم إرسال البريد الإلكتروني بنجاح؟ سيتم حذف سجل التصحيح المرفق.</string>
     <string name="device_settings_title">إعدادات الجهاز</string>
     <string name="device_settings_subtitle_profile_prefix">الملف الشخصي: %s</string>
     <string name="device_settings_status_not_nearby">ليس قريبًا</string>

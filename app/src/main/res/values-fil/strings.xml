@@ -363,9 +363,6 @@
     <string name="support_debuglog_failed_corrupt_zip">Nabigo: sira ang zip file</string>
     <string name="support_debuglog_failed_zip_failed">Nabigo: nabigo ang compression</string>
     <string name="support_contact_label">Makipag-ugnayan sa developer</string>
-    <string name="support_contact_desc">Punan ang isang form para magpadala ng email sa developer.</string>
-    <string name="support_contact_welcome">Personally kong binabasa ang bawat mensahe at ginagawa ko ang lahat para sumagot, ngunit dahil nag-iisa akong nagtatrabaho dito, maaaring tumagal ng kaunting oras. Salamat sa iyong pasensya.</string>
-    <string name="support_contact_footer">Ang iyong mensahe ay ipapadala sa pamamagitan ng email. Ang impormasyon ng device at setup ay awtomatikong naka-attach. Maaari kang mag-attach ng mga screenshot o video sa email. Ang ilang bahagi ng email ay magiging sa Ingles para madaling maintindihan ng developer.</string>
     <string name="support_contact_category_label">Kategorya</string>
     <string name="support_contact_category_question_label">Tanong</string>
     <string name="support_contact_category_feature_label">Kahilingan para sa feature</string>
@@ -384,14 +381,10 @@
     <string name="support_contact_debuglog_picker_hint">Mag-attach ng umiiral na debug log, o mag-record ng bago.</string>
     <string name="support_contact_debuglog_picker_empty">Walang nahanap na debug log. Mag-record muna.</string>
     <string name="support_contact_debuglog_zip_error">Nabigo ang pag-compress ng debug log</string>
-    <string name="support_contact_send_action">Buksan ang email app</string>
-    <string name="support_contact_no_email_app">Walang email app na nahanap sa device na ito.</string>
     <string name="support_contact_debuglog_delete_title">Tanggalin ang debug log?</string>
     <string name="support_contact_debuglog_delete_message">Ang debug log na ito ay permanenteng matatanggal.</string>
     <string name="support_debuglog_sent_title">Naipadala na ang log?</string>
     <string name="support_debuglog_sent_message">Matagumpay bang naipadala ang debug log? Ang log ay matatanggal.</string>
-    <string name="support_contact_sent_title">Naipadala na ang email?</string>
-    <string name="support_contact_sent_message">Matagumpay bang naipadala ang email? Ang kalakip na debug log ay matatanggal.</string>
     <string name="device_settings_title">Mga Setting ng Device</string>
     <string name="device_settings_subtitle_profile_prefix">Profile: %s</string>
     <string name="device_settings_status_not_nearby">Hindi malapit</string>

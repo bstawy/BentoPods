@@ -375,9 +375,6 @@
     <string name="support_debuglog_failed_corrupt_zip">Памылка: zip-файл пашкоджаны</string>
     <string name="support_debuglog_failed_zip_failed">Памылка: сціск не ўдаўся</string>
     <string name="support_contact_label">Звязацца з распрацоўшчыкам</string>
-    <string name="support_contact_desc">Запоўніце форму, каб адправіць распрацоўшчыку электронны ліст.</string>
-    <string name="support_contact_welcome">Я асабіста чытаю кожнае паведамленне і імкнуся адказаць, але паколькі я працую над гэтым адзін, гэта можа заняць некаторы час. Дзякуй за цярпенне.</string>
-    <string name="support_contact_footer">Ваша паведамленне будзе адпраўлена па электроннай пошцы. Інфармацыя аб прыладзе і наладах прымацоўваецца аўтаматычна. Вы можаце прымацаваць скрыншоты або відэа да ліста. Некаторыя часткі ліста будуць на англійскай мове, каб распрацоўшчык мог лёгка яго зразумець.</string>
     <string name="support_contact_category_label">Катэгорыя</string>
     <string name="support_contact_category_question_label">Пытанне</string>
     <string name="support_contact_category_feature_label">Запыт функцыі</string>
@@ -398,14 +395,10 @@
     <string name="support_contact_debuglog_picker_hint">Прымацуйце існуючы журнал адладкі або запішыце новы.</string>
     <string name="support_contact_debuglog_picker_empty">Журналы адладкі не знойдзены. Спачатку запішыце адзін.</string>
     <string name="support_contact_debuglog_zip_error">Не ўдалося сціснуць журнал адладкі</string>
-    <string name="support_contact_send_action">Адкрыць праграму электроннай пошты</string>
-    <string name="support_contact_no_email_app">На гэтай прыладзе не знойдзена праграма электроннай пошты.</string>
     <string name="support_contact_debuglog_delete_title">Выдаліць журнал адладкі?</string>
     <string name="support_contact_debuglog_delete_message">Гэты журнал адладкі будзе назаўсёды выдалены.</string>
     <string name="support_debuglog_sent_title">Журнал адпраўлены?</string>
     <string name="support_debuglog_sent_message">Адладачны журнал быў паспяхова адпраўлены? Журнал будзе выдалены.</string>
-    <string name="support_contact_sent_title">Электронны ліст адпраўлены?</string>
-    <string name="support_contact_sent_message">Электронны ліст быў паспяхова адпраўлены? Прыкладзены адладачны журнал будзе выдалены.</string>
     <string name="device_settings_title">Налады прылады</string>
     <string name="device_settings_subtitle_profile_prefix">Профіль: %s</string>
     <string name="device_settings_status_not_nearby">Не побач</string>

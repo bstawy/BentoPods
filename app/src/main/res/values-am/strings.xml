@@ -363,9 +363,6 @@
     <string name="support_debuglog_failed_corrupt_zip">አልሆነም፡ zip ፋይሉ ተበላሺቷል</string>
     <string name="support_debuglog_failed_zip_failed">አልሆነም፡ ማኳናደፍ አልተሳካም</string>
     <string name="support_contact_label">ገንቢውን አግኝ</string>
-    <string name="support_contact_desc">ለገንቢው ኢሜይል ለመላክ ቅጸ ይምሉ።</string>
-    <string name="support_contact_welcome">እያንዳንዱን መልዕክት በእኙ ራሰ አነባለሁ እና ምላሽ ለመስጀት ምሉ ጥረቱን አደርጋለሁ፣ ነገር ግን ብቻዩን ስሰራ ትንሽ ጊዜ ሊወስድ ይችላል። ትዕግስትዎ ስላሳዩ አመሰግናለሁ።</string>
-    <string name="support_contact_footer">መልዕክትዎ በኢሜይል ይላካል። የመሳሪያ እና የቅንብር መረጃ በራስ-ሰር ይያያዛል። ቅጸበታዊ ገጽ ዕይታወችን ወይም ቢዲዮ ወደ ኢሜይሉ ማያያዘት ይቻላል። የኢሜይሉ አንዳንድ ክፍለዎች ገንቢው በቀለሉ እንዲረዳ በእንግሊዝኛ ይሆናሉ።</string>
     <string name="support_contact_category_label">ምድብ</string>
     <string name="support_contact_category_question_label">ጥያቄ</string>
     <string name="support_contact_category_feature_label">የባህሪ ጥያቄ</string>
@@ -384,14 +381,10 @@
     <string name="support_contact_debuglog_picker_hint">ነባር የዲባግ ምዝግብ ያያቱ፣ ወይም አዲስ ይቀዱ።</string>
     <string name="support_contact_debuglog_picker_empty">ምንም የዲባግ ምዝገቦች አልተገኝሉም። መጀሜሪያ አንድ ይቀዱ።</string>
     <string name="support_contact_debuglog_zip_error">የዲባግ ምዝግብ ማኳናደፍ አልተሳካም</string>
-    <string name="support_contact_send_action">የኢሜይል መተግበሪያ ክፈት</string>
-    <string name="support_contact_no_email_app">በዚህ መሳሪያ ላይ ምንም የኢሜይል መተግበሪያ አልተገኝም።</string>
     <string name="support_contact_debuglog_delete_title">የዲባግ ምዝግብ ይሰረዝ?</string>
     <string name="support_contact_debuglog_delete_message">ይህ የዲባግ ምዝግብ ዘወተር ይሰረዛል።</string>
     <string name="support_debuglog_sent_title">ምዝግብ ማስታወሻ ተልኳል?</string>
     <string name="support_debuglog_sent_message">የዲባግ ምዝግብ ማስታወሻ በተሳካ ሁኔታ ተልኳል? ምዝግብ ማስታወሻው ይሰረዛል።</string>
-    <string name="support_contact_sent_title">ኢሜይል ተልኳል?</string>
-    <string name="support_contact_sent_message">ኢሜይሉ በተሳካ ሁኔታ ተልኳል? ተያይዞ የቀረበው የዲባግ ምዝግብ ማስታወሻ ይሰረዛል።</string>
     <string name="device_settings_title">የመሣሪያ ቅንብሮች</string>
     <string name="device_settings_subtitle_profile_prefix">መገለጫ: %s</string>
     <string name="device_settings_status_not_nearby">አቅራቢያ የለም</string>

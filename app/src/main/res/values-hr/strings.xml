@@ -369,9 +369,6 @@
     <string name="support_debuglog_failed_corrupt_zip">Nije uspjelo: zip datoteka je oštećena</string>
     <string name="support_debuglog_failed_zip_failed">Nije uspjelo: komprimiranje nije uspjelo</string>
     <string name="support_contact_label">Kontaktirajte razvijatelja</string>
-    <string name="support_contact_desc">Ispunite obrazac kako biste razvijatelju poslali e-poštu.</string>
-    <string name="support_contact_welcome">Sam čitam svaku poruku i trudim se odgovoriti, ali budući radim sam, može potrajati malo. Hvala na strpljenju.</string>
-    <string name="support_contact_footer">Vaša poruka će biti poslana putem e-pošte. Informacije o uređaju i postavkama se automatski prilažu. Možete priložiti snimke zaslona ili video uz e-poštu. Neki dijelovi e-pošte bit će na engleskom jeziku kako bi ih razvijatelj lako razumio.</string>
     <string name="support_contact_category_label">Kategorija</string>
     <string name="support_contact_category_question_label">Pitanje</string>
     <string name="support_contact_category_feature_label">Zahtjev za značajku</string>
@@ -391,14 +388,10 @@
     <string name="support_contact_debuglog_picker_hint">Priložite postojeći debug zapisnik ili snimite novi.</string>
     <string name="support_contact_debuglog_picker_empty">Nije pronađen debug zapisnik. Prvo snimite jedan.</string>
     <string name="support_contact_debuglog_zip_error">Komprimiranje debug zapisnika nije uspjelo</string>
-    <string name="support_contact_send_action">Otvori aplikaciju za e-poštu</string>
-    <string name="support_contact_no_email_app">Na ovom uređaju nije pronađena aplikacija za e-poštu.</string>
     <string name="support_contact_debuglog_delete_title">Izbrišite debug zapisnik?</string>
     <string name="support_contact_debuglog_delete_message">Ovaj debug zapisnik će biti trajno izbrisan.</string>
     <string name="support_debuglog_sent_title">Dnevnik poslan?</string>
     <string name="support_debuglog_sent_message">Je li dnevnik otklanjanja pogrešaka uspješno poslan? Dnevnik će biti izbrisan.</string>
-    <string name="support_contact_sent_title">E-pošta poslana?</string>
-    <string name="support_contact_sent_message">Je li e-pošta uspješno poslana? Priloženi dnevnik otklanjanja pogrešaka bit će izbrisan.</string>
     <string name="device_settings_title">Postavke uređaja</string>
     <string name="device_settings_subtitle_profile_prefix">Profil: %s</string>
     <string name="device_settings_status_not_nearby">Nije u blizini</string>

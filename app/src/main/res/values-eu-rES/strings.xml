@@ -363,9 +363,6 @@
     <string name="support_debuglog_failed_corrupt_zip">Huts egin du: zip fitxategia hondatuta dago</string>
     <string name="support_debuglog_failed_zip_failed">Huts egin du: konpresiooak huts egin du</string>
     <string name="support_contact_label">Jarri harremanetan garatzailearekin</string>
-    <string name="support_contact_desc">Bete formulario bat garatzaileari mezu elektroniko bat bidaltzeko.</string>
-    <string name="support_contact_welcome">Mezu guztiak neronek irakurtzen ditut eta erantzuten saiatzen naiz, baina bakarrik lan egiten dudanez, denbora pixka bat behar izaten da. Eskerrik asko zure pazientziagatik.</string>
-    <string name="support_contact_footer">Zure mezua mezu elektroniko bidez bidaliko da. Gailuaren eta konfigurazio informazioa automatikoki eransten da. Pantaila-argazkiak edo bideo bat erantsi diezaiokezu mezuari. Mezu elektronikoaren zati batzuk ingelesez idatzita egongo dira garatzaileak erraz uler dezan.</string>
     <string name="support_contact_category_label">Kategoria</string>
     <string name="support_contact_category_question_label">Galdera</string>
     <string name="support_contact_category_feature_label">Funtzio eskaera</string>
@@ -384,14 +381,10 @@
     <string name="support_contact_debuglog_picker_hint">Erantsi lehendik dagoen arazketa erregistro bat, edo grabatu berria.</string>
     <string name="support_contact_debuglog_picker_empty">Ez da arazketa erregistrorik aurkitu. Grabatu bat lehenik.</string>
     <string name="support_contact_debuglog_zip_error">Huts egin du arazketa erregistroa konprimatzerakoan</string>
-    <string name="support_contact_send_action">Ireki mezu elektroniko aplikazioa</string>
-    <string name="support_contact_no_email_app">Ez da mezu elektroniko aplikaziorik aurkitu gailu honetan.</string>
     <string name="support_contact_debuglog_delete_title">Arazketa erregistroa ezabatu?</string>
     <string name="support_contact_debuglog_delete_message">Arazketa erregistro hau betirako ezabatuko da.</string>
     <string name="support_debuglog_sent_title">Loga bidali da?</string>
     <string name="support_debuglog_sent_message">Arazketa-loga behar bezala bidali al da? Loga ezabatuko da.</string>
-    <string name="support_contact_sent_title">Mezu elektronikoa bidali da?</string>
-    <string name="support_contact_sent_message">Mezu elektronikoa behar bezala bidali al da? Erantsitako arazketa-loga ezabatuko da.</string>
     <string name="device_settings_title">Gailuaren ezarpenak</string>
     <string name="device_settings_subtitle_profile_prefix">Profila: %s</string>
     <string name="device_settings_status_not_nearby">Ez dago gertu</string>

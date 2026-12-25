@@ -363,9 +363,6 @@
     <string name="support_debuglog_failed_corrupt_zip">ব্যর্থ: zip ফাইল দূষিত</string>
     <string name="support_debuglog_failed_zip_failed">ব্যর্থ: সংকোচন ব্যর্থ হয়েছে</string>
     <string name="support_contact_label">ডেভেলপারের সাথে যোগাযোগ করুন</string>
-    <string name="support_contact_desc">ডেভেলপারকে ইমেইল পাঠাতে একটি ফর্ম পূরণ করুন।</string>
-    <string name="support_contact_welcome">আমি প্রতিটি বার্তা নিজে পড়ি এবং যথাসাধ্য সাড়া দিই, তবে যেহেতু আমি একা কাজ করি, সাড়া দিতে কিছু সময় লাগতে পারে। আপনার ধৈর্য্যের জন্য ধন্যবাদ।</string>
-    <string name="support_contact_footer">আপনার বার্তা ইমেইলের মাধ্যমে পাঠানো হবে। ডিভাইস এবং সেটআপ তথ্য স্বয়ংক্রিয়ভাবে সংযুক্ত হয়। আপনি ইমেইলে স্ক্রিনশট বা ভিডিও সংযুক্ত করতে পারেন। ইমেইলের কিছু অংশ ইংরেজিতে থাকবে যাতে ডেভেলপার সহজে বুঝতে পারেন।</string>
     <string name="support_contact_category_label">বিভাগ</string>
     <string name="support_contact_category_question_label">প্রশ্ন</string>
     <string name="support_contact_category_feature_label">ফিচার অনুরোধ</string>
@@ -384,14 +381,10 @@
     <string name="support_contact_debuglog_picker_hint">একটি বিদ্যমান ডিবাগ লগ সংযুক্ত করুন, বা নতুন একটি রেকর্ড করুন।</string>
     <string name="support_contact_debuglog_picker_empty">কোনো ডিবাগ লগ পাওয়া যায়নি। আগে একটি রেকর্ড করুন।</string>
     <string name="support_contact_debuglog_zip_error">ডিবাগ লগ সংকুচিত করতে ব্যর্থ</string>
-    <string name="support_contact_send_action">ইমেইল অ্যাপ খুলুন</string>
-    <string name="support_contact_no_email_app">এই ডিভাইসে কোনো ইমেইল অ্যাপ পাওয়া যায়নি।</string>
     <string name="support_contact_debuglog_delete_title">ডিবাগ লগ মুছে ফেলবেন?</string>
     <string name="support_contact_debuglog_delete_message">এই ডিবাগ লগ স্থায়ীভাবে মুছে ফেলা হবে।</string>
     <string name="support_debuglog_sent_title">লগ পাঠানো হয়েছে?</string>
     <string name="support_debuglog_sent_message">ডিবাগ লগটি সফলভাবে পাঠানো হয়েছে? লগটি মুছে ফেলা হবে।</string>
-    <string name="support_contact_sent_title">ইমেইল পাঠানো হয়েছে?</string>
-    <string name="support_contact_sent_message">ইমেইলটি সফলভাবে পাঠানো হয়েছে? সংযুক্ত ডিবাগ লগটি মুছে ফেলা হবে।</string>
     <string name="device_settings_title">ডিভাইস সেটিংস</string>
     <string name="device_settings_subtitle_profile_prefix">প্রোফাইল: %s</string>
     <string name="device_settings_status_not_nearby">কাছাকাছি নয়</string>

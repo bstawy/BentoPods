@@ -363,9 +363,6 @@
     <string name="support_debuglog_failed_corrupt_zip">Αποτυχία: το αρχείο zip είναι κατεστραμμένο</string>
     <string name="support_debuglog_failed_zip_failed">Αποτυχία: η συμπίεση απέτυχε</string>
     <string name="support_contact_label">Επικοινωνία με τον προγραμματιστή</string>
-    <string name="support_contact_desc">Συμπληρώστε μια φόρμα για να στείλετε email στον προγραμματιστή.</string>
-    <string name="support_contact_welcome">Διαβάζω κάθε μήνυμα προσωπικά και κάνω ό,τι μπορώ για να απαντήσω, αλλά επειδή εργάζομαι σε αυτό μόνος μου, μπορεί να χρειαστεί λίγος χρόνος. Σας ευχαριστώ για την υπομονή σας.</string>
-    <string name="support_contact_footer">Το μήνυμά σας θα αποσταλεί μέσω email. Οι πληροφορίες συσκευής και ρύθμισης επισυνάπτονται αυτόματα. Μπορείτε να επισυνάψετε στιγμιότυπα οθόνης ή βίντεο στο email. Ορισμένα μέρη του email θα είναι στα αγγλικά ώστε ο προγραμματιστής να το κατανοεί εύκολα.</string>
     <string name="support_contact_category_label">Κατηγορία</string>
     <string name="support_contact_category_question_label">Ερώτηση</string>
     <string name="support_contact_category_feature_label">Αίτημα λειτουργίας</string>
@@ -384,14 +381,10 @@
     <string name="support_contact_debuglog_picker_hint">Επισυνάψτε ένα υπάρχον αρχείο καταγραφής εντοπισμού σφαλμάτων ή εγγράψτε ένα νέο.</string>
     <string name="support_contact_debuglog_picker_empty">Δεν βρέθηκαν αρχεία καταγραφής σφαλμάτων. Καταγράψτε ένα πρώτα.</string>
     <string name="support_contact_debuglog_zip_error">Αποτυχία συμπίεσης αρχείου καταγραφής εντοπισμού σφαλμάτων</string>
-    <string name="support_contact_send_action">Ανοίξτε εφαρμογή email</string>
-    <string name="support_contact_no_email_app">Δεν βρέθηκε εφαρμογή email σε αυτή τη συσκευή.</string>
     <string name="support_contact_debuglog_delete_title">Διαγραφή αρχείου καταγραφής εντοπισμού σφαλμάτων;</string>
     <string name="support_contact_debuglog_delete_message">Αυτό το αρχείο καταγραφής εντοπισμού σφαλμάτων θα διαγραφεί οριστικά.</string>
     <string name="support_debuglog_sent_title">Αρχείο καταγραφής εστάλη;</string>
     <string name="support_debuglog_sent_message">Στάλθηκε επιτυχώς το αρχείο καταγραφής εντοπισμού σφαλμάτων; Το αρχείο καταγραφής θα διαγραφεί.</string>
-    <string name="support_contact_sent_title">Email εστάλη;</string>
-    <string name="support_contact_sent_message">Στάλθηκε επιτυχώς το email; Το συνημμένο αρχείο καταγραφής εντοπισμού σφαλμάτων θα διαγραφεί.</string>
     <string name="device_settings_title">Ρυθμίσεις Συσκευής</string>
     <string name="device_settings_subtitle_profile_prefix">Προφίλ: %s</string>
     <string name="device_settings_status_not_nearby">Μη κοντά</string>

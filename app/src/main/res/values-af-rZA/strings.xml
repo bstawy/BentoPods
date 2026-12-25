@@ -363,9 +363,6 @@
     <string name="support_debuglog_failed_corrupt_zip">Mislukt: zip-lêer is korrup</string>
     <string name="support_debuglog_failed_zip_failed">Mislukt: kompressie het misluk</string>
     <string name="support_contact_label">Kontak ontwikkelaar</string>
-    <string name="support_contact_desc">Vul \'n vorm in om die ontwikkelaar \'n e-pos te stuur.</string>
-    <string name="support_contact_welcome">Ek lees elke boodskap self en doen my bes om te antwoord, maar aangesien ek alleen hieraan werk, kan dit \'n bietjie tyd neem. Dankie vir u geduld.</string>
-    <string name="support_contact_footer">U boodskap sal per e-pos gestuur word. Toestel- en opstelinfo word outomaties aangeheg. U kan skermkiekies of \'n video by die e-pos voeg. Sommige dele van die e-pos sal in Engels wees sodat die ontwikkelaar dit maklik kan verstaan.</string>
     <string name="support_contact_category_label">Kategorie</string>
     <string name="support_contact_category_question_label">Vraag</string>
     <string name="support_contact_category_feature_label">Funksie-versoek</string>
@@ -384,14 +381,10 @@
     <string name="support_contact_debuglog_picker_hint">Heg \'n bestaande ontfoutingslog aan, of neem \'n nuwe een op.</string>
     <string name="support_contact_debuglog_picker_empty">Geen ontfoutingslogs gevind nie. Neem eers een op.</string>
     <string name="support_contact_debuglog_zip_error">Kon nie ontfoutingslog komprimeer nie</string>
-    <string name="support_contact_send_action">Maak e-pos-app oop</string>
-    <string name="support_contact_no_email_app">Geen e-pos-app op hierdie toestel gevind nie.</string>
     <string name="support_contact_debuglog_delete_title">Ontfoutingslog verwyder?</string>
     <string name="support_contact_debuglog_delete_message">Hierdie ontfoutingslog sal permanent verwyder word.</string>
     <string name="support_debuglog_sent_title">Rekord gestuur?</string>
     <string name="support_debuglog_sent_message">Is die ontfoutrekord suksesvol gestuur? Die rekord sal uitgevee word.</string>
-    <string name="support_contact_sent_title">E-pos gestuur?</string>
-    <string name="support_contact_sent_message">Is die e-pos suksesvol gestuur? Die aangehegte ontfoutrekord sal uitgevee word.</string>
     <string name="device_settings_title">Toestel-instellings</string>
     <string name="device_settings_subtitle_profile_prefix">Profiel: %s</string>
     <string name="device_settings_info_bt_name_label">Bluetooth-toestelaanduiding</string>

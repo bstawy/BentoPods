@@ -363,9 +363,6 @@
     <string name="support_debuglog_failed_corrupt_zip">شکست: فایل zip آسیب‌دیده است</string>
     <string name="support_debuglog_failed_zip_failed">شکست: فشرده‌سازی ناموفق شد</string>
     <string name="support_contact_label">تماس با توسعه‌دهنده</string>
-    <string name="support_contact_desc">فرمی را پر کنید تا برای توسعه‌دهنده ایمیل ارسال شود.</string>
-    <string name="support_contact_welcome">هر پیامی را خودم می‌خوانم و سعی می‌کنم پاسخ دهم، اما چون تنها کار می‌کنم ممکن است کمی طول بکشد. ممنون صبر شما.</string>
-    <string name="support_contact_footer">پیام شما از طریق ایمیل ارسال خواهد شد. اطلاعات دستگاه و راه‌اندازی به طور خودکار پیوست می‌شود. می‌توانید تصویرگرفته‌ها یا ویدیویی به ایمیل ضمیمه کنید. برخی قسمت‌های ایمیل به زبان انگلیسی خواهد بود تا توسعه‌دهنده بتواند آن را به راحتی درک کند.</string>
     <string name="support_contact_category_label">دسته‌بندی</string>
     <string name="support_contact_category_question_label">سوال</string>
     <string name="support_contact_category_feature_label">درخواست ویژگی</string>
@@ -384,14 +381,10 @@
     <string name="support_contact_debuglog_picker_hint">یک گزارش اشکال‌زدایی موجود را پیوست کنید، یا یکی جدید ضبط کنید.</string>
     <string name="support_contact_debuglog_picker_empty">گزارش اشکال‌زدایی‌ای یافت نشد. ابتدا یکی ضبط کنید.</string>
     <string name="support_contact_debuglog_zip_error">فشرده‌سازی گزارش اشکال‌زدایی ناموفق شد</string>
-    <string name="support_contact_send_action">باز کردن برنامه ایمیل</string>
-    <string name="support_contact_no_email_app">هیچ برنامه ایمیلی در این دستگاه یافت نشد.</string>
     <string name="support_contact_debuglog_delete_title">حذف گزارش اشکال‌زدایی؟</string>
     <string name="support_contact_debuglog_delete_message">این گزارش اشکال‌زدایی به طور دائمی حذف خواهد شد.</string>
     <string name="support_debuglog_sent_title">لاگ ارسال شد؟</string>
     <string name="support_debuglog_sent_message">آیا لاگ اشکال‌زدایی با موفقیت ارسال شد؟ لاگ حذف خواهد شد.</string>
-    <string name="support_contact_sent_title">ایمیل ارسال شد؟</string>
-    <string name="support_contact_sent_message">آیا ایمیل با موفقیت ارسال شد؟ لاگ اشکال‌زدایی پیوست‌شده حذف خواهد شد.</string>
     <string name="device_settings_title">تنظیمات دستگاه</string>
     <string name="device_settings_subtitle_profile_prefix">پروفایل: %s</string>
     <string name="device_settings_status_not_nearby">در مجاورت نیست</string>

@@ -363,9 +363,6 @@
     <string name="support_debuglog_failed_corrupt_zip">Error: el archivo zip está corrupto</string>
     <string name="support_debuglog_failed_zip_failed">Error: la compresión falló</string>
     <string name="support_contact_label">Contactar al desarrollador</string>
-    <string name="support_contact_desc">Completa un formulario para enviarle un correo electrónico al desarrollador.</string>
-    <string name="support_contact_welcome">Leo cada mensaje personalmente y hago mi mejor esfuerzo para responder, pero como trabajo en esto solo, puede tomar un poco de tiempo. Gracias por tu paciencia.</string>
-    <string name="support_contact_footer">Tu mensaje será enviado por correo electrónico. La información del dispositivo y configuración se adjunta automáticamente. Puedes adjuntar capturas de pantalla o un video al correo. Algunas partes del correo estarán en inglés para que el desarrollador pueda entenderlo fácilmente.</string>
     <string name="support_contact_category_label">Categoría</string>
     <string name="support_contact_category_question_label">Pregunta</string>
     <string name="support_contact_category_feature_label">Solicitud de función</string>
@@ -384,14 +381,10 @@
     <string name="support_contact_debuglog_picker_hint">Adjunta un registro de depuración existente o graba uno nuevo.</string>
     <string name="support_contact_debuglog_picker_empty">No se encontraron registros de depuración. Graba uno primero.</string>
     <string name="support_contact_debuglog_zip_error">Error al comprimir el registro de depuración</string>
-    <string name="support_contact_send_action">Abrir aplicación de correo</string>
-    <string name="support_contact_no_email_app">No se encontró ninguna aplicación de correo en este dispositivo.</string>
     <string name="support_contact_debuglog_delete_title">¿Eliminar registro de depuración?</string>
     <string name="support_contact_debuglog_delete_message">Este registro de depuración se eliminará permanentemente.</string>
     <string name="support_debuglog_sent_title">¿Registro enviado?</string>
     <string name="support_debuglog_sent_message">¿El registro de depuración se envió correctamente? El registro será eliminado.</string>
-    <string name="support_contact_sent_title">¿Correo enviado?</string>
-    <string name="support_contact_sent_message">¿El correo se envió correctamente? El registro de depuración adjunto será eliminado.</string>
     <string name="device_settings_title">Configuración del dispositivo</string>
     <string name="device_settings_subtitle_profile_prefix">Perfil: %s</string>
     <string name="device_settings_status_not_nearby">No está cerca</string>

@@ -363,9 +363,6 @@
     <string name="support_debuglog_failed_corrupt_zip">Uğursuzdur: zip fayılı pozulmuşdur</string>
     <string name="support_debuglog_failed_zip_failed">Uğursuzdur: sıxışdurma alınmadı</string>
     <string name="support_contact_label">Tərtibatçı ilə əlaqə</string>
-    <string name="support_contact_desc">Tərtibatçıya e-məktub göndərmək üçün formu doldurun.</string>
-    <string name="support_contact_welcome">Hər mesajı özüm oxuyuram və cavab verməyə çalışıram, lakin bunu tək etdiyim üçün bir az vaxt ala bilər. Səbriniz üçün təşəkkür edirik.</string>
-    <string name="support_contact_footer">Məktubunuz e-poçt vasitəsilə göndəriləcək. Cihaz və quraşdırma məlumatları avtomatik əlavə olunur. E-məktuba ekran görüntüləri və ya video əlavə edə bilərsiniz. E-poçtun bəzi hissələri ingilis dilində olacaq ki, tərtibatçı asan başa düşsün.</string>
     <string name="support_contact_category_label">Kateqoriya</string>
     <string name="support_contact_category_question_label">Sual</string>
     <string name="support_contact_category_feature_label">Funksiya sorğusu</string>
@@ -384,14 +381,10 @@
     <string name="support_contact_debuglog_picker_hint">Mövcud bir sazlama jurnalı əlavə edin və ya yenisini yazın.</string>
     <string name="support_contact_debuglog_picker_empty">Sazlama jurnalı tapilmadı. Əvvəlcə birini yazın.</string>
     <string name="support_contact_debuglog_zip_error">Sazlama jurnalını sıxışdırmaq mümkün olmadı</string>
-    <string name="support_contact_send_action">E-poçt tətbirini açın</string>
-    <string name="support_contact_no_email_app">Bu cihazda e-poçt tətbiqi tapilmadı.</string>
     <string name="support_contact_debuglog_delete_title">Sazlama jurnalı silinsin?</string>
     <string name="support_contact_debuglog_delete_message">Bu sazlama jurnalı həmişəlik silinəcək.</string>
     <string name="support_debuglog_sent_title">Jurnal göndərildi?</string>
     <string name="support_debuglog_sent_message">Sazlama jurnalı uğurla göndərildi? Jurnal silinəcək.</string>
-    <string name="support_contact_sent_title">E-poçt göndərildi?</string>
-    <string name="support_contact_sent_message">E-poçt uğurla göndərildi? Əlavə edilmiş sazlama jurnalı silinəcək.</string>
     <string name="device_settings_title">Cihaz Parametrləri</string>
     <string name="device_settings_subtitle_profile_prefix">Profil: %s</string>
     <string name="device_settings_status_not_nearby">Yaxında deyil</string>

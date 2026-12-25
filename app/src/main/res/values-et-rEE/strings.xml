@@ -363,9 +363,6 @@
     <string name="support_debuglog_failed_corrupt_zip">Nurjus: zip-fail on rikutud</string>
     <string name="support_debuglog_failed_zip_failed">Nurjus: tihendamine läks aia taha</string>
     <string name="support_contact_label">Suhtle arendajaga</string>
-    <string name="support_contact_desc">Täida ankeet, et saata arendajale meil.</string>
-    <string name="support_contact_welcome">Loen iga sõnumi ise läbi ja püüan oma parima vastata, kuid kuna töötan selle kallal üksi, võib see natuke aega võtta. Tänan kannatuse eest.</string>
-    <string name="support_contact_footer">Sõnum saadetakse meili teel. Seadme ja seadistuse teave lisandub ise. Saad meilile lisada ekraanipilte või video. Mõned osad meilist on inglise keeles, et arendaja saaks sellest hõlpsalt aru.</string>
     <string name="support_contact_category_label">Kategooria</string>
     <string name="support_contact_category_question_label">Küsimus</string>
     <string name="support_contact_category_feature_label">Uus võimalus</string>
@@ -384,14 +381,10 @@
     <string name="support_contact_debuglog_picker_hint">Lisa olemasolev silumislogi, või salvesta uus.</string>
     <string name="support_contact_debuglog_picker_empty">Silumisloge ei leitud. Salvesta esmalt üks.</string>
     <string name="support_contact_debuglog_zip_error">Silumislogi tihendamine nurjus</string>
-    <string name="support_contact_send_action">Ava meilirakendus</string>
-    <string name="support_contact_no_email_app">Sellel seadmel ei leitud meilirakendust.</string>
     <string name="support_contact_debuglog_delete_title">Kustuta silumislogi?</string>
     <string name="support_contact_debuglog_delete_message">See silumislogi kustutatakse jäädavalt.</string>
     <string name="support_debuglog_sent_title">Logi saadetud?</string>
     <string name="support_debuglog_sent_message">Kas silumislogi saadeti edukalt? Logi kustutatakse.</string>
-    <string name="support_contact_sent_title">Meil saadetud?</string>
-    <string name="support_contact_sent_message">Kas meil saadeti edukalt? Manustatud silumislogi kustutatakse.</string>
     <string name="device_settings_title">Seadme seaded</string>
     <string name="device_settings_subtitle_profile_prefix">Profiil: %s</string>
     <string name="device_settings_status_not_nearby">Pole lähedal</string>

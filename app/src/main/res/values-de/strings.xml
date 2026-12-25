@@ -363,9 +363,6 @@
     <string name="support_debuglog_failed_corrupt_zip">Fehlgeschlagen: ZIP-Datei ist beschädigt</string>
     <string name="support_debuglog_failed_zip_failed">Fehlgeschlagen: Komprimierung fehlgeschlagen</string>
     <string name="support_contact_label">Entwickler kontaktieren</string>
-    <string name="support_contact_desc">Fülle ein Formular aus, um dem Entwickler eine E-Mail zu senden.</string>
-    <string name="support_contact_welcome">Ich lese jede Nachricht selbst und gebe mein Bestes zu antworten, aber da ich alleine arbeite, kann es etwas Zeit in Anspruch nehmen. Danke für deine Geduld.</string>
-    <string name="support_contact_footer">Deine Nachricht wird per E-Mail gesendet. Geräte- und Einrichtungsinformationen werden automatisch angehängt. Du kannst Screenshots oder ein Video an die E-Mail anhängen. Einige Teile der E-Mail werden auf Englisch sein, damit der Entwickler sie leicht verstehen kann.</string>
     <string name="support_contact_category_label">Kategorie</string>
     <string name="support_contact_category_question_label">Frage</string>
     <string name="support_contact_category_feature_label">Funktionswunsch</string>
@@ -384,14 +381,10 @@
     <string name="support_contact_debuglog_picker_hint">Füge ein vorhandenes Debug-Log an oder nimm ein neues auf.</string>
     <string name="support_contact_debuglog_picker_empty">Keine Debug-Logs gefunden. Nimm zuerst eines auf.</string>
     <string name="support_contact_debuglog_zip_error">Komprimierung des Debug-Logs fehlgeschlagen</string>
-    <string name="support_contact_send_action">E-Mail-App öffnen</string>
-    <string name="support_contact_no_email_app">Keine E-Mail-App auf diesem Gerät gefunden.</string>
     <string name="support_contact_debuglog_delete_title">Debug-Log löschen?</string>
     <string name="support_contact_debuglog_delete_message">Dieses Debug-Log wird dauerhaft gelöscht.</string>
     <string name="support_debuglog_sent_title">Log gesendet?</string>
     <string name="support_debuglog_sent_message">Wurde das Debug-Protokoll erfolgreich gesendet? Das Protokoll wird gelöscht.</string>
-    <string name="support_contact_sent_title">E-Mail gesendet?</string>
-    <string name="support_contact_sent_message">Wurde die E-Mail erfolgreich gesendet? Das angehängte Debug-Protokoll wird gelöscht.</string>
     <string name="device_settings_title">Geräteeinstellungen</string>
     <string name="device_settings_subtitle_profile_prefix">Profil: %s</string>
     <string name="device_settings_status_not_nearby">Nicht in der Nähe</string>

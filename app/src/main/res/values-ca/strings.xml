@@ -364,9 +364,6 @@
     <string name="support_debuglog_failed_corrupt_zip">Error: el fitxer zip està corromput</string>
     <string name="support_debuglog_failed_zip_failed">Error: la compressió ha fallat</string>
     <string name="support_contact_label">Contacteu amb el desenvolupador</string>
-    <string name="support_contact_desc">Ompliu un formulari per enviar un correu al desenvolupador.</string>
-    <string name="support_contact_welcome">Llegeixo tots els missatges personalment i faig tot el possible per respondre, però com que treballo en això sol, puc trigar una mica. Gràcies per la vostra paciència.</string>
-    <string name="support_contact_footer">El vostre missatge s\'enviarà per correu. La informació del dispositiu i de la configuració s\'adjunta automàticament. Podeu adjuntar captures de pantalla o un vídeo al correu. Algunes parts del correu estaran en anglès perquè el desenvolupador les pugui entendre fàcilment.</string>
     <string name="support_contact_category_label">Categoria</string>
     <string name="support_contact_category_question_label">Pregunta</string>
     <string name="support_contact_category_feature_label">Sol·licitud de funció</string>
@@ -385,14 +382,10 @@
     <string name="support_contact_debuglog_picker_hint">Adjunteu un registre de depuració existent o enregistreu-ne un de nou.</string>
     <string name="support_contact_debuglog_picker_empty">No s\'han trobat registres de depuració. Enregistreu-ne un primer.</string>
     <string name="support_contact_debuglog_zip_error">No s\'ha pogut comprimir el registre de depuració</string>
-    <string name="support_contact_send_action">Obre l\'aplicació de correu</string>
-    <string name="support_contact_no_email_app">No s\'ha trobat cap aplicació de correu en aquest dispositiu.</string>
     <string name="support_contact_debuglog_delete_title">Voleu suprimir el registre de depuració?</string>
     <string name="support_contact_debuglog_delete_message">Aquest registre de depuració se suprimrirà permanentment.</string>
     <string name="support_debuglog_sent_title">S\'ha enviat el registre?</string>
     <string name="support_debuglog_sent_message">El registre de depuració s\'ha enviat correctament? El registre s\'eliminarà.</string>
-    <string name="support_contact_sent_title">S\'ha enviat el correu electrònic?</string>
-    <string name="support_contact_sent_message">El correu electrònic s\'ha enviat correctament? El registre de depuració adjunt s\'eliminarà.</string>
     <string name="device_settings_title">Configuració del dispositiu</string>
     <string name="device_settings_subtitle_profile_prefix">Perfil: %s</string>
     <string name="device_settings_subtitle_status_suffix">" · %s"</string>

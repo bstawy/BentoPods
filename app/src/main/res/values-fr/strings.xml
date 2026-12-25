@@ -363,9 +363,6 @@
     <string name="support_debuglog_failed_corrupt_zip">Échec : le fichier zip est corrompu</string>
     <string name="support_debuglog_failed_zip_failed">Échec de compression</string>
     <string name="support_contact_label">Contacter le développeur</string>
-    <string name="support_contact_desc">Remplir un formulaire pour envoyer un courriel au développeur.</string>
-    <string name="support_contact_welcome">Je lis chaque message et fais de mon mieux pour répondre. Comme j’assure seul le développement, cela peut prendre un peu de temps. Merci pour votre patience.</string>
-    <string name="support_contact_footer">Votre message sera envoyé par courriel. Les renseignements sur l’appareil et la configuration sont joints automatiquement. Vous pouvez joindre des captures d’écran ou une vidéo au courriel. Certaines parties du courriel seront en anglais afin que le développeur puisse facilement les comprendre.</string>
     <string name="support_contact_category_label">Catégorie</string>
     <string name="support_contact_category_question_label">Question</string>
     <string name="support_contact_category_feature_label">Demande de fonction</string>
@@ -384,14 +381,10 @@
     <string name="support_contact_debuglog_picker_hint">Joignez un journal de débogage existant ou enregistrez-en un nouveau.</string>
     <string name="support_contact_debuglog_picker_empty">Aucun journal de débogage n’a été trouvé. Commencez par en enregistrer un.</string>
     <string name="support_contact_debuglog_zip_error">Échec de compression du journal de débogage</string>
-    <string name="support_contact_send_action">Ouvrir l’appli de courriel</string>
-    <string name="support_contact_no_email_app">Aucune appli de courriel n’a été trouvée sur cet appareil.</string>
     <string name="support_contact_debuglog_delete_title">Supprimer le journal de débogage ?</string>
     <string name="support_contact_debuglog_delete_message">Ce journal de débogage sera supprimé irrémédiablement.</string>
     <string name="support_debuglog_sent_title">Le journal a-t-il été envoyé ?</string>
     <string name="support_debuglog_sent_message">Le journal de débogage a-t-il été envoyé ? Si oui, il sera supprimé.</string>
-    <string name="support_contact_sent_title">Le courriel a-t-il été envoyé ?</string>
-    <string name="support_contact_sent_message">Le courriel a-t-il été envoyé ? Si oui, le journal de débogage joint sera supprimé.</string>
     <string name="device_settings_title">Paramètres de l’appareil</string>
     <string name="device_settings_subtitle_profile_prefix">Profil : %s</string>
     <string name="device_settings_status_not_nearby">Pas à proximité</string>
