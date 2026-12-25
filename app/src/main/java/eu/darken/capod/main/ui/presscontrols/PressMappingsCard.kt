@@ -4,9 +4,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.twotone.Looks3
 import androidx.compose.material.icons.twotone.LooksOne
@@ -17,6 +19,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -71,6 +74,7 @@ fun PressMappingsCard(
             onLeftChange = onLeftSingle,
             onRightChange = onRightSingle,
         )
+        MappingsDivider()
         PressTypeHeader(
             icon = Icons.TwoTone.LooksTwo,
             text = stringResource(R.string.press_controls_double_press),
@@ -83,6 +87,7 @@ fun PressMappingsCard(
             onLeftChange = onLeftDouble,
             onRightChange = onRightDouble,
         )
+        MappingsDivider()
         PressTypeHeader(
             icon = Icons.TwoTone.Looks3,
             text = stringResource(R.string.press_controls_triple_press),
@@ -95,6 +100,7 @@ fun PressMappingsCard(
             onLeftChange = onLeftTriple,
             onRightChange = onRightTriple,
         )
+        MappingsDivider()
         PressTypeHeader(
             icon = Icons.TwoTone.Timer,
             text = stringResource(R.string.press_controls_long_press),
@@ -107,6 +113,7 @@ fun PressMappingsCard(
             onLeftChange = onLeftLong,
             onRightChange = onRightLong,
         )
+        Spacer(modifier = Modifier.height(8.dp))
         if (longPressOverridesAncCycle(stemActions)) {
             SettingsInfoBox(
                 text = stringResource(R.string.press_controls_long_press_anc_cycle_info),
@@ -125,6 +132,14 @@ private fun longPressOverridesAncCycle(stemActions: StemActionsConfig): Boolean 
 }
 
 @Composable
+private fun MappingsDivider() {
+    HorizontalDivider(
+        modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+        color = MaterialTheme.colorScheme.outlineVariant,
+    )
+}
+
+@Composable
 private fun MappingsCardHeader(isPro: Boolean) {
     Row(
         modifier = Modifier
@@ -135,8 +150,8 @@ private fun MappingsCardHeader(isPro: Boolean) {
         Text(
             text = stringResource(R.string.press_controls_mappings_section_title),
             style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.primary,
-            fontWeight = FontWeight.Medium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontWeight = FontWeight.SemiBold,
             modifier = Modifier
                 .weight(1f, fill = false)
                 .padding(end = 8.dp),
@@ -158,15 +173,15 @@ private fun PressTypeHeader(icon: ImageVector, text: String) {
         Icon(
             imageVector = icon,
             contentDescription = null,
-            tint = MaterialTheme.colorScheme.primary,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(20.dp),
         )
         Spacer(modifier = Modifier.width(8.dp))
         Text(
             text = text,
             style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.primary,
-            fontWeight = FontWeight.Medium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontWeight = FontWeight.SemiBold,
         )
     }
 }
@@ -257,6 +272,7 @@ private fun StemActionDropdown(
             modifier = Modifier
                 .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
                 .fillMaxWidth(),
+            shape = RoundedCornerShape(12.dp),
             textStyle = MaterialTheme.typography.bodySmall,
         )
         ExposedDropdownMenu(

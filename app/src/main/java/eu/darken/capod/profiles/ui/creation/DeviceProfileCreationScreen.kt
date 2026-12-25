@@ -6,6 +6,8 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -18,9 +20,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.twotone.ArrowBack
 import androidx.compose.material.icons.twotone.Check
 import androidx.compose.material.icons.twotone.Delete
 import androidx.compose.material.icons.twotone.DevicesOther
@@ -28,9 +30,10 @@ import androidx.compose.material.icons.twotone.Key
 import androidx.compose.material.icons.twotone.Link
 import androidx.compose.material.icons.twotone.Save
 import androidx.compose.material.icons.twotone.SettingsInputAntenna
+import androidx.compose.material.icons.twotone.Visibility
+import androidx.compose.material.icons.twotone.VisibilityOff
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
@@ -48,6 +51,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -57,10 +61,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -69,10 +77,12 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import eu.darken.capod.R
 import eu.darken.capod.common.bluetooth.BluetoothDevice2
+import eu.darken.capod.common.compose.BentoIcons
 import eu.darken.capod.common.compose.Preview2
 import eu.darken.capod.common.compose.PreviewWrapper
 import eu.darken.capod.common.error.ErrorEventHandler
 import eu.darken.capod.common.navigation.NavigationEventHandler
+import eu.darken.capod.common.settings.SettingsSection
 import eu.darken.capod.common.toHex
 import eu.darken.capod.main.ui.overview.cards.components.StatusChip
 import eu.darken.capod.pods.core.apple.PodModel
@@ -206,13 +216,26 @@ fun DeviceProfileCreationScreen(
     }
 
     Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(
-                title = { Text(text = title) },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.background,
+                ),
+                title = {
+                    // BentoPods: iOS large title.
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.headlineLarge,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.TwoTone.ArrowBack,
+                            imageVector = BentoIcons.ChevronLeft,
                             contentDescription = null,
                         )
                     }
@@ -226,7 +249,7 @@ fun DeviceProfileCreationScreen(
                             imageVector = Icons.TwoTone.Save,
                             contentDescription = stringResource(R.string.profiles_save_action),
                             tint = if (state.canSave) {
-                                MaterialTheme.colorScheme.onSurface
+                                MaterialTheme.colorScheme.primary
                             } else {
                                 MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
                             },
@@ -237,6 +260,7 @@ fun DeviceProfileCreationScreen(
                             Icon(
                                 imageVector = Icons.TwoTone.Delete,
                                 contentDescription = stringResource(R.string.profiles_delete_action),
+                                tint = MaterialTheme.colorScheme.error,
                             )
                         }
                     }
@@ -251,7 +275,7 @@ fun DeviceProfileCreationScreen(
                 .imePadding()
                 .verticalScroll(rememberScrollState())
                 .padding(innerPadding)
-                .padding(16.dp),
+                .padding(vertical = 8.dp),
         ) {
             DeviceInfoCard(
                 name = state.name,
@@ -266,7 +290,7 @@ fun DeviceProfileCreationScreen(
             )
 
             state.deviceLink?.let { link ->
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(4.dp))
                 DeviceLinkCard(
                     status = link,
                     unlinkStopsAudioControl = state.unlinkStopsAudioControl,
@@ -275,7 +299,7 @@ fun DeviceProfileCreationScreen(
                 )
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(4.dp))
 
             KeyCard(
                 title = stringResource(R.string.profiles_identitykey_label),
@@ -285,7 +309,7 @@ fun DeviceProfileCreationScreen(
                 onKeyGuide = onKeyGuide,
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(4.dp))
 
             KeyCard(
                 title = stringResource(R.string.profiles_maindevice_encryptionkey_label),
@@ -295,7 +319,7 @@ fun DeviceProfileCreationScreen(
                 onKeyGuide = onKeyGuide,
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(4.dp))
 
             SignalQualityCard(
                 minimumSignalQuality = state.minimumSignalQuality,
@@ -316,19 +340,29 @@ private fun ProfileSectionCard(
     headerEnd: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    ElevatedCard(modifier = modifier.fillMaxWidth()) {
+    // BentoPods: iOS grouped card (white surface, hairline border, generous radius).
+    SettingsSection(modifier = modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    modifier = Modifier.size(20.dp),
-                    tint = MaterialTheme.colorScheme.primary,
-                )
-                Spacer(modifier = Modifier.width(8.dp))
+                Box(
+                    modifier = Modifier
+                        .padding(end = 12.dp)
+                        .size(32.dp)
+                        .clip(RoundedCornerShape(9.dp))
+                        .background(MaterialTheme.colorScheme.primaryContainer),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = null,
+                        modifier = Modifier.size(19.dp),
+                        tint = MaterialTheme.colorScheme.primary,
+                    )
+                }
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.weight(1f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -338,13 +372,16 @@ private fun ProfileSectionCard(
                     headerEnd()
                 }
             }
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(6.dp))
             Text(
                 text = description,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
+            HorizontalDivider(
+                modifier = Modifier.padding(vertical = 12.dp),
+                color = MaterialTheme.colorScheme.outlineVariant,
+            )
             content()
         }
     }
@@ -467,6 +504,7 @@ private fun DeviceInfoCard(
             isError = nameError != null,
             supportingText = nameError?.let { { Text(text = it) } },
             singleLine = true,
+            shape = RoundedCornerShape(12.dp),
             modifier = Modifier.fillMaxWidth(),
         )
 
@@ -494,6 +532,7 @@ private fun DeviceInfoCard(
                     }
                 },
                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = modelExpanded) },
+                shape = RoundedCornerShape(12.dp),
                 modifier = Modifier
                     .fillMaxWidth()
                     .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
@@ -546,6 +585,7 @@ private fun DeviceInfoCard(
                 readOnly = true,
                 label = { Text(text = stringResource(R.string.profiles_paired_device_label)) },
                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = deviceExpanded) },
+                shape = RoundedCornerShape(12.dp),
                 modifier = Modifier
                     .fillMaxWidth()
                     .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
@@ -623,6 +663,8 @@ private fun KeyCard(
     val exampleKey = "FE-D0-1C-54-11-81-BC-BC-87-D2-C4-3F-31-64-5F-EE"
 
     var textFieldValue by rememberSaveable { mutableStateOf(keyValue?.toHex() ?: "") }
+    // BentoPods: keys are masked by default; eye toggle reveals for paste verification.
+    var keyVisible by rememberSaveable { mutableStateOf(false) }
     var keyError by rememberSaveable { mutableStateOf<String?>(null) }
 
     // Sync from external state changes (e.g. profile load)
@@ -697,7 +739,21 @@ private fun KeyCard(
             isError = keyError != null,
             supportingText = keyError?.let { { Text(text = it) } },
             singleLine = true,
+            visualTransformation = if (keyVisible) {
+                VisualTransformation.None
+            } else {
+                PasswordVisualTransformation()
+            },
+            trailingIcon = {
+                IconButton(onClick = { keyVisible = !keyVisible }) {
+                    Icon(
+                        imageVector = if (keyVisible) Icons.TwoTone.VisibilityOff else Icons.TwoTone.Visibility,
+                        contentDescription = null,
+                    )
+                }
+            },
             textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
+            shape = RoundedCornerShape(12.dp),
             modifier = Modifier.fillMaxWidth(),
         )
 

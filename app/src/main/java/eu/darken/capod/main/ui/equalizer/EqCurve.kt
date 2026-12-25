@@ -30,8 +30,8 @@ fun EqCurve(
     isActive: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    val lineColor = if (isActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
-    val zeroColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)
+    val lineColor = if (isActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+    val zeroColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f)
     val bands = if (isActive) listOf(low, mid, high) else List(3) { CUSTOM_EQ_NEUTRAL }
 
     Canvas(modifier = modifier) {

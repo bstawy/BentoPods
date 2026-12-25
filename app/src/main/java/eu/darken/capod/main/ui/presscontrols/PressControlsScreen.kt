@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.twotone.ArrowBack
 import androidx.compose.material.icons.twotone.RestartAlt
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -21,6 +20,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -31,6 +31,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -38,12 +40,14 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import eu.darken.capod.R
+import eu.darken.capod.common.compose.BentoIcons
 import eu.darken.capod.common.compose.Preview2
 import eu.darken.capod.common.compose.PreviewWrapper
 import eu.darken.capod.common.compose.preview.MockPodDataProvider
 import eu.darken.capod.common.navigation.NavigationEventHandler
 import eu.darken.capod.common.settings.InfoBoxType
 import eu.darken.capod.common.settings.SettingsInfoBox
+import eu.darken.capod.common.settings.SettingsSection
 import eu.darken.capod.monitor.core.PodDevice
 import eu.darken.capod.pods.core.apple.PodModel
 import eu.darken.capod.pods.core.apple.aap.AapPodState
@@ -182,13 +186,26 @@ fun PressControlsScreen(
     }
 
     Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.press_controls_title)) },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.background,
+                ),
+                title = {
+                    // BentoPods: iOS large title.
+                    Text(
+                        text = stringResource(R.string.press_controls_title),
+                        style = MaterialTheme.typography.headlineLarge,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                },
                 navigationIcon = {
                     IconButton(onClick = onNavigateUp) {
-                        Icon(Icons.AutoMirrored.TwoTone.ArrowBack, contentDescription = null)
+                        Icon(BentoIcons.ChevronLeft, contentDescription = null)
                     }
                 },
                 actions = {
@@ -219,31 +236,32 @@ fun PressControlsScreen(
             }
 
             // ── Press timing (device-scoped AAP settings) ────────────────────
-            if (hasPressSpeed) {
-                item("press_speed") {
-                    PressSpeedSetting(
-                        selected = device.pressSpeed!!.value,
-                        onSelected = onPressSpeedChange,
-                        enabled = state.isAapReady,
-                    )
-                }
-            }
-            if (hasPressHoldDuration) {
-                item("press_hold") {
-                    PressHoldDurationSetting(
-                        selected = device.pressHoldDuration!!.value,
-                        onSelected = onPressHoldDurationChange,
-                        enabled = state.isAapReady,
-                    )
-                }
-            }
-            if (hasEndCallMuteMic) {
-                item("call_controls") {
-                    CallControlSettings(
-                        current = device.endCallMuteMic!!,
-                        onChange = onEndCallMuteMicChange,
-                        enabled = state.isAapReady,
-                    )
+            if (hasPressSpeed || hasPressHoldDuration || hasEndCallMuteMic) {
+                item("press_settings") {
+                    // BentoPods: one iOS grouped card for the timing/call settings.
+                    SettingsSection {
+                        if (hasPressSpeed) {
+                            PressSpeedSetting(
+                                selected = device.pressSpeed!!.value,
+                                onSelected = onPressSpeedChange,
+                                enabled = state.isAapReady,
+                            )
+                        }
+                        if (hasPressHoldDuration) {
+                            PressHoldDurationSetting(
+                                selected = device.pressHoldDuration!!.value,
+                                onSelected = onPressHoldDurationChange,
+                                enabled = state.isAapReady,
+                            )
+                        }
+                        if (hasEndCallMuteMic) {
+                            CallControlSettings(
+                                current = device.endCallMuteMic!!,
+                                onChange = onEndCallMuteMicChange,
+                                enabled = state.isAapReady,
+                            )
+                        }
+                    }
                 }
             }
 

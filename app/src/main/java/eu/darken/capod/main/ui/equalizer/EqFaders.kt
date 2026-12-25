@@ -81,9 +81,9 @@ fun EqFaders(
     }
 
     // One colour for both directions: a cut isn't worse than a boost, the sign says which it is.
-    val accent = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
+    val accent = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
     val track = MaterialTheme.colorScheme.surfaceContainerHighest
-    val zero = MaterialTheme.colorScheme.outline.copy(alpha = 0.6f)
+    val zero = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
     val knob = MaterialTheme.colorScheme.onSurface
 
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
