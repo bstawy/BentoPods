@@ -9,14 +9,13 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.twotone.ArrowBack
 import androidx.compose.material.icons.automirrored.twotone.MenuBook
 import androidx.compose.material.icons.twotone.BugReport
 import androidx.compose.material.icons.twotone.Cancel
@@ -27,6 +26,7 @@ import androidx.compose.material.icons.twotone.Settings
 import androidx.compose.material.icons.twotone.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -35,6 +35,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -49,6 +50,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -57,6 +59,7 @@ import eu.darken.capod.common.PrivacyPolicy
 import eu.darken.capod.common.SystemTimeSource
 import eu.darken.capod.common.WebpageTool
 import eu.darken.capod.common.compose.ConfirmationDialog
+import eu.darken.capod.common.compose.BentoIcons
 import eu.darken.capod.common.compose.Preview2
 import eu.darken.capod.common.compose.PreviewWrapper
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -66,7 +69,7 @@ import eu.darken.capod.common.debug.recording.ui.RecorderConsentDialog
 import eu.darken.capod.common.error.ErrorEventHandler
 import eu.darken.capod.common.navigation.NavigationEventHandler
 import eu.darken.capod.common.settings.SettingsBaseItem
-import eu.darken.capod.common.settings.SettingsCategoryHeader
+import eu.darken.capod.common.settings.SettingsSection
 
 private sealed interface SupportDialog {
     data object Consent : SupportDialog
@@ -215,13 +218,26 @@ fun SupportScreen(
 
     Scaffold(
         modifier = modifier,
+        containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(
-                title = { Text(text = stringResource(R.string.settings_support_label)) },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.background,
+                ),
+                title = {
+                    // BentoPods: iOS large title (mirrors DeviceSettingsScreen).
+                    Text(
+                        text = stringResource(R.string.settings_support_label),
+                        style = MaterialTheme.typography.headlineLarge,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                },
                 navigationIcon = {
                     IconButton(onClick = onNavigateUp) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.TwoTone.ArrowBack,
+                            imageVector = BentoIcons.ChevronLeft,
                             contentDescription = null,
                         )
                     }
@@ -234,92 +250,89 @@ fun SupportScreen(
             contentPadding = innerPadding,
         ) {
             item {
-                SettingsBaseItem(
-                    title = stringResource(R.string.troubleshooter_title),
-                    subtitle = stringResource(R.string.troubleshooter_summary),
-                    icon = Icons.TwoTone.Settings,
-                    onClick = onTroubleShooter,
-                )
-            }
-            item {
-                SettingsCategoryHeader(text = stringResource(R.string.settings_category_gethelp_label))
-            }
-            item {
-                SettingsBaseItem(
-                    title = stringResource(R.string.settings_wiki_label),
-                    subtitle = stringResource(R.string.settings_wiki_description),
-                    icon = Icons.AutoMirrored.TwoTone.MenuBook,
-                    onClick = onWiki,
-                )
-            }
-            item {
-                SettingsBaseItem(
-                    title = stringResource(R.string.issue_tracker_label),
-                    subtitle = stringResource(R.string.issue_tracker_description),
-                    iconPainter = painterResource(R.drawable.ic_github_onsurface),
-                    onClick = onIssueTracker,
-                )
-            }
-            item {
-                SettingsBaseItem(
-                    title = stringResource(R.string.discord_label),
-                    subtitle = stringResource(R.string.discord_description),
-                    iconPainter = painterResource(R.drawable.ic_discord_onsurface),
-                    onClick = onDiscord,
-                )
-            }
-            item {
-                SettingsBaseItem(
-                    title = stringResource(R.string.support_contact_label),
-                    subtitle = stringResource(R.string.support_contact_desc),
-                    iconPainter = painterResource(R.drawable.ic_contact_support_24),
-                    onClick = onContactDeveloper,
-                )
-            }
-            item {
-                SettingsCategoryHeader(text = stringResource(R.string.settings_category_debug_label))
-            }
-            item {
-                SettingsBaseItem(
-                    title = if (state.isRecording) {
-                        stringResource(R.string.debug_debuglog_stop_action)
-                    } else {
-                        stringResource(R.string.debug_debuglog_record_action)
-                    },
-                    subtitle = if (state.isRecording) {
-                        state.currentLogPath?.path
-                    } else {
-                        stringResource(R.string.support_debuglog_desc)
-                    },
-                    icon = if (state.isRecording) {
-                        Icons.TwoTone.Cancel
-                    } else {
-                        Icons.TwoTone.BugReport
-                    },
-                    onClick = onDebugLogToggle,
-                )
-            }
-            if (state.sessions.isNotEmpty()) {
-                item {
-                    val nonRecordingSessions = state.sessions.count { it !is DebugSession.Recording }
-                    val logSizeFormatted = Formatter.formatShortFileSize(context, state.logFolderSize)
+                SettingsSection {
                     SettingsBaseItem(
-                        title = stringResource(R.string.support_debuglog_sessions_label),
-                        subtitle = if (nonRecordingSessions > 0) {
-                            pluralStringResource(
-                                R.plurals.support_debuglog_folder_summary,
-                                nonRecordingSessions,
-                                nonRecordingSessions,
-                                logSizeFormatted,
-                            )
-                        } else {
-                            stringResource(R.string.support_debuglog_sessions_desc)
-                        },
-                        iconPainter = painterResource(R.drawable.ic_delete_sweep_24),
-                        onClick = { showSessionsSheet = true },
+                        title = stringResource(R.string.troubleshooter_title),
+                        subtitle = stringResource(R.string.troubleshooter_summary),
+                        icon = Icons.TwoTone.Settings,
+                        onClick = onTroubleShooter,
                     )
                 }
             }
+            item {
+                SettingsSection(title = stringResource(R.string.settings_category_gethelp_label)) {
+                    SettingsBaseItem(
+                        title = stringResource(R.string.settings_wiki_label),
+                        subtitle = stringResource(R.string.settings_wiki_description),
+                        icon = Icons.AutoMirrored.TwoTone.MenuBook,
+                        onClick = onWiki,
+                    )
+                    SettingsRowDivider()
+                    SettingsBaseItem(
+                        title = stringResource(R.string.issue_tracker_label),
+                        subtitle = stringResource(R.string.issue_tracker_description),
+                        iconPainter = painterResource(R.drawable.ic_github_onsurface),
+                        onClick = onIssueTracker,
+                    )
+                    SettingsRowDivider()
+                    SettingsBaseItem(
+                        title = stringResource(R.string.discord_label),
+                        subtitle = stringResource(R.string.discord_description),
+                        iconPainter = painterResource(R.drawable.ic_discord_onsurface),
+                        onClick = onDiscord,
+                    )
+                    SettingsRowDivider()
+                    SettingsBaseItem(
+                        title = stringResource(R.string.support_contact_label),
+                        subtitle = stringResource(R.string.support_contact_desc),
+                        iconPainter = painterResource(R.drawable.ic_contact_support_24),
+                        onClick = onContactDeveloper,
+                    )
+                }
+            }
+            item {
+                SettingsSection(title = stringResource(R.string.settings_category_debug_label)) {
+                    SettingsBaseItem(
+                        title = if (state.isRecording) {
+                            stringResource(R.string.debug_debuglog_stop_action)
+                        } else {
+                            stringResource(R.string.debug_debuglog_record_action)
+                        },
+                        subtitle = if (state.isRecording) {
+                            state.currentLogPath?.path
+                        } else {
+                            stringResource(R.string.support_debuglog_desc)
+                        },
+                        icon = if (state.isRecording) {
+                            Icons.TwoTone.Cancel
+                        } else {
+                            Icons.TwoTone.BugReport
+                        },
+                        onClick = onDebugLogToggle,
+                    )
+                    if (state.sessions.isNotEmpty()) {
+                        SettingsRowDivider()
+                        val nonRecordingSessions = state.sessions.count { it !is DebugSession.Recording }
+                        val logSizeFormatted = Formatter.formatShortFileSize(context, state.logFolderSize)
+                        SettingsBaseItem(
+                            title = stringResource(R.string.support_debuglog_sessions_label),
+                            subtitle = if (nonRecordingSessions > 0) {
+                                pluralStringResource(
+                                    R.plurals.support_debuglog_folder_summary,
+                                    nonRecordingSessions,
+                                    nonRecordingSessions,
+                                    logSizeFormatted,
+                                )
+                            } else {
+                                stringResource(R.string.support_debuglog_sessions_desc)
+                            },
+                            iconPainter = painterResource(R.drawable.ic_delete_sweep_24),
+                            onClick = { showSessionsSheet = true },
+                        )
+                    }
+                }
+            }
+            item { Spacer(modifier = Modifier.height(16.dp)) }
         }
     }
 
@@ -336,6 +349,15 @@ fun SupportScreen(
             },
         )
     }
+}
+
+@Composable
+private fun SettingsRowDivider() {
+    // Hairline inset to the row text (16dp padding + 32dp icon tile + 16dp gap).
+    HorizontalDivider(
+        modifier = Modifier.padding(start = 64.dp, end = 16.dp),
+        color = MaterialTheme.colorScheme.outlineVariant,
+    )
 }
 
 @Composable

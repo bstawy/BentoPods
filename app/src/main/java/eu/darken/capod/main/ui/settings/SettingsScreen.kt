@@ -1,9 +1,11 @@
 package eu.darken.capod.main.ui.settings
 
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.twotone.ArrowBack
 import androidx.compose.material.icons.twotone.Book
 import androidx.compose.material.icons.automirrored.twotone.MenuBook
 import androidx.compose.material.icons.twotone.DevicesOther
@@ -12,18 +14,25 @@ import androidx.compose.material.icons.twotone.Settings
 import androidx.compose.material.icons.twotone.Stars
 import androidx.compose.material.icons.twotone.SupportAgent
 import androidx.compose.material.icons.twotone.Translate
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import eu.darken.capod.R
+import eu.darken.capod.common.compose.BentoIcons
 import eu.darken.capod.common.compose.Preview2
 import eu.darken.capod.common.compose.PreviewWrapper
 import eu.darken.capod.common.BuildConfigWrap
@@ -33,7 +42,7 @@ import eu.darken.capod.common.error.ErrorEventHandler
 import eu.darken.capod.common.navigation.Nav
 import eu.darken.capod.common.navigation.NavigationEventHandler
 import eu.darken.capod.common.settings.SettingsBaseItem
-import eu.darken.capod.common.settings.SettingsCategoryHeader
+import eu.darken.capod.common.settings.SettingsSection
 import eu.darken.capod.common.upgrade.ui.settingsUpgradeStatusTitle
 
 @Composable
@@ -78,15 +87,26 @@ fun SettingsScreen(
 ) {
     Scaffold(
         modifier = modifier,
+        containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.background,
+                ),
                 title = {
-                    Text(text = stringResource(R.string.settings_label))
+                    // BentoPods: iOS large title (mirrors DeviceSettingsScreen).
+                    Text(
+                        text = stringResource(R.string.settings_label),
+                        style = MaterialTheme.typography.headlineLarge,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 },
                 navigationIcon = {
                     IconButton(onClick = onNavigateUp) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.TwoTone.ArrowBack,
+                            imageVector = BentoIcons.ChevronLeft,
                             contentDescription = null,
                         )
                     }
@@ -110,87 +130,91 @@ fun SettingsScreen(
             contentPadding = innerPadding,
         ) {
             item {
-                SettingsBaseItem(
-                    title = stringResource(R.string.settings_general_label),
-                    subtitle = stringResource(R.string.settings_general_description),
-                    icon = Icons.TwoTone.Settings,
-                    onClick = onGeneralSettings,
-                )
+                SettingsSection {
+                    SettingsBaseItem(
+                        title = stringResource(R.string.settings_general_label),
+                        subtitle = stringResource(R.string.settings_general_description),
+                        icon = Icons.TwoTone.Settings,
+                        onClick = onGeneralSettings,
+                    )
+                    SettingsRowDivider()
+                    SettingsBaseItem(
+                        title = stringResource(R.string.settings_devices_label),
+                        subtitle = stringResource(R.string.settings_devices_description),
+                        icon = Icons.TwoTone.DevicesOther,
+                        onClick = onDeviceManager,
+                    )
+                }
             }
             item {
-                SettingsBaseItem(
-                    title = stringResource(R.string.settings_devices_label),
-                    subtitle = stringResource(R.string.settings_devices_description),
-                    icon = Icons.TwoTone.DevicesOther,
-                    onClick = onDeviceManager,
-                )
+                SettingsSection(title = stringResource(R.string.settings_category_other_label)) {
+                    // Always visible: owners need a way to check their Pro/supporter status, and
+                    // non-owners get another path to the upgrade screen. settingsUpgradeStatusTitle()
+                    // has a separate implementation per flavor source set, reading the same resource
+                    // its own upgrade screen titles itself with — so this row can't drift from it.
+                    // The subtitle resource is flavor-overridden (foss vs gplay values) directly.
+                    SettingsBaseItem(
+                        title = settingsUpgradeStatusTitle(),
+                        subtitle = stringResource(R.string.settings_upgrade_status_description),
+                        icon = Icons.TwoTone.Stars,
+                        onClick = onUpgradeStatus,
+                    )
+                    SettingsRowDivider()
+                    SettingsBaseItem(
+                        title = stringResource(R.string.settings_support_label),
+                        subtitle = stringResource(R.string.settings_support_description),
+                        icon = Icons.TwoTone.SupportAgent,
+                        onClick = onSupport,
+                    )
+                    SettingsRowDivider()
+                    SettingsBaseItem(
+                        title = stringResource(R.string.settings_wiki_label),
+                        subtitle = stringResource(R.string.settings_wiki_description),
+                        icon = Icons.AutoMirrored.TwoTone.MenuBook,
+                        onClick = onWiki,
+                    )
+                    SettingsRowDivider()
+                    SettingsBaseItem(
+                        title = stringResource(R.string.changelog_label),
+                        subtitle = BuildConfigWrap.VERSION_DESCRIPTION,
+                        iconPainter = painterResource(R.drawable.ic_changelog_onsurface),
+                        onClick = onChangelog,
+                    )
+                    SettingsRowDivider()
+                    SettingsBaseItem(
+                        title = stringResource(R.string.help_translate_label),
+                        subtitle = stringResource(R.string.help_translate_description),
+                        icon = Icons.TwoTone.Translate,
+                        onClick = onHelpTranslate,
+                    )
+                    SettingsRowDivider()
+                    SettingsBaseItem(
+                        title = stringResource(R.string.settings_acknowledgements_label),
+                        subtitle = stringResource(R.string.general_thank_you_label),
+                        icon = Icons.TwoTone.Favorite,
+                        onClick = onAcknowledgements,
+                    )
+                    SettingsRowDivider()
+                    SettingsBaseItem(
+                        title = stringResource(R.string.settings_privacy_policy_label),
+                        subtitle = stringResource(R.string.settings_privacy_policy_desc),
+                        icon = Icons.TwoTone.Book,
+                        onClick = onPrivacyPolicy,
+                    )
+                }
             }
-            item {
-                SettingsCategoryHeader(text = stringResource(R.string.settings_category_other_label))
-            }
-            item {
-                // Always visible: owners need a way to check their Pro/supporter status, and
-                // non-owners get another path to the upgrade screen. settingsUpgradeStatusTitle()
-                // has a separate implementation per flavor source set, reading the same resource
-                // its own upgrade screen titles itself with — so this row can't drift from it.
-                // The subtitle resource is flavor-overridden (foss vs gplay values) directly.
-                SettingsBaseItem(
-                    title = settingsUpgradeStatusTitle(),
-                    subtitle = stringResource(R.string.settings_upgrade_status_description),
-                    icon = Icons.TwoTone.Stars,
-                    onClick = onUpgradeStatus,
-                )
-            }
-            item {
-                SettingsBaseItem(
-                    title = stringResource(R.string.settings_support_label),
-                    subtitle = stringResource(R.string.settings_support_description),
-                    icon = Icons.TwoTone.SupportAgent,
-                    onClick = onSupport,
-                )
-            }
-            item {
-                SettingsBaseItem(
-                    title = stringResource(R.string.settings_wiki_label),
-                    subtitle = stringResource(R.string.settings_wiki_description),
-                    icon = Icons.AutoMirrored.TwoTone.MenuBook,
-                    onClick = onWiki,
-                )
-            }
-            item {
-                SettingsBaseItem(
-                    title = stringResource(R.string.changelog_label),
-                    subtitle = BuildConfigWrap.VERSION_DESCRIPTION,
-                    iconPainter = painterResource(R.drawable.ic_changelog_onsurface),
-                    onClick = onChangelog,
-                )
-            }
-            item {
-                SettingsBaseItem(
-                    title = stringResource(R.string.help_translate_label),
-                    subtitle = stringResource(R.string.help_translate_description),
-                    icon = Icons.TwoTone.Translate,
-                    onClick = onHelpTranslate,
-                )
-            }
-            item {
-                SettingsBaseItem(
-                    title = stringResource(R.string.settings_acknowledgements_label),
-                    subtitle = stringResource(R.string.general_thank_you_label),
-                    icon = Icons.TwoTone.Favorite,
-                    onClick = onAcknowledgements,
-                )
-            }
-            item {
-                SettingsBaseItem(
-                    title = stringResource(R.string.settings_privacy_policy_label),
-                    subtitle = stringResource(R.string.settings_privacy_policy_desc),
-                    icon = Icons.TwoTone.Book,
-                    onClick = onPrivacyPolicy,
-                )
-            }
+            item { Spacer(modifier = Modifier.height(16.dp)) }
         }
     }
+}
+
+@Composable
+private fun SettingsRowDivider() {
+    // Hairline inset to the row text (16dp padding + 32dp icon tile + 16dp gap).
+    HorizontalDivider(
+        modifier = Modifier.padding(start = 64.dp, end = 16.dp),
+        color = MaterialTheme.colorScheme.outlineVariant,
+    )
 }
 
 @Preview2

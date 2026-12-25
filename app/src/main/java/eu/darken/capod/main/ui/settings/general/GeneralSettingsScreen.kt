@@ -1,10 +1,12 @@
 package eu.darken.capod.main.ui.settings.general
 
 import android.os.Build
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.twotone.ArrowBack
 import androidx.compose.material.icons.twotone.AccountTree
 import androidx.compose.material.icons.twotone.BatteryStd
 import androidx.compose.material.icons.twotone.Contrast
@@ -16,11 +18,14 @@ import androidx.compose.material.icons.twotone.Palette
 import androidx.compose.material.icons.twotone.Tune
 import androidx.compose.material.icons.twotone.VisibilityOff
 import androidx.compose.material.icons.automirrored.twotone.ViewList
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -28,15 +33,19 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import eu.darken.capod.R
+import eu.darken.capod.common.compose.BentoIcons
 import eu.darken.capod.common.compose.Preview2
 import eu.darken.capod.common.compose.PreviewWrapper
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import eu.darken.capod.common.error.ErrorEventHandler
 import eu.darken.capod.common.navigation.NavigationEventHandler
 import eu.darken.capod.common.settings.SettingsBaseItem
-import eu.darken.capod.common.settings.SettingsCategoryHeader
+import eu.darken.capod.common.settings.SettingsSection
 import eu.darken.capod.common.settings.SettingsListPreferenceItem
 import eu.darken.capod.common.settings.SettingsSwitchItem
 import eu.darken.capod.common.settings.ThemeColorSelectorDialog
@@ -96,13 +105,26 @@ fun GeneralSettingsScreen(
 
     Scaffold(
         modifier = modifier,
+        containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(
-                title = { Text(text = stringResource(R.string.settings_general_label)) },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.background,
+                ),
+                title = {
+                    // BentoPods: iOS large title (mirrors DeviceSettingsScreen).
+                    Text(
+                        text = stringResource(R.string.settings_general_label),
+                        style = MaterialTheme.typography.headlineLarge,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                },
                 navigationIcon = {
                     IconButton(onClick = onNavigateUp) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.TwoTone.ArrowBack,
+                            imageVector = BentoIcons.ChevronLeft,
                             contentDescription = null,
                         )
                     }
@@ -115,146 +137,150 @@ fun GeneralSettingsScreen(
             contentPadding = innerPadding,
         ) {
             item {
-                SettingsCategoryHeader(text = stringResource(R.string.settings_category_appearance_label))
-            }
-            item {
-                if (!state.isUpgradeLocked) {
-                    SettingsListPreferenceItem(
-                        icon = Icons.TwoTone.DarkMode,
-                        title = stringResource(R.string.ui_theme_mode_label),
-                        entries = ThemeMode.entries,
-                        selectedEntry = state.themeState.mode,
-                        onEntrySelected = onThemeModeSelected,
-                        entryLabel = { stringResource(it.labelRes) },
-                    )
-                } else {
+                SettingsSection(title = stringResource(R.string.settings_category_appearance_label)) {
+                    if (!state.isUpgradeLocked) {
+                        SettingsListPreferenceItem(
+                            icon = Icons.TwoTone.DarkMode,
+                            title = stringResource(R.string.ui_theme_mode_label),
+                            entries = ThemeMode.entries,
+                            selectedEntry = state.themeState.mode,
+                            onEntrySelected = onThemeModeSelected,
+                            entryLabel = { stringResource(it.labelRes) },
+                        )
+                    } else {
+                        SettingsBaseItem(
+                            icon = Icons.TwoTone.DarkMode,
+                            title = stringResource(R.string.ui_theme_mode_label),
+                            value = stringResource(state.themeState.mode.labelRes),
+                            showValueArrow = false,
+                            onClick = onUpgrade,
+                            requiresUpgrade = true,
+                        )
+                    }
+
+                    SettingsRowDivider()
+                    if (!state.isUpgradeLocked) {
+                        SettingsListPreferenceItem(
+                            icon = Icons.TwoTone.Contrast,
+                            title = stringResource(R.string.ui_theme_style_label),
+                            entries = ThemeStyle.entries,
+                            selectedEntry = state.themeState.style,
+                            onEntrySelected = onThemeStyleSelected,
+                            entryLabel = { stringResource(it.labelRes) },
+                        )
+                    } else {
+                        SettingsBaseItem(
+                            icon = Icons.TwoTone.Contrast,
+                            title = stringResource(R.string.ui_theme_style_label),
+                            value = stringResource(state.themeState.style.labelRes),
+                            showValueArrow = false,
+                            onClick = onUpgrade,
+                            requiresUpgrade = true,
+                        )
+                    }
+
+                    SettingsRowDivider()
                     SettingsBaseItem(
-                        icon = Icons.TwoTone.DarkMode,
-                        title = stringResource(R.string.ui_theme_mode_label),
-                        value = stringResource(state.themeState.mode.labelRes),
-                        showValueArrow = false,
-                        onClick = onUpgrade,
-                        requiresUpgrade = true,
+                        title = stringResource(R.string.ui_theme_color_label),
+                        disabledReason = stringResource(R.string.ui_theme_color_disabled_materialyou),
+                        value = if (isMaterialYouActive) null else stringResource(state.themeState.color.labelRes),
+                        showValueArrow = !state.isUpgradeLocked,
+                        icon = Icons.TwoTone.Palette,
+                        onClick = {
+                            if (state.isUpgradeLocked) onUpgrade() else showColorDialog = true
+                        },
+                        enabled = !isMaterialYouActive,
+                        requiresUpgrade = state.isUpgradeLocked && !isMaterialYouActive,
                     )
+
                 }
             }
             item {
-                if (!state.isUpgradeLocked) {
-                    SettingsListPreferenceItem(
-                        icon = Icons.TwoTone.Contrast,
-                        title = stringResource(R.string.ui_theme_style_label),
-                        entries = ThemeStyle.entries,
-                        selectedEntry = state.themeState.style,
-                        onEntrySelected = onThemeStyleSelected,
-                        entryLabel = { stringResource(it.labelRes) },
+                SettingsSection(title = stringResource(R.string.settings_category_other_label)) {
+                    SettingsSwitchItem(
+                        icon = Icons.TwoTone.Notifications,
+                        title = stringResource(R.string.settings_monitor_connected_notification_label),
+                        subtitle = stringResource(R.string.settings_monitor_connected_notification_description),
+                        checked = state.showConnectedNotification,
+                        onCheckedChange = onShowConnectedNotificationChanged,
                     )
-                } else {
-                    SettingsBaseItem(
-                        icon = Icons.TwoTone.Contrast,
-                        title = stringResource(R.string.ui_theme_style_label),
-                        value = stringResource(state.themeState.style.labelRes),
-                        showValueArrow = false,
-                        onClick = onUpgrade,
-                        requiresUpgrade = true,
+
+                    SettingsRowDivider()
+                    SettingsSwitchItem(
+                        icon = Icons.AutoMirrored.TwoTone.Message,
+                        title = stringResource(R.string.settings_keep_notification_after_disconnect_label),
+                        subtitle = stringResource(R.string.settings_keep_notification_after_disconnect_description),
+                        checked = state.keepNotificationAfterDisconnect,
+                        onCheckedChange = onKeepNotificationAfterDisconnectChanged,
+                        enabled = state.showConnectedNotification,
                     )
+
+                    SettingsRowDivider()
+                    SettingsSwitchItem(
+                        icon = Icons.TwoTone.BatteryStd,
+                        title = stringResource(R.string.settings_monitor_statusbar_battery_label),
+                        subtitle = stringResource(R.string.settings_monitor_statusbar_battery_description),
+                        checked = state.showBatteryInStatusBar,
+                        onCheckedChange = onShowBatteryInStatusBarChanged,
+                    )
+
+                    SettingsRowDivider()
+                    SettingsSwitchItem(
+                        icon = Icons.TwoTone.VisibilityOff,
+                        title = stringResource(R.string.settings_overview_hide_unmatched_label),
+                        subtitle = stringResource(R.string.settings_overview_hide_unmatched_description),
+                        checked = state.hideUnmatchedDevices,
+                        onCheckedChange = onHideUnmatchedDevicesChanged,
+                    )
+
+                    SettingsRowDivider()
+                    SettingsSwitchItem(
+                        icon = Icons.TwoTone.Tune,
+                        title = stringResource(R.string.settings_overview_hide_equalizer_off_label),
+                        subtitle = stringResource(R.string.settings_overview_hide_equalizer_off_description),
+                        checked = state.hideEqualizerWhileOff,
+                        onCheckedChange = onHideEqualizerWhileOffChanged,
+                    )
+
                 }
             }
             item {
-                SettingsBaseItem(
-                    title = stringResource(R.string.ui_theme_color_label),
-                    disabledReason = stringResource(R.string.ui_theme_color_disabled_materialyou),
-                    value = if (isMaterialYouActive) null else stringResource(state.themeState.color.labelRes),
-                    showValueArrow = !state.isUpgradeLocked,
-                    icon = Icons.TwoTone.Palette,
-                    onClick = {
-                        if (state.isUpgradeLocked) onUpgrade() else showColorDialog = true
-                    },
-                    enabled = !isMaterialYouActive,
-                    requiresUpgrade = state.isUpgradeLocked && !isMaterialYouActive,
-                )
+                SettingsSection(title = stringResource(R.string.settings_category_compatibility_options_title)) {
+                    Text(
+                        text = stringResource(R.string.settings_category_compatibility_options_description),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 4.dp),
+                    )
+                    SettingsSwitchItem(
+                        icon = Icons.TwoTone.FilterList,
+                        title = stringResource(R.string.settings_compat_offloaded_filtering_disabled_title),
+                        subtitle = stringResource(R.string.settings_compat_offloaded_filtering_disabled_summary),
+                        checked = state.isOffloadedFilteringDisabled,
+                        onCheckedChange = onOffloadedFilteringDisabledChanged,
+                    )
+
+                    SettingsRowDivider()
+                    SettingsSwitchItem(
+                        icon = Icons.AutoMirrored.TwoTone.ViewList,
+                        title = stringResource(R.string.settings_compat_offloaded_batching_disabled_title),
+                        subtitle = stringResource(R.string.settings_compat_offloaded_batching_disabled_summary),
+                        checked = state.isOffloadedBatchingDisabled,
+                        onCheckedChange = onOffloadedBatchingDisabledChanged,
+                    )
+
+                    SettingsRowDivider()
+                    SettingsSwitchItem(
+                        icon = Icons.TwoTone.AccountTree,
+                        title = stringResource(R.string.settings_compat_indirectcallback_title),
+                        subtitle = stringResource(R.string.settings_compat_indirectcallback_summary),
+                        checked = state.useIndirectScanResultCallback,
+                        onCheckedChange = onUseIndirectScanResultCallbackChanged,
+                    )
+
+                }
             }
-            item {
-                SettingsCategoryHeader(text = stringResource(R.string.settings_category_other_label))
-            }
-            item {
-                SettingsSwitchItem(
-                    icon = Icons.TwoTone.Notifications,
-                    title = stringResource(R.string.settings_monitor_connected_notification_label),
-                    subtitle = stringResource(R.string.settings_monitor_connected_notification_description),
-                    checked = state.showConnectedNotification,
-                    onCheckedChange = onShowConnectedNotificationChanged,
-                )
-            }
-            item {
-                SettingsSwitchItem(
-                    icon = Icons.AutoMirrored.TwoTone.Message,
-                    title = stringResource(R.string.settings_keep_notification_after_disconnect_label),
-                    subtitle = stringResource(R.string.settings_keep_notification_after_disconnect_description),
-                    checked = state.keepNotificationAfterDisconnect,
-                    onCheckedChange = onKeepNotificationAfterDisconnectChanged,
-                    enabled = state.showConnectedNotification,
-                )
-            }
-            item {
-                SettingsSwitchItem(
-                    icon = Icons.TwoTone.BatteryStd,
-                    title = stringResource(R.string.settings_monitor_statusbar_battery_label),
-                    subtitle = stringResource(R.string.settings_monitor_statusbar_battery_description),
-                    checked = state.showBatteryInStatusBar,
-                    onCheckedChange = onShowBatteryInStatusBarChanged,
-                )
-            }
-            item {
-                SettingsSwitchItem(
-                    icon = Icons.TwoTone.VisibilityOff,
-                    title = stringResource(R.string.settings_overview_hide_unmatched_label),
-                    subtitle = stringResource(R.string.settings_overview_hide_unmatched_description),
-                    checked = state.hideUnmatchedDevices,
-                    onCheckedChange = onHideUnmatchedDevicesChanged,
-                )
-            }
-            item {
-                SettingsSwitchItem(
-                    icon = Icons.TwoTone.Tune,
-                    title = stringResource(R.string.settings_overview_hide_equalizer_off_label),
-                    subtitle = stringResource(R.string.settings_overview_hide_equalizer_off_description),
-                    checked = state.hideEqualizerWhileOff,
-                    onCheckedChange = onHideEqualizerWhileOffChanged,
-                )
-            }
-            item {
-                SettingsCategoryHeader(
-                    text = stringResource(R.string.settings_category_compatibility_options_title),
-                    subtitle = stringResource(R.string.settings_category_compatibility_options_description),
-                )
-            }
-            item {
-                SettingsSwitchItem(
-                    icon = Icons.TwoTone.FilterList,
-                    title = stringResource(R.string.settings_compat_offloaded_filtering_disabled_title),
-                    subtitle = stringResource(R.string.settings_compat_offloaded_filtering_disabled_summary),
-                    checked = state.isOffloadedFilteringDisabled,
-                    onCheckedChange = onOffloadedFilteringDisabledChanged,
-                )
-            }
-            item {
-                SettingsSwitchItem(
-                    icon = Icons.AutoMirrored.TwoTone.ViewList,
-                    title = stringResource(R.string.settings_compat_offloaded_batching_disabled_title),
-                    subtitle = stringResource(R.string.settings_compat_offloaded_batching_disabled_summary),
-                    checked = state.isOffloadedBatchingDisabled,
-                    onCheckedChange = onOffloadedBatchingDisabledChanged,
-                )
-            }
-            item {
-                SettingsSwitchItem(
-                    icon = Icons.TwoTone.AccountTree,
-                    title = stringResource(R.string.settings_compat_indirectcallback_title),
-                    subtitle = stringResource(R.string.settings_compat_indirectcallback_summary),
-                    checked = state.useIndirectScanResultCallback,
-                    onCheckedChange = onUseIndirectScanResultCallbackChanged,
-                )
-            }
+            item { Spacer(modifier = Modifier.height(16.dp)) }
         }
     }
 
@@ -268,6 +294,15 @@ fun GeneralSettingsScreen(
             onDismiss = { showColorDialog = false },
         )
     }
+}
+
+@Composable
+private fun SettingsRowDivider() {
+    // Hairline inset to the row text (16dp padding + 32dp icon tile + 16dp gap).
+    HorizontalDivider(
+        modifier = Modifier.padding(start = 64.dp, end = 16.dp),
+        color = MaterialTheme.colorScheme.outlineVariant,
+    )
 }
 
 private fun previewGeneralState(isPro: Boolean) = GeneralSettingsViewModel.State(
