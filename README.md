@@ -36,3 +36,19 @@ workflow in this repository.
 
 See [PRIVACY.md](PRIVACY.md). Short version: no ads, no data collection;
 everything stays on your device.
+
+## AirPods keys
+
+Exact battery values need your AirPods' identity key (IRK) and encryption
+key, which you extract once from a Mac paired with the same AirPods and
+paste into BentoPods on your phone. The keys never leave your device.
+
+The upstream CAPod project maintains a step-by-step extraction guide that
+applies unchanged to BentoPods:
+[capod.darken.eu/airpod-keys](https://capod.darken.eu/airpod-keys)
+(guide by the CAPod project, linked with credit).
+
+## Support
+
+Questions, feature requests and bug reports:
+[github.com/bstawy/BentoPods/issues](https://github.com/bstawy/BentoPods/issues)

@@ -281,6 +281,10 @@
     <!-- Same, for models whose published case figure is only a lower bound, e.g. "1.6+ charges". -->
     <string name="battery_case_charges_short_at_least">%1$s+ charges</string>
     <string name="pods_case_status_open_label">Open</string>
+    <string name="pods_left_battery_cd">Left earbud battery %1$s</string>
+    <string name="pods_right_battery_cd">Right earbud battery %1$s</string>
+    <string name="pods_case_battery_cd">Case battery %1$s</string>
+    <string name="pods_headset_battery_cd">Headset battery %1$s</string>
     <string name="pods_case_status_closed_label">Closed</string>
     <string name="pods_connection_state_disconnected_label">Not connected to a device</string>
     <string name="pods_connection_state_idle_label">Connected to a device, but idle</string>
@@ -442,9 +446,9 @@
 
     <!-- Contact form -->
     <string name="support_contact_label">Contact developer</string>
-    <string name="support_contact_desc">Fill out a form to send the developer an email.</string>
-    <string name="support_contact_welcome">I read every message myself and do my best to reply, but since I work on this alone, it can take a little time. Thanks for your patience.</string>
-    <string name="support_contact_footer">Your message will be sent via email. Device and setup information is attached automatically. You can attach screenshots or a video to the email. Some parts of the email will be in English so the developer can easily understand it.</string>
+    <string name="support_contact_desc">Fill out a form to open a GitHub issue.</string>
+    <string name="support_contact_welcome">Support for BentoPods happens on GitHub. Your message opens as a prefilled issue you can review before submitting.</string>
+    <string name="support_contact_footer">Your message will open as a GitHub issue in your browser. Device and setup information is included automatically. You can attach screenshots, a video or a debug log on the issue page.</string>
     <string name="support_contact_category_label">Category</string>
     <string name="support_contact_category_question_label">Question</string>
     <string name="support_contact_category_feature_label">Feature request</string>
@@ -463,16 +467,16 @@
     <string name="support_contact_debuglog_picker_hint">Attach an existing debug log, or record a new one.</string>
     <string name="support_contact_debuglog_picker_empty">No debug logs found. Record one first.</string>
     <string name="support_contact_debuglog_zip_error">Failed to compress debug log</string>
-    <string name="support_contact_send_action">Open email app</string>
-    <string name="support_contact_no_email_app">No email app found on this device.</string>
+    <string name="support_contact_send_action">Open GitHub issue</string>
+    <string name="support_contact_no_browser_app">No browser app found on this device.</string>
     <string name="support_contact_debuglog_delete_title">Delete debug log?</string>
     <string name="support_contact_debuglog_delete_message">This debug log will be permanently deleted.</string>
 
     <!-- Post-share confirmation -->
     <string name="support_debuglog_sent_title">Log sent?</string>
     <string name="support_debuglog_sent_message">Was the debug log sent successfully? The log will be deleted.</string>
-    <string name="support_contact_sent_title">Email sent?</string>
-    <string name="support_contact_sent_message">Was the email sent successfully? The attached debug log will be deleted.</string>
+    <string name="support_contact_sent_title">Issue submitted?</string>
+    <string name="support_contact_sent_message">Was the GitHub issue submitted successfully? The recorded debug log will be deleted.</string>
 
     <!-- Device Settings -->
     <string name="device_settings_title">Device Settings</string>

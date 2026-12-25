@@ -24,7 +24,7 @@ import androidx.compose.material.icons.automirrored.twotone.ArrowBack
 import androidx.compose.material.icons.twotone.BugReport
 import androidx.compose.material.icons.twotone.Cancel
 import androidx.compose.material.icons.twotone.Delete
-import androidx.compose.material.icons.twotone.Email
+import androidx.compose.material.icons.automirrored.twotone.OpenInNew
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -85,14 +85,14 @@ fun ContactFormScreenHost(vm: ContactFormViewModel = hiltViewModel()) {
     val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
 
-    var hasSentEmail by remember { mutableStateOf(false) }
+    var hasOpenedIssue by remember { mutableStateOf(false) }
     var dialog by remember { mutableStateOf<ContactFormDialog?>(null) }
 
-    LifecycleResumeEffect(hasSentEmail) {
+    LifecycleResumeEffect(hasOpenedIssue) {
         vm.refreshLogSessions()
-        if (hasSentEmail) {
+        if (hasOpenedIssue) {
             dialog = ContactFormDialog.SentConfirm
-            hasSentEmail = false
+            hasOpenedIssue = false
         }
         onPauseOrDispose {}
     }
@@ -100,14 +100,14 @@ fun ContactFormScreenHost(vm: ContactFormViewModel = hiltViewModel()) {
     LaunchedEffect(Unit) {
         vm.events.collect { event ->
             when (event) {
-                is ContactFormViewModel.Event.OpenEmail -> {
+                is ContactFormViewModel.Event.OpenIssue -> {
                     try {
-                        hasSentEmail = true
+                        hasOpenedIssue = true
                         context.startActivity(event.intent)
                     } catch (e: ActivityNotFoundException) {
-                        hasSentEmail = false
+                        hasOpenedIssue = false
                         snackbarHostState.showSnackbar(
-                            context.getString(R.string.support_contact_no_email_app)
+                            context.getString(R.string.support_contact_no_browser_app)
                         )
                     }
                 }
@@ -478,7 +478,7 @@ fun ContactFormScreen(
                         strokeWidth = 2.dp,
                     )
                 } else {
-                    Icon(Icons.TwoTone.Email, null, Modifier.size(18.dp))
+                    Icon(Icons.AutoMirrored.TwoTone.OpenInNew, null, Modifier.size(18.dp))
                 }
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(R.string.support_contact_send_action))

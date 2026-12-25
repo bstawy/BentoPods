@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.ui.graphics.Color
@@ -44,7 +45,7 @@ fun CompactSwitch(
                 checkedBorderColor = Color.Transparent,
                 checkedIconColor = Color.Transparent,
                 uncheckedThumbColor = Color.White,
-                uncheckedTrackColor = Color(0xFFE9E9EA),
+                uncheckedTrackColor = MaterialTheme.colorScheme.surfaceVariant,
                 uncheckedBorderColor = Color.Transparent,
                 uncheckedIconColor = Color.Transparent,
             ),

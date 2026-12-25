@@ -19,6 +19,13 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import eu.darken.capod.main.ui.overview.cards.components.RingIllustration
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.twotone.BatteryChargingFull
@@ -26,11 +33,10 @@ import androidx.compose.material.icons.twotone.Hearing
 import androidx.compose.material.icons.twotone.Tune
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedIconButton
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -95,12 +101,15 @@ fun SinglePodsCard(
 ) {
     val context = LocalContext.current
 
-    ElevatedCard(
+    OutlinedCard(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(8.dp),
-        shape = RoundedCornerShape(16.dp),
-        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp),
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        shape = RoundedCornerShape(24.dp),
+        colors = CardDefaults.outlinedCardColors(
+            containerColor = MaterialTheme.colorScheme.surface,
+        ),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
     ) {
         Column(
             modifier = Modifier
@@ -135,7 +144,7 @@ fun SinglePodsCard(
                     ) {
                         Text(
                             text = device.label ?: "?",
-                            style = MaterialTheme.typography.titleMedium,
+                            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f, fill = false),
@@ -234,32 +243,49 @@ private fun ColumnScope.SinglePodsCardExpanded(
 
     val ringColor = tier.fillColor()
 
-    Spacer(modifier = Modifier.height(12.dp))
+    Spacer(modifier = Modifier.height(16.dp))
+
+    // Hero: per-model illustration on a soft panel, matching DualPodsCard
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(168.dp)
+            .clip(RoundedCornerShape(20.dp))
+            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
+            .alpha(if (device.isLive) 1f else 0.65f),
+        contentAlignment = Alignment.Center,
+    ) {
+        Image(
+            painter = painterResource(device.iconRes),
+            contentDescription = null,
+            modifier = Modifier.size(112.dp),
+        )
+    }
+
+    Spacer(modifier = Modifier.height(16.dp))
 
     // Central gauge
-    Surface(
+    Column(
         modifier = Modifier
             .fillMaxWidth()
             .then(if (!device.isLive) Modifier.alpha(0.7f) else Modifier),
-        shape = RoundedCornerShape(12.dp),
-        tonalElevation = 4.dp,
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
+            val gaugeDescription = stringResource(
+                R.string.pods_headset_battery_cd,
+                formatBatteryPercent(context, percent),
+            )
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
-                    .size(88.dp)
-                    .batteryTierState(tier),
+                    .size(96.dp)
+                    .batteryTierState(tier)
+                    .semantics { contentDescription = gaugeDescription },
             ) {
                 // Track ring
                 CircularProgressIndicator(
                     progress = { 1f },
-                    modifier = Modifier.size(88.dp),
+                    modifier = Modifier.size(96.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant,
                     strokeWidth = 8.dp,
                     trackColor = MaterialTheme.colorScheme.surfaceVariant,
@@ -270,7 +296,7 @@ private fun ColumnScope.SinglePodsCardExpanded(
                 if (isKnown) {
                     CircularProgressIndicator(
                         progress = { animatedProgress },
-                        modifier = Modifier.size(88.dp),
+                        modifier = Modifier.size(96.dp),
                         color = ringColor,
                         strokeWidth = 8.dp,
                         trackColor = MaterialTheme.colorScheme.surfaceVariant,
@@ -278,8 +304,12 @@ private fun ColumnScope.SinglePodsCardExpanded(
                     )
                 }
 
-                // Battery percentage + time remaining, stacked inside the ring
+                // Illustration + battery percentage + time remaining, stacked inside the ring
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    RingIllustration(
+                        iconRes = device.iconRes,
+                        modifier = Modifier.size(34.dp),
+                    )
                     Text(
                         text = formatBatteryPercent(context, percent),
                         style = MaterialTheme.typography.headlineSmall,
@@ -337,7 +367,6 @@ private fun ColumnScope.SinglePodsCardExpanded(
                     )
                 }
             }
-        }
     }
 
     // Cached battery indicator

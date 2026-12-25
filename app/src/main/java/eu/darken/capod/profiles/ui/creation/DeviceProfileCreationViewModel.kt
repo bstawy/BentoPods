@@ -340,7 +340,7 @@ class DeviceProfileCreationViewModel @Inject constructor(
     }
 
     fun openKeyGuide() {
-        webpageTool.open("https://capod.darken.eu/airpod-keys")
+        webpageTool.open("https://github.com/bstawy/BentoPods#airpods-keys")
     }
 
     private fun loadProfile(profileId: String) {

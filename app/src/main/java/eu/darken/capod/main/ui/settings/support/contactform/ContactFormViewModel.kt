@@ -2,11 +2,11 @@ package eu.darken.capod.main.ui.settings.support.contactform
 
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import eu.darken.capod.common.BuildConfigWrap
-import eu.darken.capod.common.EmailTool
 import eu.darken.capod.common.SupportLinks
 import eu.darken.capod.common.coroutine.DispatcherProvider
 import eu.darken.capod.common.debug.logging.log
@@ -26,7 +26,6 @@ class ContactFormViewModel @Inject constructor(
     dispatcherProvider: DispatcherProvider,
     @ApplicationContext private val context: Context,
     private val sessionManager: DebugSessionManager,
-    private val emailTool: EmailTool,
 ) : ViewModel4(dispatcherProvider) {
 
     enum class Category { QUESTION, FEATURE, BUG }
@@ -57,7 +56,7 @@ class ContactFormViewModel @Inject constructor(
     }
 
     sealed interface Event {
-        data class OpenEmail(val intent: Intent) : Event
+        data class OpenIssue(val intent: Intent) : Event
         data class ShowSnackbar(val message: String) : Event
         data object ShowConsentDialog : Event
         data object ShowShortRecordingWarning : Event
@@ -167,18 +166,6 @@ class ContactFormViewModel @Inject constructor(
         stater.updateBlocking { copy(isSending = true) }
 
         try {
-            val attachmentUri = currentState.selectedSessionId?.let { sessionId ->
-                try {
-                    sessionManager.getZipUri(sessionId)
-                } catch (e: Exception) {
-                    log(TAG) { "Failed to prepare attachment: $e" }
-                    events.tryEmit(
-                        Event.ShowSnackbar(context.getString(eu.darken.capod.R.string.support_contact_debuglog_zip_error))
-                    )
-                    null
-                }
-            }
-
             val categoryTag = when (currentState.category) {
                 Category.QUESTION -> "Question"
                 Category.FEATURE -> "Feature"
@@ -190,7 +177,7 @@ class ContactFormViewModel @Inject constructor(
                 .take(8)
                 .joinToString(" ")
 
-            val subject = "[BentoPods][$categoryTag] $firstWords"
+            val title = "[$categoryTag] $firstWords"
 
             val body = buildString {
                 appendLine(currentState.description.trim())
@@ -199,6 +186,10 @@ class ContactFormViewModel @Inject constructor(
                     appendLine("--- Expected behavior ---")
                     appendLine(currentState.expectedBehavior.trim())
                 }
+                if (currentState.selectedSessionId != null) {
+                    appendLine()
+                    appendLine("A debug log was recorded in the app. Please attach the debug log zip to this issue if asked.")
+                }
                 appendLine()
                 appendLine("--- Device info ---")
                 appendLine("App: ${BuildConfigWrap.VERSION_DESCRIPTION}")
@@ -206,15 +197,14 @@ class ContactFormViewModel @Inject constructor(
                 appendLine("Device: ${Build.MANUFACTURER} ${Build.MODEL}")
             }
 
-            val email = EmailTool.Email(
-                receipients = listOf(SupportLinks.SUPPORT_EMAIL),
-                subject = subject,
-                body = body,
-                attachment = attachmentUri,
-            )
-
-            val intent = emailTool.build(email, offerChooser = true)
-            events.tryEmit(Event.OpenEmail(intent))
+            // GitHub issue URLs have practical length limits; keep the prefill bounded
+            // and let the user paste anything longer on the issue page itself.
+            val issueUri = Uri.parse(SupportLinks.NEW_ISSUE_URL).buildUpon()
+                .appendQueryParameter("title", title.take(200))
+                .appendQueryParameter("body", body.take(6000))
+                .build()
+            val intent = Intent(Intent.ACTION_VIEW, issueUri)
+            events.tryEmit(Event.OpenIssue(intent))
         } finally {
             stater.updateBlocking { copy(isSending = false) }
         }

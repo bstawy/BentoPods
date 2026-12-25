@@ -28,7 +28,9 @@ import androidx.compose.material3.CardColors
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ElevatedCard
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -373,13 +375,15 @@ internal fun UpgradeHeroCard(
     modifier: Modifier = Modifier,
     mascotSize: Dp = 88.dp,
     happy: Boolean = true,
-    colors: CardColors = CardDefaults.elevatedCardColors(),
+    colors: CardColors = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.surface),
 ) {
-    ElevatedCard(
+    OutlinedCard(
         modifier = modifier
             .fillMaxWidth()
             .testTag(UpgradeScreenTags.HERO),
+        shape = RoundedCornerShape(24.dp),
         colors = colors,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
     ) {
         BoxWithConstraints(
             modifier = Modifier
@@ -494,13 +498,15 @@ internal fun UpgradeSectionCard(
     leading: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val cardColors = colors ?: CardDefaults.elevatedCardColors(
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+    val cardColors = colors ?: CardDefaults.outlinedCardColors(
+        containerColor = MaterialTheme.colorScheme.surface,
     )
 
-    ElevatedCard(
+    OutlinedCard(
         modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(24.dp),
         colors = cardColors,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
     ) {
         Column(
             modifier = Modifier
@@ -655,13 +661,15 @@ internal fun UpgradeActionCard(
     colors: CardColors? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val cardColors = colors ?: CardDefaults.elevatedCardColors(
-        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+    val cardColors = colors ?: CardDefaults.outlinedCardColors(
+        containerColor = MaterialTheme.colorScheme.surface,
     )
 
-    ElevatedCard(
+    OutlinedCard(
         modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(24.dp),
         colors = cardColors,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
     ) {
         Column(
             modifier = Modifier

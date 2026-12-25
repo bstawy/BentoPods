@@ -38,6 +38,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalContext
@@ -286,6 +288,7 @@ private fun ColumnScope.DualPodsCardExpanded(
             modifier = Modifier.weight(1f),
             timeRemaining = batteryEstimate?.left?.let { formatBatteryDurationShort(context, it.minutesRemaining) },
             untilCharged = batteryEstimate?.left?.minutesUntilCharged?.let { formatBatteryDurationShort(context, it) },
+            gaugeLabelRes = R.string.pods_left_battery_cd,
         )
 
         PodGauge(
@@ -300,6 +303,7 @@ private fun ColumnScope.DualPodsCardExpanded(
             modifier = Modifier.weight(1f),
             timeRemaining = batteryEstimate?.right?.let { formatBatteryDurationShort(context, it.minutesRemaining) },
             untilCharged = batteryEstimate?.right?.minutesUntilCharged?.let { formatBatteryDurationShort(context, it) },
+            gaugeLabelRes = R.string.pods_right_battery_cd,
         )
 
         if (device.hasCase) {
@@ -318,6 +322,7 @@ private fun ColumnScope.DualPodsCardExpanded(
                     LidState.CLOSED -> stringResource(R.string.pods_case_status_closed_label)
                     else -> null
                 },
+                gaugeLabelRes = R.string.pods_case_battery_cd,
             )
         }
     }
@@ -380,6 +385,7 @@ private fun PodGauge(
     timeRemaining: String? = null,
     untilCharged: String? = null,
     extraChip: String? = null,
+    gaugeLabelRes: Int? = null,
 ) {
     val context = LocalContext.current
     val tier = batteryTier(batteryPercent)
@@ -392,8 +398,21 @@ private fun PodGauge(
 
     val ringColor = tier.fillColor()
 
+    val gaugeDescription = gaugeLabelRes?.let {
+        stringResource(it, formatBatteryPercent(context, batteryPercent))
+    }
     Column(
-        modifier = modifier.batteryTierState(tier),
+        modifier = modifier
+            .batteryTierState(tier)
+            .then(
+                if (gaugeDescription != null) {
+                    Modifier.semantics {
+                        contentDescription = gaugeDescription
+                    }
+                } else {
+                    Modifier
+                }
+            ),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         // Ring with icon inside
