@@ -363,9 +363,6 @@
     <string name="support_debuglog_failed_corrupt_zip">Mistókst: zip-skrá er skemmd</string>
     <string name="support_debuglog_failed_zip_failed">Mistókst: þjöppun mistókst</string>
     <string name="support_contact_label">Hafa samband við þróunarmann</string>
-    <string name="support_contact_desc">Fylltu út eyðublað til að senda þróunarmanni tölvupóst.</string>
-    <string name="support_contact_welcome">Ég les hvert einasta skilaboð sjálfur og geri mitt besta til að svara, en þar sem ég vinn að þessu einn, getur það tekið smá tíma. Takk fyrir þolinmæðina.</string>
-    <string name="support_contact_footer">Skilaboðin þín verða send með tölvupósti. Upplýsingar um tæki og uppsetningu eru hengdar við sjálfkrafa. Þú getur hengt við skjámyndir eða myndband í tölvupóstinn. Sumir hlutar tölvupóstsins verða á ensku svo þróunaraðilinn geti auðveldlega skilið þau.</string>
     <string name="support_contact_category_label">Flokkur</string>
     <string name="support_contact_category_question_label">Spurning</string>
     <string name="support_contact_category_feature_label">Beiðni um eiginleika</string>
@@ -384,14 +381,10 @@
     <string name="support_contact_debuglog_picker_hint">Hæfa fyrirliggjandi kembingarskrá, eða taka upp nýja.</string>
     <string name="support_contact_debuglog_picker_empty">Engar kembingarskrár fundust. Taktu upp eina fyrst.</string>
     <string name="support_contact_debuglog_zip_error">Mistókst að þjappa saman villuloka</string>
-    <string name="support_contact_send_action">Opna tölvupóstforrit</string>
-    <string name="support_contact_no_email_app">Ekkert tölvupóstforrit fundiðst á þessum tæki.</string>
     <string name="support_contact_debuglog_delete_title">Eyða kembingarskrá?</string>
     <string name="support_contact_debuglog_delete_message">Þessum villuloka verður eytt til frambúðar.</string>
     <string name="support_debuglog_sent_title">Fannst skráin?</string>
     <string name="support_debuglog_sent_message">Var villuleitarskráin send? Skráin verður eytt.</string>
-    <string name="support_contact_sent_title">Var tölvupósturinn sendur?</string>
-    <string name="support_contact_sent_message">Var tölvupósturinn sendur? Villuleitarskráin sem fylgdi verður eytt.</string>
     <string name="device_settings_title">Tæki stillingar</string>
     <string name="device_settings_subtitle_profile_prefix">Prófíll: %s</string>
     <string name="device_settings_status_not_nearby">Ekki í nánd</string>

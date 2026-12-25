@@ -363,9 +363,6 @@
     <string name="support_debuglog_failed_corrupt_zip">Սխալ: zip հալը վնասվածված է</string>
     <string name="support_debuglog_failed_zip_failed">Սխալ: սեղադրությունը Սխալվել է</string>
     <string name="support_contact_label">Կապակցություն Մշակողի հետ</string>
-    <string name="support_contact_desc">Լրացնել ձև մշակողին e-mail ուղարկելու համար:</string>
-    <string name="support_contact_welcome">Ես ինքս կարդում եմ յուրաքանչյուր հաղորդագրություն և ամեն ինչ անում եմ պատասխանելու համար, բայց քանի որ մենակ եմ աշխատում, կարող է մի փոքր ժամանակ պահանջվել։ Շնորհակալություն ձեր համբերության համար։</string>
-    <string name="support_contact_footer">Ձեր հաղորդագրությունը կուղարկվի էլ. փոստով։ Սարքի և կարգաբերման տեղեկությունները կցվում են ավտոմատ կերպով։ Կարող եք նաև կցել սքրինշոթեր կամ տեսանյութ էլ. նամակին։ Էլ. նամակի որոշ մասեր կլինեն անգլերենով, որպեսզի մշակողը կարողանա հեշտությամբ հասկանալ։</string>
     <string name="support_contact_category_label">Կատեգորիա</string>
     <string name="support_contact_category_question_label">Հարցում</string>
     <string name="support_contact_category_feature_label">Հնարավորության հայց</string>
@@ -384,14 +381,10 @@
     <string name="support_contact_debuglog_picker_hint">Կցել գոյություն ունեցող Կարգաբերման մատյան, կամ գրանցել նոր:</string>
     <string name="support_contact_debuglog_picker_empty">Կարգաբերման մատյաններ չևն գտնվել: Նախնակին գրանցել մեկը:</string>
     <string name="support_contact_debuglog_zip_error">Կարգաբերման մատյանի սեղադրությունը չխնդացվել</string>
-    <string name="support_contact_send_action">Բացել ևլեկտրոնային նամակի կիրառությունը</string>
-    <string name="support_contact_no_email_app">Այս սարկին e-mail կիրառություն չկա:</string>
     <string name="support_contact_debuglog_delete_title">Հեռացնել Կարգաբերման մատյան?</string>
     <string name="support_contact_debuglog_delete_message">Այս Կարգաբերման մատյանը կինաբար հեռացվել կլի:</string>
     <string name="support_debuglog_sent_title">Տե՞ղեկամատյանն ուղարկվեց</string>
     <string name="support_debuglog_sent_message">Կարգաբերման տեղեկամատյանը հաջողությամբ ուղարկվե՞ց: Տեղեկամատյանը կջնջվի:</string>
-    <string name="support_contact_sent_title">Էլ. նամա՞կն ուղարկվեց</string>
-    <string name="support_contact_sent_message">Էլ. նամակն հաջողությամբ ուղարկվե՞ց: Կցված կարգաբերման տեղեկամատյանը կջնջվի:</string>
     <string name="device_settings_title">Սարքի կարգավորումներ</string>
     <string name="device_settings_subtitle_profile_prefix">Պրոֆիլ՝ %s</string>
     <string name="device_settings_status_not_nearby">Մոտակայքում չէ</string>

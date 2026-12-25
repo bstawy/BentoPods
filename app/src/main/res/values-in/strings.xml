@@ -357,9 +357,6 @@
     <string name="support_debuglog_failed_corrupt_zip">Gagal: file zip rusak</string>
     <string name="support_debuglog_failed_zip_failed">Gagal: kompresi gagal</string>
     <string name="support_contact_label">Hubungi pengembang</string>
-    <string name="support_contact_desc">Isi formulir untuk mengirim email kepada pengembang.</string>
-    <string name="support_contact_welcome">Saya membaca setiap pesan sendiri dan berusaha membalas sebaik mungkin, namun karena saya bekerja sendiri, mungkin butuh waktu. Terima kasih atas kesabaran Anda.</string>
-    <string name="support_contact_footer">Pesan Anda akan dikirim melalui email. Informasi perangkat dan pengaturan dilampirkan secara otomatis. Anda dapat melampirkan tangkapan layar atau video ke email. Beberapa bagian email akan dalam bahasa Inggris agar pengembang dapat memahaminya dengan mudah.</string>
     <string name="support_contact_category_label">Kategori</string>
     <string name="support_contact_category_question_label">Pertanyaan</string>
     <string name="support_contact_category_feature_label">Permintaan fitur</string>
@@ -377,14 +374,10 @@
     <string name="support_contact_debuglog_picker_hint">Lampirkan log debug yang ada, atau rekam yang baru.</string>
     <string name="support_contact_debuglog_picker_empty">Tidak ada log debug ditemukan. Rekam satu terlebih dahulu.</string>
     <string name="support_contact_debuglog_zip_error">Gagal mengompresi log debug</string>
-    <string name="support_contact_send_action">Buka aplikasi email</string>
-    <string name="support_contact_no_email_app">Tidak ada aplikasi email di perangkat ini.</string>
     <string name="support_contact_debuglog_delete_title">Hapus log debug?</string>
     <string name="support_contact_debuglog_delete_message">Log debug ini akan dihapus secara permanen.</string>
     <string name="support_debuglog_sent_title">Log terkirim?</string>
     <string name="support_debuglog_sent_message">Apakah log debug berhasil dikirim? Log akan dihapus.</string>
-    <string name="support_contact_sent_title">Email terkirim?</string>
-    <string name="support_contact_sent_message">Apakah email berhasil dikirim? Log debug yang terlampir akan dihapus.</string>
     <string name="device_settings_title">Pengaturan Perangkat</string>
     <string name="device_settings_subtitle_profile_prefix">Profil: %s</string>
     <string name="device_settings_status_not_nearby">Tidak di dekat</string>

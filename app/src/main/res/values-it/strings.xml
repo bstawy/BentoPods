@@ -363,9 +363,6 @@
     <string name="support_debuglog_failed_corrupt_zip">Errore: il file zip è corrotto</string>
     <string name="support_debuglog_failed_zip_failed">Errore: compressione fallita</string>
     <string name="support_contact_label">Contatta lo sviluppatore</string>
-    <string name="support_contact_desc">Compila un modulo per inviare un’e-mail allo sviluppatore.</string>
-    <string name="support_contact_welcome">Leggo ogni messaggio personalmente e faccio del mio meglio per rispondere, ma poiché lavoro da solo, potrebbe volerci un po’ di tempo. Grazie per la tua pazienza.</string>
-    <string name="support_contact_footer">Il tuo messaggio sarà inviato via e-mail. Le informazioni sul dispositivo e sulla configurazione vengono allegate automaticamente. Puoi allegare screenshot o un video all’e-mail. Alcune parti dell’e-mail saranno in inglese affinché lo sviluppatore possa capirle facilmente.</string>
     <string name="support_contact_category_label">Categoria</string>
     <string name="support_contact_category_question_label">Domanda</string>
     <string name="support_contact_category_feature_label">Richiesta di funzionalità</string>
@@ -384,14 +381,10 @@
     <string name="support_contact_debuglog_picker_hint">Allega un log di debug esistente oppure registrane uno nuovo.</string>
     <string name="support_contact_debuglog_picker_empty">Nessun log di debug trovato. Registrane prima uno.</string>
     <string name="support_contact_debuglog_zip_error">Compressione del log di debug non riuscita</string>
-    <string name="support_contact_send_action">Apri l’app e-mail</string>
-    <string name="support_contact_no_email_app">Nessuna app e-mail trovata su questo dispositivo.</string>
     <string name="support_contact_debuglog_delete_title">Eliminare il log di debug?</string>
     <string name="support_contact_debuglog_delete_message">Questo log di debug verrà eliminato definitivamente.</string>
     <string name="support_debuglog_sent_title">Log inviato?</string>
     <string name="support_debuglog_sent_message">Il log di debug è stato inviato correttamente? Il log verrà eliminato.</string>
-    <string name="support_contact_sent_title">Email inviata?</string>
-    <string name="support_contact_sent_message">L\'email è stata inviata correttamente? Il log di debug allegato verrà eliminato.</string>
     <string name="device_settings_title">Impostazioni dispositivo</string>
     <string name="device_settings_subtitle_profile_prefix">Profilo: %s</string>
     <string name="device_settings_status_not_nearby">Non nelle vicinanze</string>

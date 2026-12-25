@@ -363,9 +363,6 @@
     <string name="support_debuglog_failed_corrupt_zip">Sikertelen: a zip fájl sérült</string>
     <string name="support_debuglog_failed_zip_failed">Sikertelen: a tömörítés meghiúsult</string>
     <string name="support_contact_label">Kapcsolat a fejlesztővel</string>
-    <string name="support_contact_desc">Tölts ki egy űrlapot, hogy e-mailt küldj a fejlesztőnek.</string>
-    <string name="support_contact_welcome">Minden üzenetet szemelélyesen olvasok el, és mindent megteszek, hogy válaszoljak, de mivel egyedik dolgozom ezen, kisé időbe telhet. Köszönöm a türelmedet.</string>
-    <string name="support_contact_footer">Az üzeneted e-mailben lesz elküldve. Az eszköz- és beállítási adatok automatikusan csatolódnak. Csatolhatsz képernyőképeket vagy videót az e-mailhez. Az e-mail néhány része angolul lesz, hogy a fejlesztő könnyen megértse.</string>
     <string name="support_contact_category_label">Kategória</string>
     <string name="support_contact_category_question_label">Kérdés</string>
     <string name="support_contact_category_feature_label">Funkciókérés</string>
@@ -384,14 +381,10 @@
     <string name="support_contact_debuglog_picker_hint">Csatoljon egy meglévő hibakeresési naplót, vagy rögzítsen egy újat.</string>
     <string name="support_contact_debuglog_picker_empty">Nem található hibakeresési napló. Először rögzítsen egyet.</string>
     <string name="support_contact_debuglog_zip_error">Nem sikerült tömöríteni a hibakeresési naplót</string>
-    <string name="support_contact_send_action">E-mail alkalmazás megnyitása</string>
-    <string name="support_contact_no_email_app">Ezen az eszközön nem található e-mail alkalmazás.</string>
     <string name="support_contact_debuglog_delete_title">Töröli a hibakeresési naplót?</string>
     <string name="support_contact_debuglog_delete_message">Ez a hibakeresési napló véglegesen törlődik.</string>
     <string name="support_debuglog_sent_title">Napló elküldve?</string>
     <string name="support_debuglog_sent_message">Sikeresen elküldtük a hibakeresési naplót? A napló törlésre kerül.</string>
-    <string name="support_contact_sent_title">E-mail elküldve?</string>
-    <string name="support_contact_sent_message">Sikeresen elküldtük az e-mailt? A csatolt hibakeresési napló törlésre kerül.</string>
     <string name="device_settings_title">Eszközbeállítások</string>
     <string name="device_settings_subtitle_profile_prefix">Profil: %s</string>
     <string name="device_settings_status_not_nearby">Nincs a közelben</string>
