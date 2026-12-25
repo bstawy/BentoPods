@@ -105,15 +105,15 @@ fun SinglePodsCard(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp),
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(28.dp),
         colors = CardDefaults.outlinedCardColors(
             containerColor = MaterialTheme.colorScheme.surface,
         ),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.65f)),
     ) {
         Column(
             modifier = Modifier
-                .padding(16.dp)
+                .padding(horizontal = 20.dp, vertical = 18.dp)
                 .animateContentSize(),
         ) {
             // Header
@@ -245,20 +245,18 @@ private fun ColumnScope.SinglePodsCardExpanded(
 
     Spacer(modifier = Modifier.height(16.dp))
 
-    // Hero: per-model illustration on a soft panel, matching DualPodsCard
+    // Hero: per-model illustration floating cleanly on the card surface
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(168.dp)
-            .clip(RoundedCornerShape(20.dp))
-            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
+            .height(148.dp)
             .alpha(if (device.isLive) 1f else 0.65f),
         contentAlignment = Alignment.Center,
     ) {
         Image(
             painter = painterResource(device.iconRes),
             contentDescription = null,
-            modifier = Modifier.size(112.dp),
+            modifier = Modifier.size(122.dp),
         )
     }
 

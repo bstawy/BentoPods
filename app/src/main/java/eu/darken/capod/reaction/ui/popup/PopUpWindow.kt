@@ -90,14 +90,25 @@ class PopUpWindow @Inject constructor(
         WindowManager.LayoutParams.WRAP_CONTENT,
         WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
         // NOT_FOCUSABLE implies NOT_TOUCH_MODAL, which outside touches need to reach the window.
-        WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH,
+        WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+            WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH or
+            WindowManager.LayoutParams.FLAG_DIM_BEHIND or
+            (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                WindowManager.LayoutParams.FLAG_BLUR_BEHIND
+            } else {
+                0
+            }),
         PixelFormat.TRANSLUCENT
     ).apply {
         gravity = Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL
         val dm = appContext.resources.displayMetrics
-        val margin = (24 * dm.density).toInt()
-        width = minOf(dm.widthPixels - margin * 2, (400 * dm.density).toInt())
+        val margin = (10 * dm.density).toInt()
+        width = minOf(dm.widthPixels - margin * 2, (420 * dm.density).toInt())
         y = 0
+        dimAmount = 0.24f
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            blurBehindRadius = (18 * dm.density).toInt()
+        }
         title = "CAPod popup"
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             fitInsetsTypes = 0

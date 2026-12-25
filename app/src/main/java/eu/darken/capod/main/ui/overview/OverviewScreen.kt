@@ -284,48 +284,54 @@ fun OverviewScreen(
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         bottomBar = {
-            NavigationBar(
-                containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
-                tonalElevation = 0.dp,
-            ) {
-                val navColors = NavigationBarItemDefaults.colors(
-                    selectedIconColor = BentoPalette.Blue,
-                    selectedTextColor = BentoPalette.Blue,
-                    unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                    unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                    indicatorColor = Color.Transparent,
+            Column {
+                androidx.compose.material3.HorizontalDivider(
+                    thickness = 0.5.dp,
+                    color = MaterialTheme.colorScheme.outline.copy(alpha = 0.7f),
                 )
-                NavigationBarItem(
-                    selected = true,
-                    onClick = {},
-                    icon = { Icon(BentoIcons.Home, contentDescription = null) },
-                    label = { Text(stringResource(R.string.nav_home_label)) },
-                    colors = navColors,
-                )
-                NavigationBarItem(
-                    selected = false,
-                    onClick = {
-                        val first = state.visibleProfiledDevices.firstOrNull()
-                        if (first != null) onDeviceSettings(first) else onManageDevices()
-                    },
-                    icon = { Icon(BentoIcons.Headphones, contentDescription = null) },
-                    label = { Text(stringResource(R.string.nav_device_label)) },
-                    colors = navColors,
-                )
-                NavigationBarItem(
-                    selected = false,
-                    onClick = onWidgets,
-                    icon = { Icon(BentoIcons.LayoutGrid, contentDescription = null) },
-                    label = { Text(stringResource(R.string.nav_widget_label)) },
-                    colors = navColors,
-                )
-                NavigationBarItem(
-                    selected = false,
-                    onClick = onSettings,
-                    icon = { Icon(BentoIcons.SlidersHorizontal, contentDescription = null) },
-                    label = { Text(stringResource(R.string.settings_general_label)) },
-                    colors = navColors,
-                )
+                NavigationBar(
+                    containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.96f),
+                    tonalElevation = 0.dp,
+                ) {
+                    val navColors = NavigationBarItemDefaults.colors(
+                        selectedIconColor = BentoPalette.Blue,
+                        selectedTextColor = BentoPalette.Blue,
+                        unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        indicatorColor = Color.Transparent,
+                    )
+                    NavigationBarItem(
+                        selected = true,
+                        onClick = {},
+                        icon = { Icon(BentoIcons.Home, contentDescription = null) },
+                        label = { Text(stringResource(R.string.nav_home_label)) },
+                        colors = navColors,
+                    )
+                    NavigationBarItem(
+                        selected = false,
+                        onClick = {
+                            val first = state.visibleProfiledDevices.firstOrNull()
+                            if (first != null) onDeviceSettings(first) else onManageDevices()
+                        },
+                        icon = { Icon(BentoIcons.Headphones, contentDescription = null) },
+                        label = { Text(stringResource(R.string.nav_device_label)) },
+                        colors = navColors,
+                    )
+                    NavigationBarItem(
+                        selected = false,
+                        onClick = onWidgets,
+                        icon = { Icon(BentoIcons.LayoutGrid, contentDescription = null) },
+                        label = { Text(stringResource(R.string.nav_widget_label)) },
+                        colors = navColors,
+                    )
+                    NavigationBarItem(
+                        selected = false,
+                        onClick = onSettings,
+                        icon = { Icon(BentoIcons.SlidersHorizontal, contentDescription = null) },
+                        label = { Text(stringResource(R.string.settings_general_label)) },
+                        colors = navColors,
+                    )
+                }
             }
         },
         topBar = {
@@ -339,7 +345,8 @@ fun OverviewScreen(
                             text = stringResource(R.string.nav_home_title),
                             style = MaterialTheme.typography.headlineLarge.copy(
                                 fontWeight = FontWeight.Bold,
-                                fontSize = 32.sp,
+                                fontSize = 34.sp,
+                                letterSpacing = (-0.6).sp,
                             ),
                         )
                         val anyLive = state.visibleProfiledDevices.any { it.isLive }
@@ -398,20 +405,6 @@ fun OverviewScreen(
                                 )
                             }
                         }
-                    }
-
-                    IconButton(onClick = onManageDevices) {
-                        Icon(
-                            imageVector = BentoIcons.Headphones,
-                            contentDescription = stringResource(R.string.settings_devices_label),
-                        )
-                    }
-
-                    IconButton(onClick = onSettings) {
-                        Icon(
-                            imageVector = BentoIcons.SlidersHorizontal,
-                            contentDescription = stringResource(R.string.settings_general_label),
-                        )
                     }
                 },
             )

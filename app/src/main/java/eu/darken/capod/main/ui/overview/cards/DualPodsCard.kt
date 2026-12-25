@@ -119,15 +119,15 @@ fun DualPodsCard(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp),
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(28.dp),
         colors = CardDefaults.outlinedCardColors(
             containerColor = MaterialTheme.colorScheme.surface,
         ),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.65f)),
     ) {
         Column(
             modifier = Modifier
-                .padding(16.dp)
+                .padding(horizontal = 20.dp, vertical = 18.dp)
                 .animateContentSize(),
         ) {
             // Header
@@ -422,10 +422,10 @@ private fun PodGauge(
             // Track ring
             CircularProgressIndicator(
                 progress = { 1f },
-                modifier = Modifier.size(86.dp),
-                color = MaterialTheme.colorScheme.outline,
-                strokeWidth = 7.dp,
-                trackColor = MaterialTheme.colorScheme.outline,
+                modifier = Modifier.size(84.dp),
+                color = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
+                strokeWidth = 6.dp,
+                trackColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
                 strokeCap = StrokeCap.Round,
             )
 
@@ -433,10 +433,10 @@ private fun PodGauge(
             if (isKnown) {
                 CircularProgressIndicator(
                     progress = { animatedProgress },
-                    modifier = Modifier.size(86.dp),
+                    modifier = Modifier.size(84.dp),
                     color = ringColor,
-                    strokeWidth = 7.dp,
-                    trackColor = MaterialTheme.colorScheme.outline,
+                    strokeWidth = 6.dp,
+                    trackColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
                     strokeCap = StrokeCap.Round,
                 )
             }
@@ -444,7 +444,7 @@ private fun PodGauge(
             // Bud/case illustration instead of a Left/Right/Case text label
             RingIllustration(
                 iconRes = iconRes,
-                modifier = Modifier.size(50.dp),
+                modifier = Modifier.size(48.dp),
             )
         }
 
@@ -454,7 +454,12 @@ private fun PodGauge(
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
                 text = formatBatteryPercent(context, batteryPercent),
-                style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold, fontSize = 20.sp),
+                style = MaterialTheme.typography.titleLarge.copy(
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 19.sp,
+                    letterSpacing = (-0.3).sp,
+                    fontFeatureSettings = "tnum",
+                ),
                 color = tier.textColorOrNull() ?: if (isKnown) {
                     MaterialTheme.colorScheme.onSurface
                 } else {

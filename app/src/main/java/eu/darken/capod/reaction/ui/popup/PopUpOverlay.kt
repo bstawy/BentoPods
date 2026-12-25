@@ -1,9 +1,8 @@
 package eu.darken.capod.reaction.ui.popup
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.Easing
-import androidx.compose.animation.core.FastOutLinearInEasing
-import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Box
@@ -92,14 +91,14 @@ class PopUpOverlayState(atRest: Boolean = false) {
         fraction = 0f,
         alpha = 1f,
         durationMs = ENTER_DURATION_MS,
-        easing = LinearOutSlowInEasing,
+        easing = AppleSheetEnterEasing,
     )
 
     internal suspend fun animateToHidden() = animateTo(
         fraction = 1f,
         alpha = 0f,
         durationMs = EXIT_DURATION_MS,
-        easing = FastOutLinearInEasing,
+        easing = AppleSheetExitEasing,
     )
 
     private suspend fun animateTo(fraction: Float, alpha: Float, durationMs: Int, easing: Easing) {
@@ -110,14 +109,20 @@ class PopUpOverlayState(atRest: Boolean = false) {
     }
 
     companion object {
-        const val ENTER_DURATION_MS = 300
-        const val EXIT_DURATION_MS = 220
+        const val ENTER_DURATION_MS = 380
+        const val EXIT_DURATION_MS = 240
 
         /** Pulling the card down by this fraction of its height dismisses it on release. */
         const val DISMISS_DRAG_FRACTION = 0.3f
 
         /** A downward fling faster than this dismisses it regardless of the distance. */
         const val DISMISS_VELOCITY_DP_PER_S = 1200f
+
+        /** Signature iOS bottom-sheet deceleration: fast lift, long buttery settle. */
+        private val AppleSheetEnterEasing = CubicBezierEasing(0.16f, 1f, 0.3f, 1f)
+
+        /** Crisp iOS dismissal curve. */
+        private val AppleSheetExitEasing = CubicBezierEasing(0.32f, 0f, 0.67f, 0f)
     }
 }
 
@@ -206,9 +211,13 @@ fun PopUpOverlay(
             .graphicsLayer {
                 translationY = state.offsetPx
                 alpha = state.alpha
+                val scale = 0.96f + 0.04f * state.alpha
+                scaleX = scale
+                scaleY = scale
+                transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0.5f, 1f)
             }
             .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal))
-            .padding(bottom = 8.dp + extraBottomPadding),
+            .padding(bottom = 10.dp + extraBottomPadding),
     ) {
         PopUpContent(device = device, onClose = onClose)
     }
