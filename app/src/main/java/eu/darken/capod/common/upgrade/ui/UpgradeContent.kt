@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -44,7 +45,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -59,10 +62,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.material3.IconButton
 import eu.darken.capod.R
 import eu.darken.capod.common.compose.Preview2
 import eu.darken.capod.common.compose.PreviewWrapper
+import eu.darken.capod.common.theming.Carefold
 
 internal object UpgradeScreenTags {
     const val LOADING = "upgrade_loading"
@@ -93,6 +98,13 @@ internal object UpgradeScreenTags {
     const val GPLAY_GRACE_RESTORE = "upgrade_gplay_grace_restore"
     const val HERO = "upgrade_hero"
 }
+
+
+@Composable
+private fun upgradeIsDark(): Boolean = MaterialTheme.colorScheme.background.luminance() < 0.5f
+
+@Composable
+private fun upgradeCardColor(): Color = if (upgradeIsDark()) Carefold.DarkCard else Color.White
 
 // The app's brand title, composed through the flavor's title template so translators own the word
 // order and punctuation instead of the code assuming "name, space, qualifier". Replaces a split on
@@ -263,27 +275,55 @@ internal fun UpgradeScreenScaffold(
     val topAppBarState = rememberTopAppBarState()
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(topAppBarState)
 
-    Scaffold(
-        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-        topBar = {
-            CenterAlignedTopAppBar(
-                title = { Text(title) },
-                navigationIcon = {
-                    IconButton(onClick = onNavigateUp) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.TwoTone.ArrowBack,
-                            contentDescription = stringResource(R.string.general_navigate_up_action),
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(
+                if (upgradeIsDark()) Carefold.DarkBackgroundGradient else Carefold.BackgroundGradient,
+            ),
+    ) {
+        Scaffold(
+            modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+            containerColor = Color.Transparent,
+            topBar = {
+                CenterAlignedTopAppBar(
+                    colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                        containerColor = Color.Transparent,
+                    ),
+                    title = {
+                        Text(
+                            text = title,
+                            style = MaterialTheme.typography.headlineSmall.copy(
+                                fontSize = 26.sp,
+                                letterSpacing = (-0.4).sp,
+                            ),
+                            fontWeight = FontWeight.Bold,
                         )
-                    }
-                },
-                scrollBehavior = scrollBehavior,
-            )
-        },
-        snackbarHost = {
-            snackbarHostState?.let { SnackbarHost(it) }
-        },
-        content = content,
-    )
+                    },
+                    navigationIcon = {
+                        IconButton(
+                            onClick = onNavigateUp,
+                            modifier = Modifier
+                                .padding(start = 8.dp)
+                                .size(44.dp)
+                                .clip(CircleShape)
+                                .background(upgradeCardColor()),
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.TwoTone.ArrowBack,
+                                contentDescription = stringResource(R.string.general_navigate_up_action),
+                            )
+                        }
+                    },
+                    scrollBehavior = scrollBehavior,
+                )
+            },
+            snackbarHost = {
+                snackbarHostState?.let { SnackbarHost(it) }
+            },
+            content = content,
+        )
+    }
 }
 
 @Composable
@@ -343,9 +383,10 @@ internal fun UpgradeHeader(
         modifier = modifier.fillMaxWidth(),
         contentAlignment = Alignment.Center,
     ) {
-        Surface(
-            color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.35f),
-            shape = CircleShape,
+        Box(
+            modifier = Modifier
+                .clip(CircleShape)
+                .background(Carefold.HeroGradient),
         ) {
             UpgradeMascot(
                 size = mascotSize,
@@ -376,19 +417,25 @@ internal fun UpgradeHeroCard(
     happy: Boolean = true,
     colors: CardColors = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.surface),
 ) {
+    // Carefold hero: lime-mint gradient bento card. The `colors` parameter is
+    // retained so flavor callers keep compiling; the gradient + ink text are
+    // the design in both flavors and both themes.
     OutlinedCard(
         modifier = modifier
             .fillMaxWidth()
             .testTag(UpgradeScreenTags.HERO),
-        shape = RoundedCornerShape(24.dp),
-        colors = colors,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        shape = RoundedCornerShape(Carefold.CardRadius),
+        colors = CardDefaults.outlinedCardColors(
+            containerColor = Carefold.Lime,
+            contentColor = Carefold.Ink,
+        ),
+        border = BorderStroke(0.dp, Color.Transparent),
     ) {
         BoxWithConstraints(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(8.dp)
-                .padding(end = 8.dp),
+                .background(Carefold.HeroGradient)
+                .padding(20.dp),
         ) {
             val minTextWidth = HERO_MIN_TEXT_WIDTH * LocalDensity.current.fontScale
             if (maxWidth - mascotSize - HERO_GAP < minTextWidth) {
@@ -397,13 +444,18 @@ internal fun UpgradeHeroCard(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    UpgradeMascot(
-                        size = mascotSize,
-                        happy = happy,
-                    )
+                    Box(
+                        modifier = Modifier
+                            .clip(CircleShape)
+                            .background(Color.White.copy(alpha = 0.55f))
+                            .padding(10.dp),
+                    ) {
+                        UpgradeMascot(size = mascotSize, happy = happy)
+                    }
                     Text(
                         text = text,
-                        style = MaterialTheme.typography.bodyMedium,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = Carefold.Ink,
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
@@ -413,13 +465,18 @@ internal fun UpgradeHeroCard(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(HERO_GAP),
                 ) {
-                    UpgradeMascot(
-                        size = mascotSize,
-                        happy = happy,
-                    )
+                    Box(
+                        modifier = Modifier
+                            .clip(CircleShape)
+                            .background(Color.White.copy(alpha = 0.55f))
+                            .padding(10.dp),
+                    ) {
+                        UpgradeMascot(size = mascotSize, happy = happy)
+                    }
                     Text(
                         text = text,
-                        style = MaterialTheme.typography.bodyMedium,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = Carefold.Ink,
                         modifier = Modifier.weight(1f),
                     )
                 }
@@ -498,19 +555,19 @@ internal fun UpgradeSectionCard(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val cardColors = colors ?: CardDefaults.outlinedCardColors(
-        containerColor = MaterialTheme.colorScheme.surface,
+        containerColor = upgradeCardColor(),
     )
 
     OutlinedCard(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(Carefold.CardRadius),
         colors = cardColors,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(18.dp),
+                .padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             UpgradeSectionHeader(
@@ -542,16 +599,25 @@ internal fun UpgradeSectionHeader(
         if (leading != null) {
             leading()
         } else {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = if (iconTint == Color.Unspecified) MaterialTheme.colorScheme.primary else iconTint,
-            )
+            Box(
+                modifier = Modifier
+                    .size(42.dp)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(if (upgradeIsDark()) Carefold.DarkTeal else Carefold.Teal),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = if (iconTint == Color.Unspecified) Color.White else iconTint,
+                    modifier = Modifier.size(22.dp),
+                )
+            }
         }
         Text(
             text = title,
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.SemiBold,
+            style = MaterialTheme.typography.titleLarge.copy(fontSize = 20.sp),
+            fontWeight = FontWeight.Bold,
         )
     }
 }
@@ -627,10 +693,10 @@ private fun UpgradeFeatureRow(
         Icon(
             imageVector = Icons.TwoTone.CheckCircle,
             contentDescription = null,
-            tint = MaterialTheme.colorScheme.primary,
+            tint = if (upgradeIsDark()) Carefold.Lime else Carefold.Teal,
             modifier = Modifier
                 .padding(top = 2.dp)
-                .size(18.dp),
+                .size(20.dp),
         )
         Text(
             text = text,
@@ -645,13 +711,21 @@ internal fun UpgradeHintText(
     text: String,
     modifier: Modifier = Modifier,
 ) {
-    Text(
-        text = text,
-        style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        textAlign = TextAlign.Center,
-        modifier = modifier.fillMaxWidth(),
-    )
+    Surface(
+        color = upgradeCardColor(),
+        shape = CircleShape,
+        modifier = modifier,
+    ) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 8.dp),
+        )
+    }
 }
 
 @Composable
@@ -661,19 +735,19 @@ internal fun UpgradeActionCard(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val cardColors = colors ?: CardDefaults.outlinedCardColors(
-        containerColor = MaterialTheme.colorScheme.surface,
+        containerColor = upgradeCardColor(),
     )
 
     OutlinedCard(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(Carefold.CardRadius),
         colors = cardColors,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(18.dp)
+                .padding(20.dp)
                 .animateContentSize(),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -694,7 +768,7 @@ internal fun UpgradeLoadingBlock(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        CircularProgressIndicator()
+        CircularProgressIndicator(color = if (upgradeIsDark()) Carefold.Lime else Carefold.Teal)
         Text(
             text = stringResource(R.string.general_progress_loading),
             style = MaterialTheme.typography.bodyMedium,
@@ -743,6 +817,7 @@ private fun UpgradeInlineStateCardPreview() {
                 OutlinedButton(
                     onClick = {},
                     modifier = Modifier.fillMaxWidth(),
+                    shape = CircleShape,
                     colors = ButtonDefaults.outlinedButtonColors(
                         contentColor = MaterialTheme.colorScheme.onErrorContainer,
                         disabledContentColor = MaterialTheme.colorScheme.onErrorContainer.copy(alpha = 0.38f),
@@ -772,6 +847,7 @@ private fun UpgradeInlineStateCardDisabledActionPreview() {
                     onClick = {},
                     enabled = false,
                     modifier = Modifier.fillMaxWidth(),
+                    shape = CircleShape,
                     colors = ButtonDefaults.outlinedButtonColors(
                         contentColor = MaterialTheme.colorScheme.onErrorContainer,
                         disabledContentColor = MaterialTheme.colorScheme.onErrorContainer.copy(alpha = 0.38f),

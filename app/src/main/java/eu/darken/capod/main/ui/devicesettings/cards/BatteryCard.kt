@@ -9,6 +9,7 @@ import androidx.compose.material.icons.twotone.RestartAlt
 import androidx.compose.material.icons.twotone.Schedule
 import androidx.compose.material.icons.twotone.Workspaces
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -30,6 +31,7 @@ import eu.darken.capod.common.settings.SettingsBaseItem
 import eu.darken.capod.common.settings.SettingsSection
 import eu.darken.capod.common.settings.SettingsSliderItem
 import eu.darken.capod.common.settings.SettingsSwitchItem
+import eu.darken.capod.common.theming.Carefold
 import eu.darken.capod.main.ui.devicesettings.dialogs.ChargedSlotScopeDialog
 import eu.darken.capod.main.ui.devicesettings.previewFullState
 import eu.darken.capod.monitor.core.PodDevice
@@ -191,6 +193,8 @@ internal fun BatteryCard(
     if (showResetConfirm) {
         AlertDialog(
             onDismissRequest = { showResetConfirm = false },
+            shape = RoundedCornerShape(Carefold.CardRadius),
+            containerColor = MaterialTheme.colorScheme.surface,
             title = { Text(text = stringResource(R.string.device_battery_estimate_reset_confirm_title)) },
             text = { Text(text = stringResource(R.string.device_battery_estimate_reset_confirm_message)) },
             confirmButton = {

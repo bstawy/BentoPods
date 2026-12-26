@@ -31,6 +31,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
@@ -43,6 +44,7 @@ import eu.darken.capod.common.settings.SettingsPreferenceItem
 import eu.darken.capod.common.settings.SettingsSection
 import eu.darken.capod.common.settings.SettingsSliderItem
 import eu.darken.capod.common.settings.SettingsSwitchItem
+import eu.darken.capod.common.theming.Carefold
 import eu.darken.capod.main.ui.components.icon
 import eu.darken.capod.main.ui.components.shortLabel
 import eu.darken.capod.main.ui.devicesettings.components.SettingsCompoundHeader
@@ -198,12 +200,17 @@ private fun NoiseControlCurrentModeControl(
     onModeSelected: (AapSetting.AncMode.Value) -> Unit,
     enabled: Boolean,
 ) {
+    // Carefold: periwinkle bento sub-card holding the pill segmented control.
     Surface(
-        color = MaterialTheme.colorScheme.surface,
-        shape = RoundedCornerShape(20.dp),
-        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+        color = if (MaterialTheme.colorScheme.background.luminance() < 0.5f) {
+            Carefold.DarkPeriwinkle
+        } else {
+            Carefold.Periwinkle
+        },
+        shape = RoundedCornerShape(Carefold.CardRadius),
+        modifier = Modifier.padding(horizontal = 4.dp, vertical = 6.dp),
     ) {
-        Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp)) {
+        Column(modifier = Modifier.padding(16.dp)) {
             SettingsCompoundHeader(
                 icon = Icons.TwoTone.Headphones,
                 title = stringResource(R.string.device_settings_noise_control_current_mode_label),
@@ -261,6 +268,8 @@ private fun ListeningModeCycleDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        shape = RoundedCornerShape(Carefold.CardRadius),
+        containerColor = MaterialTheme.colorScheme.surface,
         title = { Text(text = stringResource(R.string.device_settings_listening_mode_cycle_dialog_title)) },
         text = {
             Column {

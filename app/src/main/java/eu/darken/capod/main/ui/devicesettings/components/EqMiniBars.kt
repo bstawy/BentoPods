@@ -29,10 +29,13 @@ fun EqMiniBars(
     modifier: Modifier = Modifier,
 ) {
     val isMuted = isUnavailable || !isEnabled
-    val barColor = when {
-        isMuted -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
-        else -> MaterialTheme.colorScheme.primary
-    }
+    // Carefold per-band accents: periwinkle / teal (lime in dark) / mint.
+    val bandColors = listOf(
+        MaterialTheme.colorScheme.secondary,
+        MaterialTheme.colorScheme.primary,
+        MaterialTheme.colorScheme.tertiary,
+    )
+    val mutedColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
     val referenceColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = if (isMuted) 0.4f else 1f)
     val bands = when {
         isUnavailable -> listOf(NEUTRAL, NEUTRAL, NEUTRAL)
@@ -56,7 +59,7 @@ fun EqMiniBars(
         bands.forEachIndexed { index, band ->
             val barHeight = minHeight + heightSpan * (band.coerceIn(0, 100) / 100f)
             drawRoundRect(
-                color = barColor,
+                color = if (isMuted) mutedColor else bandColors[index % bandColors.size],
                 topLeft = Offset(index * (barWidth + spacing), size.height - barHeight),
                 size = Size(barWidth, barHeight),
                 cornerRadius = cornerRadius,

@@ -31,6 +31,7 @@ fun EqCurve(
     modifier: Modifier = Modifier,
 ) {
     val lineColor = if (isActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+    val dotCenterColor = MaterialTheme.colorScheme.surface
     val zeroColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f)
     val bands = if (isActive) listOf(low, mid, high) else List(3) { CUSTOM_EQ_NEUTRAL }
 
@@ -72,7 +73,10 @@ fun EqCurve(
             drawPath(area, color = lineColor.copy(alpha = 0.22f))
         }
         drawPath(curve, color = lineColor, style = Stroke(width = 2.5.dp.toPx(), cap = StrokeCap.Round))
-        points.forEach { drawCircle(color = lineColor, radius = dotRadius, center = it) }
+        points.forEach {
+            drawCircle(color = lineColor, radius = dotRadius, center = it)
+            drawCircle(color = dotCenterColor, radius = dotRadius * 0.45f, center = it)
+        }
     }
 }
 

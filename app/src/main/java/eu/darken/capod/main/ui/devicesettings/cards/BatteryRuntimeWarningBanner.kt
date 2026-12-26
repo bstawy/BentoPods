@@ -1,10 +1,13 @@
 package eu.darken.capod.main.ui.devicesettings.cards
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Warning
@@ -16,11 +19,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import eu.darken.capod.R
 import eu.darken.capod.common.compose.Preview2
 import eu.darken.capod.common.compose.PreviewWrapper
+import eu.darken.capod.common.theming.Carefold
 import eu.darken.capod.monitor.core.battery.BatteryHealth
 
 @Composable
@@ -38,29 +43,36 @@ internal fun BatteryRuntimeWarningBanner(
     Surface(
         onClick = onClick,
         color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.4f),
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(Carefold.CardRadius),
         modifier = modifier
             .fillMaxWidth()
             .semantics(mergeDescendants = true) {},
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(
-                imageVector = Icons.Outlined.Warning,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.tertiary,
+            Box(
                 modifier = Modifier
-                    .padding(end = 10.dp)
-                    .size(20.dp),
-            )
+                    .padding(end = 12.dp)
+                    .size(36.dp)
+                    .background(MaterialTheme.colorScheme.surface, CircleShape),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.Warning,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(20.dp),
+                )
+            }
             Column(
                 modifier = Modifier.weight(1f),
             ) {
                 Text(
                     text = stringResource(R.string.device_settings_battery_runtime_warning_title),
                     style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.9f),
                 )
                 Text(

@@ -1,5 +1,6 @@
 package eu.darken.capod.main.ui.devicesettings.cards
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -13,6 +14,7 @@ import androidx.compose.material.icons.twotone.Edit
 import androidx.compose.material.icons.twotone.Info
 import androidx.compose.material3.CardDefaults
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Icon
@@ -28,11 +30,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import eu.darken.capod.R
 import eu.darken.capod.common.compose.Preview2
 import eu.darken.capod.common.compose.PreviewWrapper
+import eu.darken.capod.common.theming.Carefold
 import eu.darken.capod.main.ui.devicesettings.dialogs.RenameDialog
 import eu.darken.capod.monitor.core.PodDevice
 import eu.darken.capod.pods.core.apple.PodModel
@@ -75,7 +80,7 @@ internal fun DeviceInfoCard(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp),
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(Carefold.CardRadius),
         colors = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.surface),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
@@ -84,7 +89,7 @@ internal fun DeviceInfoCard(
         val showInfoIconInNameRow = modelLabel == null && detailItems.isNotEmpty() && hasName
         val showInfoIconStandalone = modelLabel == null && detailItems.isNotEmpty() && !hasName
 
-        Column(modifier = Modifier.padding(16.dp)) {
+        Column(modifier = Modifier.padding(20.dp)) {
             if (modelLabel != null) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -97,11 +102,17 @@ internal fun DeviceInfoCard(
                         modifier = Modifier.weight(1f),
                     )
                     if (showInfoIconInModelRow) {
-                        IconButton(onClick = onShowDetails) {
+                        IconButton(
+                            onClick = onShowDetails,
+                            modifier = Modifier.background(
+                                MaterialTheme.colorScheme.secondaryContainer,
+                                CircleShape,
+                            ),
+                        ) {
                             Icon(
                                 imageVector = Icons.TwoTone.Info,
                                 contentDescription = stringResource(R.string.device_settings_info_details_action),
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                tint = MaterialTheme.colorScheme.primary,
                             )
                         }
                     }
@@ -129,7 +140,7 @@ internal fun DeviceInfoCard(
                                 Icon(
                                     imageVector = Icons.TwoTone.Edit,
                                     contentDescription = stringResource(R.string.device_settings_rename_label),
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    tint = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier
                                         .padding(start = 4.dp)
                                         .size(16.dp),
@@ -138,11 +149,17 @@ internal fun DeviceInfoCard(
                         } else null,
                     )
                     if (showInfoIconInNameRow) {
-                        IconButton(onClick = onShowDetails) {
+                        IconButton(
+                            onClick = onShowDetails,
+                            modifier = Modifier.background(
+                                MaterialTheme.colorScheme.secondaryContainer,
+                                CircleShape,
+                            ),
+                        ) {
                             Icon(
                                 imageVector = Icons.TwoTone.Info,
                                 contentDescription = stringResource(R.string.device_settings_info_details_action),
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                tint = MaterialTheme.colorScheme.primary,
                             )
                         }
                     }
@@ -153,11 +170,17 @@ internal fun DeviceInfoCard(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.End,
                 ) {
-                    IconButton(onClick = onShowDetails) {
+                    IconButton(
+                        onClick = onShowDetails,
+                        modifier = Modifier.background(
+                            MaterialTheme.colorScheme.secondaryContainer,
+                            CircleShape,
+                        ),
+                    ) {
                         Icon(
                             imageVector = Icons.TwoTone.Info,
                             contentDescription = stringResource(R.string.device_settings_info_details_action),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            tint = MaterialTheme.colorScheme.primary,
                         )
                     }
                 }
@@ -222,7 +245,8 @@ internal fun InfoRow(
     ) {
         Text(
             text = label,
-            style = MaterialTheme.typography.labelSmall,
+            style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.6.sp),
+            fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = textAlign,
             modifier = Modifier.fillMaxWidth(),
@@ -233,7 +257,8 @@ internal fun InfoRow(
             ) {
                 Text(
                     text = value,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
                     fontStyle = valueFontStyle,
                 )
                 trailingIcon()
@@ -241,7 +266,8 @@ internal fun InfoRow(
         } else {
             Text(
                 text = value,
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
                 textAlign = textAlign,
                 fontStyle = valueFontStyle,
                 modifier = Modifier.fillMaxWidth(),

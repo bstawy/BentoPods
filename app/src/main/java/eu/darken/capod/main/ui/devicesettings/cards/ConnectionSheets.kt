@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import eu.darken.capod.R
 import eu.darken.capod.common.compose.Preview2
 import eu.darken.capod.common.compose.PreviewWrapper
+import eu.darken.capod.common.theming.Carefold
 import eu.darken.capod.main.ui.devicesettings.DeviceSettingsViewModel.ConnectionStatus
 
 @Composable
@@ -82,6 +83,11 @@ internal fun ConnectionInfoBottomSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        shape = RoundedCornerShape(
+            topStart = Carefold.SheetRadius,
+            topEnd = Carefold.SheetRadius,
+        ),
+        containerColor = MaterialTheme.colorScheme.surface,
     ) {
         ConnectionInfoContent(status)
     }
@@ -96,12 +102,13 @@ internal fun ConnectionInfoContent(status: ConnectionStatus) {
         modifier = Modifier
             .fillMaxWidth()
             .verticalScroll(rememberScrollState())
-            .padding(start = 16.dp, end = 16.dp, bottom = 32.dp),
+            .padding(start = 20.dp, end = 20.dp, bottom = 32.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(
             text = stringResource(R.string.device_settings_connection_title),
-            style = MaterialTheme.typography.titleMedium,
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(bottom = 4.dp),
         )
         listOf(
@@ -131,19 +138,19 @@ private fun ConnectionInfoRow(
     isCurrent: Boolean,
     note: String? = null,
 ) {
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(Carefold.CardRadius)
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .semantics(mergeDescendants = true) { selected = isCurrent }
             .then(
                 if (isCurrent) {
-                    Modifier.background(MaterialTheme.colorScheme.surfaceVariant, shape)
+                    Modifier.background(MaterialTheme.colorScheme.secondaryContainer, shape)
                 } else {
                     Modifier
                 }
             )
-            .padding(horizontal = 12.dp, vertical = 8.dp),
+            .padding(horizontal = 16.dp, vertical = 12.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             ConnectionStatusIcon(
@@ -184,6 +191,11 @@ internal fun AapRequirementBottomSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        shape = RoundedCornerShape(
+            topStart = Carefold.SheetRadius,
+            topEnd = Carefold.SheetRadius,
+        ),
+        containerColor = MaterialTheme.colorScheme.surface,
     ) {
         AapRequirementContent(
             hadAapSessionBefore = hadAapSessionBefore,
@@ -207,12 +219,13 @@ internal fun AapRequirementContent(
         modifier = Modifier
             .fillMaxWidth()
             .verticalScroll(rememberScrollState())
-            .padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+            .padding(start = 20.dp, end = 20.dp, bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(
             text = stringResource(R.string.device_settings_more_settings_title),
-            style = MaterialTheme.typography.titleMedium,
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.Bold,
         )
         Text(
             text = stringResource(R.string.device_settings_aap_requirement_intro),

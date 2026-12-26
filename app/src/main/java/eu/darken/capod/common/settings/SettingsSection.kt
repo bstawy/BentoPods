@@ -24,7 +24,7 @@ fun SettingsSection(
     // BentoPods: iOS grouped inset list — white card, hairline border, generous radius.
     Surface(
         color = MaterialTheme.colorScheme.surface,
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(38.dp),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         modifier = modifier.padding(horizontal = 16.dp, vertical = 6.dp),
     ) {

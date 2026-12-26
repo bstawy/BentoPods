@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
@@ -91,16 +92,16 @@ fun SettingsBaseItem(
         val firstLineCenter = remember { IntArray(1) }
         Row {
             val centered = Modifier.alignBy { it.measuredHeight / 2 }
-            // BentoPods: iOS-style tinted icon tile.
+            // Carefold: circular tinted icon tile (lime in light, dark teal in dark).
             if (hasIcon) {
                 Box(
                     modifier = centered
-                        .size(32.dp)
-                        .clip(RoundedCornerShape(9.dp))
+                        .size(36.dp)
+                        .clip(CircleShape)
                         .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = contentAlpha)),
                     contentAlignment = Alignment.Center,
                 ) {
-                    val iconModifier = Modifier.testTag(SettingsItemTags.ICON).size(19.dp)
+                    val iconModifier = Modifier.testTag(SettingsItemTags.ICON).size(20.dp)
                     if (icon != null) {
                         Icon(imageVector = icon, contentDescription = null, modifier = iconModifier, tint = tint)
                     } else if (iconPainter != null) {
@@ -118,6 +119,7 @@ fun SettingsBaseItem(
                 Text(
                     text = title,
                     style = MaterialTheme.typography.bodyLarge.copy(hyphens = Hyphens.Auto),
+                    fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = contentAlpha),
                     onTextLayout = {
                         firstLineCenter[0] = ((it.getLineTop(0) + it.getLineBottom(0)) / 2).roundToInt()
@@ -163,31 +165,41 @@ fun SettingsBaseItem(
         }
 
         if (value != null) {
-            val valueColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = contentAlpha)
+            val valueColor = MaterialTheme.colorScheme.onSurface.copy(alpha = contentAlpha)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 6.dp),
+                    .padding(top = 8.dp),
                 horizontalArrangement = Arrangement.End,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    text = value,
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.Medium,
-                    color = valueColor,
-                    textAlign = TextAlign.End,
-                    modifier = Modifier.weight(1f, fill = false),
-                )
-                if (showValueArrow && enabled && !requiresUpgrade) {
-                    Icon(
-                        imageVector = BentoIcons.ChevronRight,
-                        contentDescription = null,
-                        tint = valueColor,
-                        modifier = Modifier
-                            .size(20.dp)
-                            .testTag(SettingsItemTags.VALUE_ARROW),
+                // Carefold: value sits in a pale pill chip.
+                Row(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(50))
+                        .background(
+                            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = contentAlpha),
+                        )
+                        .padding(horizontal = 12.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = value,
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = valueColor,
+                        textAlign = TextAlign.End,
                     )
+                    if (showValueArrow && enabled && !requiresUpgrade) {
+                        Icon(
+                            imageVector = BentoIcons.ChevronRight,
+                            contentDescription = null,
+                            tint = valueColor,
+                            modifier = Modifier
+                                .size(20.dp)
+                                .testTag(SettingsItemTags.VALUE_ARROW),
+                        )
+                    }
                 }
             }
         }

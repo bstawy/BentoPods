@@ -5,12 +5,15 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 /**
- * BentoPods design foundation (mockups v3, approved 24 Dec 2026).
- * Apple palette: premium, restrained, one blue and one green accent.
+ * BentoPods design foundation.
+ * Carefold direction (mockups v4, approved 26 Dec 2026): pale gradient
+ * background, oversized bento cards with uniform corner radius, lime-mint
+ * hero, periwinkle/teal cards, white pill chips, huge typography.
  */
 object BentoPalette {
     val Background = Color(0xFFF5F5F7)
@@ -32,33 +35,55 @@ object BentoPalette {
     val DarkRingTrack = Color(0xFF2C2C2E)
 }
 
+object Carefold {
+    val Ink = Color(0xFF14201A)
+    val InkSecondary = Color(0xFF5A6B60)
+    val Lime = Color(0xFFC8F542)
+    val Mint = Color(0xFF7ED3A6)
+    val Periwinkle = Color(0xFF8B9CF9)
+    val Teal = Color(0xFF1F7A72)
+    val BgTop = Color(0xFFEFF7E4)
+    val BgBottom = Color(0xFFE4EEFA)
+    val DarkBgTop = Color(0xFF101A14)
+    val DarkBgBottom = Color(0xFF101623)
+    val DarkCard = Color(0xFF1E2A22)
+    val DarkPeriwinkle = Color(0xFF3D4A8F)
+    val DarkTeal = Color(0xFF14524C)
+    val HeroGradient = Brush.linearGradient(listOf(Lime, Mint))
+    val BackgroundGradient = Brush.verticalGradient(listOf(BgTop, BgBottom))
+    val DarkBackgroundGradient = Brush.verticalGradient(listOf(DarkBgTop, DarkBgBottom))
+    /** Uniform radius on all four corners, per Mohamed's v4 feedback. */
+    val CardRadius = 38.dp
+    val SheetRadius = 44.dp
+}
+
 val BentoShapes = Shapes(
-    extraSmall = RoundedCornerShape(8.dp),
-    small = RoundedCornerShape(12.dp),
-    medium = RoundedCornerShape(16.dp),
-    large = RoundedCornerShape(20.dp),
-    extraLarge = RoundedCornerShape(28.dp),
+    extraSmall = RoundedCornerShape(12.dp),
+    small = RoundedCornerShape(18.dp),
+    medium = RoundedCornerShape(28.dp),
+    large = RoundedCornerShape(38.dp),
+    extraLarge = RoundedCornerShape(44.dp),
 )
 
 fun bentoLightColorScheme(): ColorScheme = lightColorScheme(
-    primary = BentoPalette.Blue,
+    primary = Carefold.Teal,
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFE8F1FC),
+    primaryContainer = Carefold.Lime,
     onPrimaryContainer = BentoPalette.TextPrimary,
-    secondary = BentoPalette.Green,
+    secondary = Carefold.Periwinkle,
     onSecondary = Color.White,
-    secondaryContainer = Color(0xFFE4F8EA),
+    secondaryContainer = Color(0xFFE3E8FE),
     onSecondaryContainer = BentoPalette.TextPrimary,
-    tertiary = BentoPalette.Blue,
+    tertiary = Carefold.Mint,
     onTertiary = Color.White,
     error = BentoPalette.Red,
     onError = Color.White,
-    background = BentoPalette.Background,
-    onBackground = BentoPalette.TextPrimary,
+    background = Carefold.BgTop,
+    onBackground = Carefold.Ink,
     surface = BentoPalette.Surface,
-    onSurface = BentoPalette.TextPrimary,
-    surfaceVariant = BentoPalette.Background,
-    onSurfaceVariant = BentoPalette.TextSecondary,
+    onSurface = Carefold.Ink,
+    surfaceVariant = Color(0xFFF2F7EC),
+    onSurfaceVariant = Carefold.InkSecondary,
     outline = BentoPalette.Hairline,
     outlineVariant = BentoPalette.Hairline,
     surfaceContainerLowest = BentoPalette.Surface,
@@ -69,21 +94,21 @@ fun bentoLightColorScheme(): ColorScheme = lightColorScheme(
 )
 
 fun bentoDarkColorScheme(): ColorScheme = darkColorScheme(
-    primary = Color(0xFF0A84FF),
-    onPrimary = Color.White,
-    primaryContainer = Color(0xFF0A2A4A),
+    primary = Carefold.Lime,
+    onPrimary = Carefold.Ink,
+    primaryContainer = Carefold.DarkTeal,
     onPrimaryContainer = BentoPalette.DarkTextPrimary,
-    secondary = BentoPalette.Green,
-    onSecondary = Color.Black,
-    secondaryContainer = Color(0xFF0E3319),
+    secondary = Carefold.Periwinkle,
+    onSecondary = Color.White,
+    secondaryContainer = Carefold.DarkPeriwinkle,
     onSecondaryContainer = BentoPalette.DarkTextPrimary,
-    tertiary = Color(0xFF0A84FF),
+    tertiary = Carefold.Mint,
     onTertiary = Color.White,
     error = Color(0xFFFF453A),
     onError = Color.White,
-    background = BentoPalette.DarkBackground,
+    background = Carefold.DarkBgTop,
     onBackground = BentoPalette.DarkTextPrimary,
-    surface = BentoPalette.DarkSurface,
+    surface = Carefold.DarkCard,
     onSurface = BentoPalette.DarkTextPrimary,
     surfaceVariant = Color(0xFF2C2C2E),
     onSurfaceVariant = BentoPalette.DarkTextSecondary,

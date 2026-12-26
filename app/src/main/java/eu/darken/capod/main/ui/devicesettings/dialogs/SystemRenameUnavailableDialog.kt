@@ -1,6 +1,8 @@
 package eu.darken.capod.main.ui.devicesettings.dialogs
 
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -8,6 +10,7 @@ import androidx.compose.ui.res.stringResource
 import eu.darken.capod.R
 import eu.darken.capod.common.compose.Preview2
 import eu.darken.capod.common.compose.PreviewWrapper
+import eu.darken.capod.common.theming.Carefold
 
 @Composable
 internal fun SystemRenameUnavailableDialog(
@@ -16,6 +19,8 @@ internal fun SystemRenameUnavailableDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
+        shape = RoundedCornerShape(Carefold.CardRadius),
+        containerColor = MaterialTheme.colorScheme.surface,
         title = { Text(stringResource(R.string.device_settings_rename_system_unavailable_title)) },
         text = { Text(stringResource(R.string.device_settings_rename_system_unavailable)) },
         confirmButton = {

@@ -20,7 +20,7 @@ fun EqBarsChart(
     modifier: Modifier = Modifier,
 ) {
     val primary = MaterialTheme.colorScheme.primary
-    val outline = MaterialTheme.colorScheme.outlineVariant
+    val outline = MaterialTheme.colorScheme.surfaceVariant
 
     val bands = sets.firstOrNull() ?: return
     if (bands.size != 8) return
@@ -32,7 +32,7 @@ fun EqBarsChart(
     ) {
         val barCount = bands.size
         val spacing = 4.dp.toPx()
-        val cornerRadius = 4.dp.toPx()
+        val cornerRadius = 8.dp.toPx()
         val barWidth = (size.width - spacing * (barCount - 1)) / barCount
 
         for (i in bands.indices) {

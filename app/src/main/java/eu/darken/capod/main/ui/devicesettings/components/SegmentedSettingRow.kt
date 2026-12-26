@@ -19,10 +19,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import eu.darken.capod.common.compose.Preview2
 import eu.darken.capod.common.compose.PreviewWrapper
+import eu.darken.capod.common.theming.Carefold
 
 @Composable
 internal fun <T> SegmentedSettingRow(
@@ -35,12 +37,13 @@ internal fun <T> SegmentedSettingRow(
     modifier: Modifier = Modifier,
     subtitle: String? = null,
 ) {
+    // Carefold: pale periwinkle bento sub-card, uniform card radius.
     Surface(
-        color = MaterialTheme.colorScheme.surface,
-        shape = RoundedCornerShape(20.dp),
-        modifier = modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+        color = MaterialTheme.colorScheme.secondaryContainer,
+        shape = RoundedCornerShape(Carefold.CardRadius),
+        modifier = modifier.padding(horizontal = 4.dp, vertical = 6.dp),
     ) {
-        Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp)) {
+        Column(modifier = Modifier.padding(16.dp)) {
             SettingsCompoundHeader(
                 icon = icon,
                 title = title,
@@ -48,23 +51,23 @@ internal fun <T> SegmentedSettingRow(
                 enabled = enabled,
             )
             Spacer(modifier = Modifier.height(12.dp))
-            // BentoPods: iOS segmented control — gray track, white selected pill.
+            // Carefold: white pill track, teal (light) / lime (dark) selected pill.
             SingleChoiceSegmentedButtonRow(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(11.dp))
-                    .background(MaterialTheme.colorScheme.surfaceVariant)
-                    .padding(2.dp),
+                    .clip(RoundedCornerShape(50))
+                    .background(MaterialTheme.colorScheme.surface)
+                    .padding(4.dp),
             ) {
                 options.forEachIndexed { index, (label, value) ->
                     SegmentedButton(
                         selected = value == selected,
                         onClick = { if (enabled) onSelected(value) },
                         enabled = enabled,
-                        shape = RoundedCornerShape(9.dp),
+                        shape = RoundedCornerShape(50),
                         colors = SegmentedButtonDefaults.colors(
-                            activeContainerColor = MaterialTheme.colorScheme.surface,
-                            activeContentColor = MaterialTheme.colorScheme.onSurface,
+                            activeContainerColor = MaterialTheme.colorScheme.primary,
+                            activeContentColor = MaterialTheme.colorScheme.onPrimary,
                             inactiveContainerColor = androidx.compose.ui.graphics.Color.Transparent,
                             inactiveContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                             activeBorderColor = androidx.compose.ui.graphics.Color.Transparent,
@@ -74,6 +77,7 @@ internal fun <T> SegmentedSettingRow(
                         label = {
                             Text(
                                 text = label,
+                                fontWeight = if (value == selected) FontWeight.Bold else FontWeight.Medium,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )

@@ -6,6 +6,8 @@ import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -13,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -31,6 +34,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -38,6 +43,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
@@ -51,6 +57,7 @@ import eu.darken.capod.common.compose.preview.MockPodDataProvider
 import eu.darken.capod.common.error.ErrorEventHandler
 import eu.darken.capod.common.navigation.NavigationEventHandler
 import eu.darken.capod.common.settings.SettingsSection
+import eu.darken.capod.common.theming.Carefold
 import eu.darken.capod.main.ui.devicesettings.cards.AapRequirementBottomSheet
 import eu.darken.capod.main.ui.devicesettings.cards.BatteryCard
 import eu.darken.capod.main.ui.devicesettings.cards.BatteryHealthTexts
@@ -386,20 +393,35 @@ fun DeviceSettingsScreen(
         )
     }
 
+    // Carefold: pale gradient background (dark variant in dark theme).
+    val carefoldGradient = if (MaterialTheme.colorScheme.background.luminance() < 0.5f) {
+        Carefold.DarkBackgroundGradient
+    } else {
+        Carefold.BackgroundGradient
+    }
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(carefoldGradient),
+    ) {
     Scaffold(
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = Color.Transparent,
         topBar = {
             TopAppBar(
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.background,
+                    containerColor = Color.Transparent,
                 ),
                 title = {
                     Column {
-                        // BentoPods: iOS large title.
+                        // Carefold: huge title.
                         Text(
                             text = stringResource(R.string.device_settings_title),
-                            style = MaterialTheme.typography.headlineLarge,
-                            fontWeight = FontWeight.Bold,
+                            style = MaterialTheme.typography.headlineLarge.copy(
+                                fontSize = 34.sp,
+                                lineHeight = 38.sp,
+                                letterSpacing = (-0.6).sp,
+                            ),
+                            fontWeight = FontWeight.ExtraBold,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
@@ -434,7 +456,13 @@ fun DeviceSettingsScreen(
                 },
                 actions = {
                     if (connectionStatus != null) {
-                        IconButton(onClick = { showConnectionInfo = true }) {
+                        IconButton(
+                            onClick = { showConnectionInfo = true },
+                            modifier = Modifier.background(
+                                MaterialTheme.colorScheme.surface,
+                                CircleShape,
+                            ),
+                        ) {
                             ConnectionStatusIcon(
                                 status = connectionStatus,
                                 contentDescription = stringResource(R.string.device_settings_connection_info_cd),
@@ -443,7 +471,13 @@ fun DeviceSettingsScreen(
                     }
                 },
                 navigationIcon = {
-                    IconButton(onClick = onNavigateUp) {
+                    IconButton(
+                        onClick = onNavigateUp,
+                        modifier = Modifier.background(
+                            MaterialTheme.colorScheme.surface,
+                            CircleShape,
+                        ),
+                    ) {
                         Icon(
                             imageVector = BentoIcons.ChevronLeft,
                             contentDescription = null,
@@ -702,9 +736,10 @@ fun DeviceSettingsScreen(
             }
 
             item("bottom_spacer") {
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(24.dp))
             }
         }
+    }
     }
 }
 
