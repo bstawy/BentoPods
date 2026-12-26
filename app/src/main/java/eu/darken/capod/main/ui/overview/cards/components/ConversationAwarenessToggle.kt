@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
+import eu.darken.capod.common.theming.Carefold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -30,6 +32,10 @@ fun ConversationAwarenessToggle(
         Switch(
             checked = enabled,
             onCheckedChange = onToggle,
+            colors = SwitchDefaults.colors(
+                checkedTrackColor = Carefold.Mint,
+                checkedThumbColor = androidx.compose.ui.graphics.Color.White,
+            ),
         )
     }
 }

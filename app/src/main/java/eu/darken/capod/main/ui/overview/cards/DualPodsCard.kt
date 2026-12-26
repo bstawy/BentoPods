@@ -7,7 +7,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -19,19 +18,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.twotone.BatteryChargingFull
 import androidx.compose.material.icons.twotone.GridView
-import androidx.compose.material.icons.twotone.Tune
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -41,7 +35,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -51,6 +44,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import eu.darken.capod.R
+import eu.darken.capod.common.compose.BentoIcons
+import eu.darken.capod.common.theming.Carefold
+import eu.darken.capod.main.ui.overview.cards.components.CarefoldCardShape
+import eu.darken.capod.main.ui.overview.cards.components.CarefoldCircleButton
+import eu.darken.capod.main.ui.overview.cards.components.TickRingGauge
+import eu.darken.capod.main.ui.overview.cards.components.carefoldCardColor
+import eu.darken.capod.main.ui.overview.cards.components.carefoldPeriwinkle
 import eu.darken.capod.monitor.core.visibleAncModes
 import eu.darken.capod.main.ui.overview.cards.components.AncModeSelector
 import eu.darken.capod.main.ui.overview.cards.components.CompanionLinkBanner
@@ -119,15 +119,15 @@ fun DualPodsCard(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp),
-        shape = RoundedCornerShape(28.dp),
+        shape = CarefoldCardShape,
         colors = CardDefaults.outlinedCardColors(
-            containerColor = MaterialTheme.colorScheme.surface,
+            containerColor = carefoldCardColor(),
         ),
-        border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.65f)),
+        border = BorderStroke(0.dp, androidx.compose.ui.graphics.Color.Transparent),
     ) {
         Column(
             modifier = Modifier
-                .padding(horizontal = 20.dp, vertical = 18.dp)
+                .padding(horizontal = 20.dp, vertical = 20.dp)
                 .animateContentSize(),
         ) {
             // Header
@@ -158,7 +158,7 @@ fun DualPodsCard(
                     ) {
                         Text(
                             text = device.label ?: "?",
-                            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold),
+                            style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold, fontSize = 28.sp, letterSpacing = (-0.5).sp),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f, fill = false),
@@ -200,13 +200,12 @@ fun DualPodsCard(
                 }
 
                 if (device.profileId != null && onDeviceSettings != null) {
-                    OutlinedIconButton(onClick = onDeviceSettings) {
-                        Icon(
-                            imageVector = Icons.TwoTone.Tune,
-                            contentDescription = stringResource(R.string.device_settings_open_cd),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
+                    CarefoldCircleButton(
+                        icon = BentoIcons.SlidersHorizontal,
+                        contentDescription = stringResource(R.string.device_settings_open_cd),
+                        onClick = onDeviceSettings,
+                        containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                    )
                 }
             }
 
@@ -331,9 +330,63 @@ private fun ColumnScope.DualPodsCardExpanded(
     } else {
         null
     }
-    if (charges != null) {
-        Spacer(modifier = Modifier.height(8.dp))
-        CaseChargesLine(charges = charges)
+    // Bento row: periwinkle case-charges card + white tick-ring overall card (mockups v4)
+    val knownLevels = listOf(device.batteryLeft, device.batteryRight, device.batteryCase)
+        .filter { it.isFinite() && it >= 0f }
+    if (charges != null || knownLevels.isNotEmpty()) {
+        Spacer(modifier = Modifier.height(14.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            if (charges != null) {
+                Surface(
+                    shape = CarefoldCardShape,
+                    color = carefoldPeriwinkle(),
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Column(modifier = Modifier.padding(horizontal = 20.dp, vertical = 18.dp)) {
+                        CaseChargesLine(charges = charges, onColoredCard = true)
+                    }
+                }
+            }
+            if (knownLevels.isNotEmpty()) {
+                val overall = knownLevels.average().toFloat()
+                Surface(
+                    shape = CarefoldCardShape,
+                    color = MaterialTheme.colorScheme.surfaceVariant,
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 14.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        TickRingGauge(
+                            progress = overall.coerceIn(0f, 1f),
+                            size = 86.dp,
+                            activeColor = Carefold.Mint,
+                        ) {
+                            Text(
+                                text = "${(overall.coerceIn(0f, 1f) * 100).toInt()}",
+                                style = MaterialTheme.typography.headlineMedium.copy(
+                                    fontWeight = FontWeight.Bold,
+                                    fontFeatureSettings = "tnum",
+                                ),
+                            )
+                        }
+                        Spacer(modifier = Modifier.height(4.dp))
+                        // No string resource in scope for this label yet; see batch report.
+                        Text(
+                            text = "Overall",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
+        }
     }
 
     // Cached battery indicator
@@ -414,34 +467,13 @@ private fun PodGauge(
             ),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        // Ring with icon inside
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier.size(86.dp),
+        // Tick-ring gauge with the bud/case illustration inside (no Left/Right/Case text)
+        TickRingGauge(
+            progress = if (isKnown) animatedProgress else null,
+            size = 92.dp,
+            activeColor = ringColor,
+            trackColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.45f),
         ) {
-            // Track ring
-            CircularProgressIndicator(
-                progress = { 1f },
-                modifier = Modifier.size(84.dp),
-                color = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
-                strokeWidth = 6.dp,
-                trackColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
-                strokeCap = StrokeCap.Round,
-            )
-
-            // Progress ring
-            if (isKnown) {
-                CircularProgressIndicator(
-                    progress = { animatedProgress },
-                    modifier = Modifier.size(84.dp),
-                    color = ringColor,
-                    strokeWidth = 6.dp,
-                    trackColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
-                    strokeCap = StrokeCap.Round,
-                )
-            }
-
-            // Bud/case illustration instead of a Left/Right/Case text label
             RingIllustration(
                 iconRes = iconRes,
                 modifier = Modifier.size(48.dp),
@@ -456,7 +488,7 @@ private fun PodGauge(
                 text = formatBatteryPercent(context, batteryPercent),
                 style = MaterialTheme.typography.titleLarge.copy(
                     fontWeight = FontWeight.SemiBold,
-                    fontSize = 19.sp,
+                    fontSize = 26.sp,
                     letterSpacing = (-0.3).sp,
                     fontFeatureSettings = "tnum",
                 ),
@@ -511,6 +543,7 @@ private fun PodGauge(
 private fun CaseChargesLine(
     charges: CaseCharges,
     modifier: Modifier = Modifier,
+    onColoredCard: Boolean = false,
 ) {
     val text = when (charges.display) {
         CaseCharges.Display.EMPTY -> stringResource(R.string.battery_case_charges_empty)
@@ -534,7 +567,7 @@ private fun CaseChargesLine(
         CaseCharges.Adequacy.NOT_ENOUGH -> stringResource(R.string.battery_case_charges_state_not_enough_cd)
         CaseCharges.Adequacy.UNCERTAIN -> stringResource(R.string.battery_case_charges_state_uncertain_cd)
     }
-    val color = when (charges.adequacy) {
+    val color = if (onColoredCard) androidx.compose.ui.graphics.Color.White else when (charges.adequacy) {
         CaseCharges.Adequacy.ENOUGH -> LocalBatteryColors.current.positiveText
         CaseCharges.Adequacy.NOT_ENOUGH -> LocalBatteryColors.current.warnText
         CaseCharges.Adequacy.UNCERTAIN -> MaterialTheme.colorScheme.onSurfaceVariant
@@ -542,9 +575,13 @@ private fun CaseChargesLine(
 
     Text(
         text = text,
-        style = MaterialTheme.typography.bodySmall,
+        style = if (onColoredCard) {
+            MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold, fontSize = 24.sp)
+        } else {
+            MaterialTheme.typography.bodySmall
+        },
         color = color,
-        textAlign = TextAlign.Center,
+        textAlign = if (onColoredCard) TextAlign.Start else TextAlign.Center,
         modifier = modifier
             .fillMaxWidth()
             .semantics { stateDescription = state },

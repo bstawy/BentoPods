@@ -1,5 +1,6 @@
 package eu.darken.capod.main.ui.equalizer
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -8,6 +9,7 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
@@ -19,6 +21,7 @@ import androidx.compose.material.icons.twotone.Tune
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -38,6 +41,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -46,6 +51,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import eu.darken.capod.R
@@ -58,6 +64,7 @@ import eu.darken.capod.common.settings.InfoBoxType
 import eu.darken.capod.common.settings.SettingsInfoBox
 import eu.darken.capod.common.settings.SettingsSection
 import eu.darken.capod.common.settings.SettingsSwitchItem
+import eu.darken.capod.common.theming.Carefold
 import eu.darken.capod.monitor.core.PodDevice
 import eu.darken.capod.pods.core.apple.aap.AapPodState
 import eu.darken.capod.pods.core.apple.aap.protocol.AapSetting
@@ -143,6 +150,8 @@ fun EqualizerScreen(
     if (showResetDialog) {
         AlertDialog(
             onDismissRequest = { showResetDialog = false },
+            shape = RoundedCornerShape(Carefold.CardRadius),
+            containerColor = MaterialTheme.colorScheme.surface,
             confirmButton = {
                 TextButton(onClick = {
                     onReset()
@@ -160,26 +169,47 @@ fun EqualizerScreen(
         )
     }
 
+    // Carefold: pale gradient background (dark variant in dark theme).
+    val carefoldGradient = if (MaterialTheme.colorScheme.background.luminance() < 0.5f) {
+        Carefold.DarkBackgroundGradient
+    } else {
+        Carefold.BackgroundGradient
+    }
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(carefoldGradient),
+    ) {
     Scaffold(
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = Color.Transparent,
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.background,
+                    containerColor = Color.Transparent,
                 ),
                 title = {
-                    // BentoPods: iOS large title.
+                    // Carefold: huge title.
                     Text(
                         text = stringResource(R.string.device_settings_equalizer_label),
-                        style = MaterialTheme.typography.headlineLarge,
-                        fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.headlineLarge.copy(
+                            fontSize = 34.sp,
+                            lineHeight = 38.sp,
+                            letterSpacing = (-0.6).sp,
+                        ),
+                        fontWeight = FontWeight.ExtraBold,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = onNavigateUp) {
+                    IconButton(
+                        onClick = onNavigateUp,
+                        modifier = Modifier.background(
+                            MaterialTheme.colorScheme.surface,
+                            CircleShape,
+                        ),
+                    ) {
                         Icon(BentoIcons.ChevronLeft, contentDescription = null)
                     }
                 },
@@ -188,6 +218,10 @@ fun EqualizerScreen(
                         IconButton(
                             onClick = { showResetDialog = true },
                             enabled = canEdit,
+                            modifier = Modifier.background(
+                                MaterialTheme.colorScheme.surface,
+                                CircleShape,
+                            ),
                         ) {
                             Icon(
                                 imageVector = Icons.TwoTone.RestartAlt,
@@ -235,10 +269,10 @@ fun EqualizerScreen(
                 item("faders") {
                     SettingsSection {
                         Column(modifier = Modifier.padding(16.dp)) {
-                            // BentoPods: response curve on a soft panel above the faders.
+                            // Carefold: response curve on a pale periwinkle bento panel.
                             Surface(
-                                color = MaterialTheme.colorScheme.surfaceVariant,
-                                shape = RoundedCornerShape(16.dp),
+                                color = MaterialTheme.colorScheme.secondaryContainer,
+                                shape = RoundedCornerShape(Carefold.CardRadius),
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
                                 EqCurve(
@@ -299,7 +333,18 @@ fun EqualizerScreen(
                                         onClick = { onPreset(entry) },
                                         enabled = state.isAapReady,
                                         shape = RoundedCornerShape(50),
-                                        label = { Text(stringResource(entry.labelRes)) },
+                                        colors = FilterChipDefaults.filterChipColors(
+                                            containerColor = MaterialTheme.colorScheme.surface,
+                                            labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                                            selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                                        ),
+                                        label = {
+                                            Text(
+                                                text = stringResource(entry.labelRes),
+                                                fontWeight = FontWeight.SemiBold,
+                                            )
+                                        },
                                     )
                                 }
                             }
@@ -317,9 +362,10 @@ fun EqualizerScreen(
             }
 
             item("bottom_spacer") {
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(24.dp))
             }
         }
+    }
     }
 }
 

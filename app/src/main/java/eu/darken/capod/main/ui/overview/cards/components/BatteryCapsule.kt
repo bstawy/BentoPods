@@ -23,7 +23,7 @@ import eu.darken.capod.monitor.core.battery.BatteryTier
 import eu.darken.capod.monitor.core.battery.batteryTier
 import eu.darken.capod.pods.core.apple.ble.batteryProgress
 
-private val CapsuleShape = RoundedCornerShape(6.dp)
+private val CapsuleShape = RoundedCornerShape(percent = 50)
 
 @Composable
 fun BatteryCapsule(

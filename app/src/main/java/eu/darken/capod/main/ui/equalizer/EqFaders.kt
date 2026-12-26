@@ -80,22 +80,32 @@ fun EqFaders(
         drags[band]?.roundToInt()?.coerceIn(0, 100) ?: level
     }
 
-    // One colour for both directions: a cut isn't worse than a boost, the sign says which it is.
+    // One colour per band for both directions: a cut isn't worse than a boost, the sign says
+    // which it is. Carefold accents: periwinkle / teal (lime in dark) / mint.
     val accent = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
-    val track = MaterialTheme.colorScheme.surfaceContainerHighest
+    val bandAccents = listOf(
+        MaterialTheme.colorScheme.secondary,
+        MaterialTheme.colorScheme.primary,
+        MaterialTheme.colorScheme.tertiary,
+    )
+    val track = MaterialTheme.colorScheme.surfaceVariant
     val zero = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
     val knob = MaterialTheme.colorScheme.onSurface
 
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Column(modifier = modifier.alpha(if (active && !dimmed) 1f else 0.5f)) {
             Row(modifier = Modifier.fillMaxWidth()) {
-                shown.forEach { level ->
+                shown.forEachIndexed { band, level ->
                     val offset = level - CUSTOM_EQ_NEUTRAL
                     Text(
                         text = formatOffset(offset),
                         style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Medium,
-                        color = if (offset != 0) accent else MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontWeight = FontWeight.Bold,
+                        color = when {
+                            offset == 0 -> MaterialTheme.colorScheme.onSurfaceVariant
+                            active -> bandAccents[band % bandAccents.size]
+                            else -> accent
+                        },
                         textAlign = TextAlign.Center,
                         modifier = Modifier.weight(1f),
                     )
@@ -159,7 +169,16 @@ fun EqFaders(
                                         }
                                     }
                                     .drawBehind {
-                                        drawTrack(level = level, track = track, zero = zero, fill = accent)
+                                        drawTrack(
+                                            level = level,
+                                            track = track,
+                                            zero = zero,
+                                            fill = if (active) {
+                                                bandAccents[band % bandAccents.size]
+                                            } else {
+                                                accent
+                                            },
+                                        )
                                     },
                             )
                         }

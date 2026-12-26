@@ -21,6 +21,12 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import eu.darken.capod.R
+import eu.darken.capod.main.ui.overview.cards.components.CarefoldCardShape
+import eu.darken.capod.main.ui.overview.cards.components.carefoldPeriwinkle
+import androidx.compose.ui.graphics.Color
+import androidx.compose.material3.ButtonDefaults
+import eu.darken.capod.common.theming.Carefold
+import androidx.compose.material3.CardDefaults
 import eu.darken.capod.common.compose.Preview2
 import eu.darken.capod.common.compose.PreviewWrapper
 import eu.darken.capod.common.upgrade.UpgradeRepo
@@ -34,12 +40,14 @@ fun DeviceLimitUpgradeCard(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(8.dp),
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        shape = CarefoldCardShape,
+        colors = CardDefaults.cardColors(containerColor = carefoldPeriwinkle()),
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp),
+                .padding(20.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
@@ -49,7 +57,8 @@ fun DeviceLimitUpgradeCard(
                 )
                 Text(
                     text = pluralStringResource(R.plurals.overview_more_devices_upgrade, hiddenCount, hiddenCount),
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = Color.White,
                 )
             }
 
@@ -58,12 +67,14 @@ fun DeviceLimitUpgradeCard(
             Text(
                 text = stringResource(R.string.upgrade_capod_description),
                 style = MaterialTheme.typography.bodyMedium,
+                color = Color.White,
             )
 
             Spacer(modifier = Modifier.height(16.dp))
 
             Button(
                 onClick = onUpgrade,
+                colors = ButtonDefaults.buttonColors(containerColor = Carefold.Lime, contentColor = Carefold.Ink),
                 modifier = Modifier.align(Alignment.End),
             ) {
                 Icon(

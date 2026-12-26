@@ -30,6 +30,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import eu.darken.capod.R
+import eu.darken.capod.main.ui.overview.cards.components.CarefoldCardShape
+import androidx.compose.material3.ButtonDefaults
+import eu.darken.capod.common.theming.Carefold
 import eu.darken.capod.common.compose.Preview2
 import eu.darken.capod.common.compose.PreviewWrapper
 import eu.darken.capod.common.permissions.Permission
@@ -48,11 +51,12 @@ fun PermissionCard(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(8.dp),
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        shape = CarefoldCardShape,
         colors = colors,
     ) {
         Column(
-            modifier = Modifier.padding(16.dp),
+            modifier = Modifier.padding(20.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
@@ -62,7 +66,7 @@ fun PermissionCard(
                 )
                 Text(
                     text = stringResource(permission.labelRes),
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.headlineSmall,
                 )
             }
 
@@ -77,6 +81,7 @@ fun PermissionCard(
 
             Button(
                 onClick = { onRequest(permission) },
+                colors = ButtonDefaults.buttonColors(containerColor = Carefold.Ink, contentColor = Carefold.Lime),
                 modifier = Modifier.align(Alignment.End),
             ) {
                 Text(text = stringResource(R.string.general_grant_permission_action))

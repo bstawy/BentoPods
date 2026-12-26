@@ -22,6 +22,11 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import eu.darken.capod.R
+import eu.darken.capod.main.ui.overview.cards.components.CarefoldCardShape
+import eu.darken.capod.main.ui.overview.cards.components.carefoldPeriwinkle
+import androidx.compose.ui.graphics.Color
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CardDefaults
 import eu.darken.capod.common.compose.Preview2
 import eu.darken.capod.common.compose.PreviewWrapper
 
@@ -34,10 +39,12 @@ fun UnmatchedDevicesCard(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(8.dp),
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        shape = CarefoldCardShape,
+        colors = CardDefaults.cardColors(containerColor = carefoldPeriwinkle()),
     ) {
         Column(
-            modifier = Modifier.padding(16.dp),
+            modifier = Modifier.padding(20.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
@@ -47,7 +54,8 @@ fun UnmatchedDevicesCard(
                 )
                 Text(
                     text = stringResource(R.string.overview_unmatched_devices_label),
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = Color.White,
                 )
             }
 
@@ -56,12 +64,14 @@ fun UnmatchedDevicesCard(
             Text(
                 text = pluralStringResource(R.plurals.overview_unmatched_devices_description, count, count),
                 style = MaterialTheme.typography.bodyMedium,
+                color = Color.White,
             )
 
             Spacer(modifier = Modifier.height(16.dp))
 
             TextButton(
                 onClick = onToggle,
+                colors = ButtonDefaults.textButtonColors(contentColor = Color.White),
                 modifier = Modifier.align(Alignment.End),
             ) {
                 Icon(

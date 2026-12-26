@@ -26,30 +26,31 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import eu.darken.capod.main.ui.overview.cards.components.RingIllustration
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.twotone.BatteryChargingFull
 import androidx.compose.material.icons.twotone.Hearing
-import androidx.compose.material.icons.twotone.Tune
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.OutlinedCard
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import eu.darken.capod.R
+import eu.darken.capod.common.compose.BentoIcons
+import eu.darken.capod.main.ui.overview.cards.components.CarefoldCardShape
+import eu.darken.capod.main.ui.overview.cards.components.CarefoldCircleButton
+import eu.darken.capod.main.ui.overview.cards.components.TickRingGauge
+import eu.darken.capod.main.ui.overview.cards.components.carefoldCardColor
+import eu.darken.capod.main.ui.overview.cards.components.carefoldHeroBrush
 import eu.darken.capod.monitor.core.visibleAncModes
 import eu.darken.capod.main.ui.overview.cards.components.AncModeSelector
 import eu.darken.capod.main.ui.overview.cards.components.CompanionLinkBanner
@@ -105,15 +106,15 @@ fun SinglePodsCard(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp),
-        shape = RoundedCornerShape(28.dp),
+        shape = CarefoldCardShape,
         colors = CardDefaults.outlinedCardColors(
-            containerColor = MaterialTheme.colorScheme.surface,
+            containerColor = carefoldCardColor(),
         ),
-        border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.65f)),
+        border = BorderStroke(0.dp, androidx.compose.ui.graphics.Color.Transparent),
     ) {
         Column(
             modifier = Modifier
-                .padding(horizontal = 20.dp, vertical = 18.dp)
+                .padding(horizontal = 20.dp, vertical = 20.dp)
                 .animateContentSize(),
         ) {
             // Header
@@ -144,7 +145,7 @@ fun SinglePodsCard(
                     ) {
                         Text(
                             text = device.label ?: "?",
-                            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold),
+                            style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold, fontSize = 28.sp, letterSpacing = (-0.5).sp),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f, fill = false),
@@ -175,13 +176,12 @@ fun SinglePodsCard(
                 }
 
                 if (device.profileId != null && onDeviceSettings != null) {
-                    OutlinedIconButton(onClick = onDeviceSettings) {
-                        Icon(
-                            imageVector = Icons.TwoTone.Tune,
-                            contentDescription = stringResource(R.string.device_settings_open_cd),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
+                    CarefoldCircleButton(
+                        icon = BentoIcons.SlidersHorizontal,
+                        contentDescription = stringResource(R.string.device_settings_open_cd),
+                        onClick = onDeviceSettings,
+                        containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                    )
                 }
             }
 
@@ -245,18 +245,20 @@ private fun ColumnScope.SinglePodsCardExpanded(
 
     Spacer(modifier = Modifier.height(16.dp))
 
-    // Hero: per-model illustration floating cleanly on the card surface
+    // Carefold hero: per-model illustration (Image, untinted) on the lime-mint gradient
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(148.dp)
+            .height(168.dp)
+            .clip(CarefoldCardShape)
+            .background(carefoldHeroBrush())
             .alpha(if (device.isLive) 1f else 0.65f),
         contentAlignment = Alignment.Center,
     ) {
         Image(
             painter = painterResource(device.iconRes),
             contentDescription = null,
-            modifier = Modifier.size(122.dp),
+            modifier = Modifier.size(132.dp),
         )
     }
 
@@ -276,31 +278,16 @@ private fun ColumnScope.SinglePodsCardExpanded(
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
-                    .size(96.dp)
+                    .size(128.dp)
                     .batteryTierState(tier)
                     .semantics { contentDescription = gaugeDescription },
             ) {
-                // Track ring
-                CircularProgressIndicator(
-                    progress = { 1f },
-                    modifier = Modifier.size(96.dp),
-                    color = MaterialTheme.colorScheme.surfaceVariant,
-                    strokeWidth = 8.dp,
-                    trackColor = MaterialTheme.colorScheme.surfaceVariant,
-                    strokeCap = StrokeCap.Round,
+                // Tick-ring gauge for the overall headset battery (mockups v4)
+                TickRingGauge(
+                    progress = if (isKnown) animatedProgress else null,
+                    size = 128.dp,
+                    activeColor = ringColor,
                 )
-
-                // Progress ring
-                if (isKnown) {
-                    CircularProgressIndicator(
-                        progress = { animatedProgress },
-                        modifier = Modifier.size(96.dp),
-                        color = ringColor,
-                        strokeWidth = 8.dp,
-                        trackColor = MaterialTheme.colorScheme.surfaceVariant,
-                        strokeCap = StrokeCap.Round,
-                    )
-                }
 
                 // Illustration + battery percentage + time remaining, stacked inside the ring
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -310,7 +297,11 @@ private fun ColumnScope.SinglePodsCardExpanded(
                     )
                     Text(
                         text = formatBatteryPercent(context, percent),
-                        style = MaterialTheme.typography.headlineSmall,
+                        style = MaterialTheme.typography.headlineLarge.copy(
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 34.sp,
+                            fontFeatureSettings = "tnum",
+                        ),
                         color = tier.textColorOrNull() ?: if (isKnown) {
                             MaterialTheme.colorScheme.onSurface
                         } else {

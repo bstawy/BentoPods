@@ -8,7 +8,13 @@ import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Surface
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -21,7 +27,6 @@ import androidx.compose.material.icons.twotone.DevicesOther
 import androidx.compose.material.icons.twotone.Settings
 import androidx.compose.material.icons.twotone.Stars
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -37,7 +42,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import eu.darken.capod.common.compose.BentoIcons
-import eu.darken.capod.common.theming.BentoPalette
+import eu.darken.capod.common.theming.Carefold
+import eu.darken.capod.main.ui.overview.cards.components.CarefoldCircleButton
+import eu.darken.capod.main.ui.overview.cards.components.carefoldBackgroundBrush
+import eu.darken.capod.main.ui.overview.cards.components.carefoldCardColor
+import eu.darken.capod.main.ui.overview.cards.components.carefoldDark
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -281,23 +290,29 @@ fun OverviewScreen(
     onReviewNow: (() -> Unit)? = null,
     onReviewDismiss: () -> Unit = {},
 ) {
+    // Carefold pale gradient background (dark variant in dark theme)
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(carefoldBackgroundBrush()),
+    ) {
     Scaffold(
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = Color.Transparent,
         bottomBar = {
-            Column {
-                androidx.compose.material3.HorizontalDivider(
-                    thickness = 0.5.dp,
-                    color = MaterialTheme.colorScheme.outline.copy(alpha = 0.7f),
-                )
+            Surface(
+                shape = RoundedCornerShape(percent = 50),
+                color = if (carefoldDark()) Carefold.DarkCard else Carefold.Ink,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+            ) {
                 NavigationBar(
-                    containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.96f),
+                    containerColor = Color.Transparent,
                     tonalElevation = 0.dp,
                 ) {
                     val navColors = NavigationBarItemDefaults.colors(
-                        selectedIconColor = BentoPalette.Blue,
-                        selectedTextColor = BentoPalette.Blue,
-                        unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                        unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        selectedIconColor = Carefold.Lime,
+                        selectedTextColor = Carefold.Lime,
+                        unselectedIconColor = Color.White.copy(alpha = 0.55f),
+                        unselectedTextColor = Color.White.copy(alpha = 0.55f),
                         indicatorColor = Color.Transparent,
                     )
                     NavigationBarItem(
@@ -337,7 +352,7 @@ fun OverviewScreen(
         topBar = {
             TopAppBar(
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.background,
+                    containerColor = Color.Transparent,
                 ),
                 title = {
                     Column {
@@ -345,65 +360,70 @@ fun OverviewScreen(
                             text = stringResource(R.string.nav_home_title),
                             style = MaterialTheme.typography.headlineLarge.copy(
                                 fontWeight = FontWeight.Bold,
-                                fontSize = 34.sp,
+                                fontSize = 36.sp,
                                 letterSpacing = (-0.6).sp,
                             ),
                         )
                         val anyLive = state.visibleProfiledDevices.any { it.isLive }
-                        Text(
-                            text = stringResource(
-                                if (anyLive) R.string.nav_home_connected else R.string.nav_home_not_connected
-                            ),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = if (anyLive) {
-                                BentoPalette.Green
-                            } else {
-                                MaterialTheme.colorScheme.onSurfaceVariant
-                            },
-                        )
+                        // White pill chip status (mockups v4)
+                        Surface(
+                            shape = CircleShape,
+                            color = carefoldCardColor(),
+                            modifier = Modifier.padding(top = 6.dp),
+                        ) {
+                            Text(
+                                text = stringResource(
+                                    if (anyLive) R.string.nav_home_connected else R.string.nav_home_not_connected
+                                ),
+                                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+                                color = if (anyLive) {
+                                    Carefold.Teal
+                                } else {
+                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                },
+                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp),
+                            )
+                        }
                     }
                 },
                 actions = {
                     // Bluetooth status icon
                     val btState = state.bluetoothIconState
                     if (btState != OverviewViewModel.BluetoothIconState.HIDDEN) {
-                        IconButton(onClick = onBluetoothSettings) {
-                            Icon(
-                                imageVector = BentoIcons.Bluetooth,
-                                contentDescription = stringResource(
-                                    when (btState) {
-                                        OverviewViewModel.BluetoothIconState.DISABLED -> R.string.overview_bluetooth_disabled_icon_cd
-                                        OverviewViewModel.BluetoothIconState.CONNECTED -> R.string.overview_bluetooth_connected_icon_cd
-                                        else -> R.string.overview_bluetooth_nearby_icon_cd
-                                    }
-                                ),
-                                tint = when (btState) {
-                                    OverviewViewModel.BluetoothIconState.DISABLED -> MaterialTheme.colorScheme.error
-                                    else -> MaterialTheme.colorScheme.onSurface
-                                },
-                            )
-                        }
+                        CarefoldCircleButton(
+                            icon = BentoIcons.Bluetooth,
+                            contentDescription = stringResource(
+                                when (btState) {
+                                    OverviewViewModel.BluetoothIconState.DISABLED -> R.string.overview_bluetooth_disabled_icon_cd
+                                    OverviewViewModel.BluetoothIconState.CONNECTED -> R.string.overview_bluetooth_connected_icon_cd
+                                    else -> R.string.overview_bluetooth_nearby_icon_cd
+                                }
+                            ),
+                            onClick = onBluetoothSettings,
+                            tint = when (btState) {
+                                OverviewViewModel.BluetoothIconState.DISABLED -> MaterialTheme.colorScheme.error
+                                else -> MaterialTheme.colorScheme.onSurface
+                            },
+                        )
                     }
 
                     // Upgrade/donate button based on type and pro status
                     val info = state.upgradeInfo
                     when {
                         info.type == UpgradeRepo.Type.GPLAY && !info.isPro -> {
-                            IconButton(onClick = onUpgrade) {
-                                Icon(
-                                    imageVector = Icons.TwoTone.Stars,
-                                    contentDescription = stringResource(R.string.general_upgrade_action),
-                                )
-                            }
+                            CarefoldCircleButton(
+                                icon = Icons.TwoTone.Stars,
+                                contentDescription = stringResource(R.string.general_upgrade_action),
+                                onClick = onUpgrade,
+                            )
                         }
 
                         info.type == UpgradeRepo.Type.FOSS && !info.isPro -> {
-                            IconButton(onClick = onUpgrade) {
-                                Icon(
-                                    imageVector = Icons.TwoTone.Stars,
-                                    contentDescription = stringResource(R.string.general_donate_action),
-                                )
-                            }
+                            CarefoldCircleButton(
+                                icon = Icons.TwoTone.Stars,
+                                contentDescription = stringResource(R.string.general_donate_action),
+                                onClick = onUpgrade,
+                            )
                         }
                     }
                 },
@@ -555,6 +575,7 @@ fun OverviewScreen(
                 }
             }
         }
+    }
     }
 }
 

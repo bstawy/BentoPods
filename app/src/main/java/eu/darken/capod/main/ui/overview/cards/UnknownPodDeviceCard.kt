@@ -17,6 +17,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import eu.darken.capod.R
+import eu.darken.capod.main.ui.overview.cards.components.CarefoldCardShape
+import eu.darken.capod.main.ui.overview.cards.components.carefoldCardColor
+import androidx.compose.material3.CardDefaults
 import eu.darken.capod.main.ui.overview.cards.components.SignalIndicator
 import eu.darken.capod.common.compose.Preview2
 import eu.darken.capod.common.compose.PreviewWrapper
@@ -34,10 +37,12 @@ fun UnknownPodDeviceCard(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(8.dp),
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        shape = CarefoldCardShape,
+        colors = CardDefaults.cardColors(containerColor = carefoldCardColor()),
     ) {
         Column(
-            modifier = Modifier.padding(16.dp),
+            modifier = Modifier.padding(20.dp),
         ) {
             // Header: label + signal indicator (sits right after the text)
             Row(
@@ -46,7 +51,7 @@ fun UnknownPodDeviceCard(
             ) {
                 Text(
                     text = device.getLabel(context),
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.headlineSmall,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false),

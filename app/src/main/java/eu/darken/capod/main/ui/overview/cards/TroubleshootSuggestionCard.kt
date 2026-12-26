@@ -19,6 +19,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import eu.darken.capod.R
+import eu.darken.capod.main.ui.overview.cards.components.CarefoldCardShape
+import eu.darken.capod.main.ui.overview.cards.components.carefoldCardColor
+import androidx.compose.material3.ButtonDefaults
+import eu.darken.capod.common.theming.Carefold
+import androidx.compose.material3.CardDefaults
 import eu.darken.capod.common.compose.Preview2
 import eu.darken.capod.common.compose.PreviewWrapper
 
@@ -27,10 +32,12 @@ fun TroubleshootSuggestionCard(onTroubleShooter: () -> Unit) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(8.dp),
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        shape = CarefoldCardShape,
+        colors = CardDefaults.cardColors(containerColor = carefoldCardColor()),
     ) {
         Column(
-            modifier = Modifier.padding(16.dp),
+            modifier = Modifier.padding(20.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
@@ -41,7 +48,7 @@ fun TroubleshootSuggestionCard(onTroubleShooter: () -> Unit) {
                 )
                 Text(
                     text = stringResource(R.string.overview_troubleshoot_suggestion_label),
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.headlineSmall,
                 )
             }
 
@@ -56,6 +63,7 @@ fun TroubleshootSuggestionCard(onTroubleShooter: () -> Unit) {
 
             Button(
                 onClick = onTroubleShooter,
+                colors = ButtonDefaults.buttonColors(containerColor = Carefold.Ink, contentColor = Carefold.Lime),
                 modifier = Modifier.align(Alignment.End),
             ) {
                 Text(text = stringResource(R.string.overview_troubleshoot_suggestion_action))

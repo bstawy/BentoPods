@@ -51,6 +51,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import eu.darken.capod.common.compose.Preview2
+import eu.darken.capod.common.theming.Carefold
 import eu.darken.capod.common.compose.PreviewWrapper
 import eu.darken.capod.main.ui.components.icon
 import eu.darken.capod.main.ui.components.shortLabelRes
@@ -58,9 +59,8 @@ import eu.darken.capod.pods.core.apple.aap.protocol.AapSetting
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
-private val TrackShape = RoundedCornerShape(16.dp)
-private val ThumbShape = RoundedCornerShape(12.dp)
-private val TrackInset = 4.dp
+private val TrackShape = RoundedCornerShape(percent = 50)
+private val ThumbShape = RoundedCornerShape(percent = 50)
 private val TrackHeight = 48.dp
 private val CollapsedSlotWidth = 52.dp
 
@@ -117,21 +117,23 @@ fun AncModeSelector(
         0f
     }
 
-    val accent = MaterialTheme.colorScheme.primary
-    val activeContent = if (isPending) accent else MaterialTheme.colorScheme.onSurface
-    val idleContent = MaterialTheme.colorScheme.onSurfaceVariant
+    // Carefold teal noise-control card: ghost track, ink thumb with lime label.
+    val accent = Carefold.Lime
+    val activeContent = if (isPending) accent else Carefold.Lime
+    val idleContent = Color.White.copy(alpha = 0.85f)
 
     Surface(
         modifier = modifier
             .fillMaxWidth()
             .then(if (enabled) Modifier else Modifier.alpha(0.5f)),
-        shape = TrackShape,
-        // BentoPods: iOS segmented track (gray) with a white selected pill.
-        color = MaterialTheme.colorScheme.surfaceVariant,
+        shape = CarefoldCardShape,
+        color = carefoldTeal(),
     ) {
         BoxWithConstraints(
             modifier = Modifier
-                .padding(TrackInset)
+                .padding(horizontal = 14.dp, vertical = 14.dp)
+                .clip(TrackShape)
+                .background(Color.White.copy(alpha = 0.18f))
                 .height(TrackHeight),
         ) {
             val slots = supportedModes.size
@@ -158,7 +160,7 @@ fun AncModeSelector(
                     .fillMaxHeight()
                     .alpha(thumbAlpha)
                     .clip(ThumbShape)
-                    .background(if (isPending) accent.copy(alpha = pendingFill) else MaterialTheme.colorScheme.surface)
+                    .background(if (isPending) accent.copy(alpha = pendingFill) else Carefold.Ink)
                     .then(if (isPending) Modifier.border(1.5.dp, accent, ThumbShape) else Modifier),
             )
 

@@ -1,7 +1,8 @@
 package eu.darken.capod.main.ui.onboarding
 
-import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -18,6 +19,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.twotone.CheckCircle
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -28,17 +30,21 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import eu.darken.capod.R
 import eu.darken.capod.common.compose.Preview2
 import eu.darken.capod.common.compose.PreviewWrapper
 
 import eu.darken.capod.common.error.ErrorEventHandler
+import eu.darken.capod.common.theming.Carefold
 import eu.darken.capod.common.navigation.NavigationEventHandler
 
 @Composable
@@ -57,110 +63,158 @@ fun OnboardingScreen(
     onPrivacyPolicy: () -> Unit,
     onContinue: () -> Unit,
 ) {
-    // BentoPods premium welcome (mockups v3): Apple-palette background, soft
-    // illustration panel, grouped feature card, blue pill Continue.
-    Scaffold(containerColor = MaterialTheme.colorScheme.background) { innerPadding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-                .padding(horizontal = 24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
+    // Carefold welcome (mockups v4): pale gradient, full-bleed lime-mint hero
+    // with the illustration trio, huge headline, dark pill Continue.
+    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(if (isDark) Carefold.DarkBackgroundGradient else Carefold.BackgroundGradient),
+    ) {
+        Scaffold(containerColor = Color.Transparent) { innerPadding ->
             Column(
                 modifier = Modifier
-                    .weight(1f)
-                    .verticalScroll(rememberScrollState()),
+                    .fillMaxSize()
+                    .padding(innerPadding)
+                    .padding(horizontal = 16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Spacer(modifier = Modifier.height(32.dp))
-
-                Surface(
-                    color = MaterialTheme.colorScheme.surfaceVariant,
-                    shape = RoundedCornerShape(28.dp),
-                    modifier = Modifier.fillMaxWidth(),
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .verticalScroll(rememberScrollState()),
+                    horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    // Lime-mint hero bento card.
                     Box(
-                        modifier = Modifier.padding(vertical = 32.dp),
-                        contentAlignment = Alignment.Center,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(Carefold.CardRadius))
+                            .background(Carefold.HeroGradient)
+                            .padding(horizontal = 24.dp, vertical = 24.dp),
                     ) {
-                        Image(
-                            painter = painterResource(R.drawable.device_airpods_gen4anc_both),
-                            contentDescription = null,
-                            modifier = Modifier.size(160.dp),
-                        )
+                        Column {
+                            Surface(
+                                color = Color.White,
+                                contentColor = Carefold.Ink,
+                                shape = CircleShape,
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.app_name),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = FontWeight.Bold,
+                                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp),
+                                )
+                            }
+
+                            // Actual illustrations, untinted — never Left/Right/Case text.
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 28.dp),
+                                horizontalArrangement = Arrangement.SpaceEvenly,
+                                verticalAlignment = Alignment.Bottom,
+                            ) {
+                                Image(
+                                    painter = painterResource(R.drawable.device_airpods_gen4anc_left),
+                                    contentDescription = null,
+                                    modifier = Modifier.size(84.dp),
+                                )
+                                Image(
+                                    painter = painterResource(R.drawable.device_airpods_gen4anc_case),
+                                    contentDescription = null,
+                                    modifier = Modifier.size(104.dp),
+                                )
+                                Image(
+                                    painter = painterResource(R.drawable.device_airpods_gen4anc_right),
+                                    contentDescription = null,
+                                    modifier = Modifier.size(84.dp),
+                                )
+                            }
+
+                            Text(
+                                text = stringResource(R.string.app_name),
+                                style = MaterialTheme.typography.displayMedium.copy(
+                                    fontSize = 46.sp,
+                                    lineHeight = 48.sp,
+                                    letterSpacing = (-1).sp,
+                                ),
+                                fontWeight = FontWeight.Bold,
+                                color = Carefold.Ink,
+                            )
+                        }
                     }
+
+                    Spacer(modifier = Modifier.height(14.dp))
+
+                    Surface(
+                        color = if (isDark) Carefold.DarkCard else Color.White,
+                        contentColor = MaterialTheme.colorScheme.onSurface,
+                        shape = RoundedCornerShape(Carefold.CardRadius),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Column(modifier = Modifier.padding(vertical = 6.dp)) {
+                            OnboardingFeatureRow(text = stringResource(R.string.onboarding_body1), isDark = isDark)
+                            OnboardingDivider()
+                            OnboardingFeatureRow(text = stringResource(R.string.onboarding_body2), isDark = isDark)
+                            OnboardingDivider()
+                            OnboardingFeatureRow(text = stringResource(R.string.onboarding_body3), isDark = isDark)
+                            OnboardingDivider()
+                            OnboardingFeatureRow(text = stringResource(R.string.onboarding_body4), isDark = isDark)
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(24.dp))
                 }
 
-                Spacer(modifier = Modifier.height(28.dp))
-
-                Text(
-                    text = stringResource(R.string.app_name),
-                    style = MaterialTheme.typography.headlineLarge,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onBackground,
-                    textAlign = TextAlign.Center,
-                )
-
-                Spacer(modifier = Modifier.height(24.dp))
-
-                Surface(
-                    color = MaterialTheme.colorScheme.surface,
-                    shape = RoundedCornerShape(24.dp),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                    modifier = Modifier.fillMaxWidth(),
+                Button(
+                    onClick = onContinue,
+                    shape = CircleShape,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Carefold.Ink,
+                        contentColor = Carefold.Lime,
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(56.dp),
                 ) {
-                    Column {
-                        OnboardingFeatureRow(text = stringResource(R.string.onboarding_body1))
-                        OnboardingDivider()
-                        OnboardingFeatureRow(text = stringResource(R.string.onboarding_body2))
-                        OnboardingDivider()
-                        OnboardingFeatureRow(text = stringResource(R.string.onboarding_body3))
-                        OnboardingDivider()
-                        OnboardingFeatureRow(text = stringResource(R.string.onboarding_body4))
-                    }
+                    Text(
+                        text = stringResource(R.string.general_continue_action),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                TextButton(onClick = onPrivacyPolicy) {
+                    Text(
+                        text = stringResource(R.string.settings_privacy_policy_label),
+                        color = if (isDark) Carefold.Lime else Carefold.Teal,
+                        fontWeight = FontWeight.SemiBold,
+                    )
                 }
 
                 Spacer(modifier = Modifier.height(24.dp))
             }
-
-            Button(
-                onClick = onContinue,
-                shape = CircleShape,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(56.dp),
-            ) {
-                Text(
-                    text = stringResource(R.string.general_continue_action),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
-                )
-            }
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            TextButton(onClick = onPrivacyPolicy) {
-                Text(text = stringResource(R.string.settings_privacy_policy_label))
-            }
-
-            Spacer(modifier = Modifier.height(24.dp))
         }
     }
 }
 
 @Composable
-private fun OnboardingFeatureRow(text: String) {
+private fun OnboardingFeatureRow(text: String, isDark: Boolean) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 14.dp),
+            .padding(horizontal = 20.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
             imageVector = Icons.TwoTone.CheckCircle,
             contentDescription = null,
-            tint = MaterialTheme.colorScheme.secondary,
+            tint = if (isDark) Carefold.Lime else Carefold.Teal,
             modifier = Modifier.size(22.dp),
         )
         Text(
@@ -177,7 +231,7 @@ private fun OnboardingFeatureRow(text: String) {
 @Composable
 private fun OnboardingDivider() {
     HorizontalDivider(
-        modifier = Modifier.padding(start = 50.dp, end = 16.dp),
+        modifier = Modifier.padding(start = 54.dp, end = 20.dp),
         color = MaterialTheme.colorScheme.outlineVariant,
     )
 }
