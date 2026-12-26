@@ -86,8 +86,8 @@ internal fun CarefoldHugeTitle(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
         style = MaterialTheme.typography.headlineLarge.copy(
-            fontSize = 40.sp,
-            lineHeight = 42.sp,
+            fontSize = 34.sp,
+            lineHeight = 40.sp,
             letterSpacing = (-0.8).sp,
         ),
         fontWeight = FontWeight.Bold,
@@ -111,7 +111,7 @@ internal fun CarefoldCircleButton(
         onClick = onClick,
         modifier = modifier
             .padding(horizontal = 4.dp)
-            .size(44.dp)
+            .size(48.dp)
             .clip(CircleShape)
             .background(if (carefoldIsDark()) Carefold.DarkCard else Color.White),
     ) {

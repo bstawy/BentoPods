@@ -47,11 +47,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import eu.darken.capod.common.compose.BentoIcons
-import eu.darken.capod.common.theming.Carefold
 import eu.darken.capod.main.ui.overview.cards.components.CarefoldCircleButton
 import eu.darken.capod.main.ui.overview.cards.components.carefoldBackgroundBrush
 import eu.darken.capod.main.ui.overview.cards.components.carefoldCardColor
-import eu.darken.capod.main.ui.overview.cards.components.carefoldDark
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -302,11 +300,11 @@ fun OverviewScreen(
     Scaffold(
         containerColor = Color.Transparent,
         bottomBar = {
-            // Slim dark pill nav, icons only (mockups v4); labels stay as
+            // Adaptive pill nav, icons only (mockups v4); labels stay as
             // content descriptions for accessibility.
             Surface(
                 shape = RoundedCornerShape(percent = 50),
-                color = if (carefoldDark()) Carefold.DarkCard else Carefold.Ink,
+                color = carefoldCardColor(),
                 modifier = Modifier
                     .navigationBarsPadding()
                     .padding(horizontal = 16.dp, vertical = 10.dp),
@@ -625,6 +623,7 @@ private fun HomeNavItem(
     Box(
         modifier = Modifier
             .size(48.dp)
+            .background(if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.12f) else Color.Transparent, RoundedCornerShape(50))
             .selectable(selected = selected, role = Role.Tab, onClick = onClick)
             .semantics { contentDescription = label },
         contentAlignment = Alignment.Center,
@@ -632,7 +631,7 @@ private fun HomeNavItem(
         Icon(
             imageVector = icon,
             contentDescription = null,
-            tint = if (selected) Carefold.Lime else Color.White.copy(alpha = 0.55f),
+            tint = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(24.dp),
         )
     }

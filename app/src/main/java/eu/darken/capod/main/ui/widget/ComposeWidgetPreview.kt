@@ -96,12 +96,12 @@ private fun DualPodPreview(
         BatteryLayout.WIDE -> {
             WidgetContainer(bgColor = bgColor, modifier = modifier) {
                 Row(
-                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp),
+                    modifier = Modifier.fillMaxWidth().padding(top = 2.dp, bottom = 2.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    PodItemRow(state.leftIcon, state.leftPercent, state.leftCharging, state.leftInEar, textColor, iconTint, iconSize = 40, percentSize = 20, estimate = state.leftEstimate, estimateBelow = true, modifier = Modifier.weight(1f))
-                    PodItemRow(state.caseIcon, state.casePercent, state.caseCharging, false, textColor, iconTint, iconSize = 40, percentSize = 20, modifier = Modifier.weight(1f))
-                    PodItemRow(state.rightIcon, state.rightPercent, state.rightCharging, state.rightInEar, textColor, iconTint, iconSize = 40, percentSize = 20, estimate = state.rightEstimate, estimateBelow = true, modifier = Modifier.weight(1f))
+                    PodItemRow(state.leftIcon, state.leftPercent, state.leftCharging, state.leftInEar, textColor, iconTint, stacked = true, iconSize = 30, percentSize = 16, estimate = state.leftEstimate, estimateBelow = true, modifier = Modifier.weight(1f))
+                    PodItemRow(state.caseIcon, state.casePercent, state.caseCharging, false, textColor, iconTint, stacked = true, iconSize = 30, percentSize = 16, modifier = Modifier.weight(1f))
+                    PodItemRow(state.rightIcon, state.rightPercent, state.rightCharging, state.rightInEar, textColor, iconTint, stacked = true, iconSize = 30, percentSize = 16, estimate = state.rightEstimate, estimateBelow = true, modifier = Modifier.weight(1f))
                 }
                 DeviceLabel(
                     label = state.deviceLabel,
@@ -348,7 +348,7 @@ private fun WidgetContainer(
 ) {
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(38.dp))
+            .clip(RoundedCornerShape(22.dp))
             .background(bgColor)
             .padding(horizontal = horizontalPadding, vertical = verticalPadding),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -368,13 +368,14 @@ private fun PodItemRow(
     iconTint: ColorFilter,
     iconSize: Int = 20,
     percentSize: Int = 18,
+    stacked: Boolean = false,
     estimate: String? = null,
     estimateBelow: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
     Column(
         modifier = modifier,
-        horizontalAlignment = Alignment.Start,
+        horizontalAlignment = if (stacked) Alignment.CenterHorizontally else Alignment.Start,
     ) {
         Row(
             horizontalArrangement = Arrangement.Center,
@@ -386,14 +387,16 @@ private fun PodItemRow(
                 contentDescription = null,
                 modifier = Modifier.size(iconSize.dp),
             )
-            Text(
-                text = formatPercent(percent) + if (estimateBelow) "" else estimateSuffix(estimate),
-                fontSize = percentSize.sp,
-                fontWeight = FontWeight.Bold,
-                color = percentColor(percent, charging, textColor),
-                maxLines = 1,
-                modifier = Modifier.padding(horizontal = 4.dp),
-            )
+            if (!stacked) {
+                Text(
+                    text = formatPercent(percent) + if (estimateBelow) "" else estimateSuffix(estimate),
+                    fontSize = percentSize.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = percentColor(percent, charging, textColor),
+                    maxLines = 1,
+                    modifier = Modifier.padding(horizontal = 4.dp),
+                )
+            }
             if (charging) {
                 Image(
                     painter = painterResource(R.drawable.ic_baseline_power_24),
@@ -410,6 +413,16 @@ private fun PodItemRow(
                     colorFilter = iconTint,
                 )
             }
+        }
+        if (stacked) {
+            Text(
+                text = formatPercent(percent),
+                fontSize = percentSize.sp,
+                fontWeight = FontWeight.Bold,
+                color = percentColor(percent, charging, textColor),
+                maxLines = 1,
+                modifier = Modifier.padding(horizontal = 4.dp),
+            )
         }
         if (estimateBelow && estimate != null) {
             Text(

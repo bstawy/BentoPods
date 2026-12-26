@@ -23,8 +23,8 @@ object AncWidgetRenderStateMapper {
         val textColor = WidgetRenderStateMapper.resolvedTextColor(context, theme)
         val iconColor = WidgetRenderStateMapper.resolvedIconColor(context, theme)
         // Carefold: the active ANC mode is a lime pill with ink glyphs.
-        val activeColor = 0xFFC8F542.toInt() // Carefold.Lime
-        val onActiveColor = 0xFF14201A.toInt() // Carefold.Ink
+        val activeColor = 0xFF78B9FF.toInt() // Carefold.Lime
+        val onActiveColor = 0xFF1D1D1F.toInt() // Carefold.Ink
 
         return when {
             !isPro -> AncWidgetRenderState.Message(

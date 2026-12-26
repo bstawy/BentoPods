@@ -54,7 +54,7 @@ fun carefoldTeal(): Color =
 @Composable
 fun carefoldHeroBrush(): Brush =
     if (carefoldDark()) {
-        Brush.linearGradient(listOf(Carefold.DarkTeal, Carefold.Teal))
+        Brush.linearGradient(listOf(Color(0xFF303034), Carefold.DarkCard))
     } else {
         Carefold.HeroGradient
     }

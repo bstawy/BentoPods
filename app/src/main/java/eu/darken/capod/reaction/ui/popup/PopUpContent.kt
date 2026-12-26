@@ -165,7 +165,7 @@ fun PopUpContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(
-                        if (isDark) Carefold.DarkBackgroundGradient else Carefold.BackgroundGradient,
+                        if (isDark) Carefold.DarkCard else Color.White,
                     )
                     .padding(horizontal = 20.dp)
                     .padding(top = 20.dp, bottom = 20.dp),
@@ -257,7 +257,7 @@ fun PopUpContent(
                         .fillMaxWidth()
                         .height(54.dp)
                         .clip(CircleShape)
-                        .background(Carefold.Lime)
+                        .background(Carefold.Teal)
                         .semantics { contentDescription = closeLabel }
                         .clickable(
                             role = Role.Button,
@@ -270,8 +270,8 @@ fun PopUpContent(
                     Text(
                         text = closeLabel,
                         style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = Carefold.Ink,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color.White,
                     )
                 }
             }
@@ -462,7 +462,7 @@ private fun CarefoldUnit(
                         .alpha(ledPulse)
                         .shadow(6.dp, CircleShape, ambientColor = Carefold.Mint, spotColor = Carefold.Mint)
                         .clip(CircleShape)
-                        .background(if (isDark) Carefold.Lime else Carefold.Teal),
+                        .background(if (isDark) Carefold.Mint else Color(0xFF147B35)),
                 )
             }
         }
@@ -471,7 +471,7 @@ private fun CarefoldUnit(
             Text(
                 text = formatBatteryPercent(context, batteryPercent),
                 style = MaterialTheme.typography.headlineMedium.copy(
-                    fontSize = 30.sp,
+                    fontSize = 24.sp,
                     lineHeight = 32.sp,
                     letterSpacing = (-0.6).sp,
                     fontFeatureSettings = "tnum",
@@ -486,7 +486,7 @@ private fun CarefoldUnit(
                     imageVector = Icons.Rounded.Bolt,
                     contentDescription = null,
                     modifier = Modifier.size(18.dp),
-                    tint = if (isDark) Carefold.Lime else Carefold.Teal,
+                    tint = if (isDark) Carefold.Mint else Color(0xFF147B35),
                 )
             }
         }

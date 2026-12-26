@@ -149,13 +149,13 @@ fun WidgetsScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(bottom = 24.dp),
         ) {
-            // Carefold hero: lime-mint bento card with the illustration trio.
+            // Carefold hero: grouped card with the illustration trio.
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 6.dp)
                     .clip(RoundedCornerShape(Carefold.CardRadius))
-                    .background(Carefold.HeroGradient),
+                    .background(MaterialTheme.colorScheme.surface),
             ) {
                 Column(modifier = Modifier.padding(20.dp)) {
                     Box(
@@ -192,7 +192,7 @@ fun WidgetsScreen(
                         text = stringResource(R.string.widgets_screen_subtitle),
                         style = MaterialTheme.typography.titleLarge.copy(fontSize = 20.sp),
                         fontWeight = FontWeight.Bold,
-                        color = Carefold.Ink,
+                        color = MaterialTheme.colorScheme.onSurface,
                     )
                     Spacer(modifier = Modifier.height(10.dp))
                     CarefoldPillChip(
@@ -217,8 +217,8 @@ fun WidgetsScreen(
                             .height(56.dp),
                         shape = androidx.compose.foundation.shape.CircleShape,
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = Carefold.Ink,
-                            contentColor = Carefold.Lime,
+                            containerColor = Carefold.Teal,
+                            contentColor = Color.White,
                             disabledContainerColor = Carefold.Ink.copy(alpha = 0.35f),
                             disabledContentColor = Carefold.Lime.copy(alpha = 0.7f),
                         ),
@@ -235,7 +235,7 @@ fun WidgetsScreen(
                         Text(
                             text = stringResource(R.string.widgets_screen_add_unsupported),
                             style = MaterialTheme.typography.bodyMedium,
-                            color = Carefold.Ink.copy(alpha = 0.75f),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                 }

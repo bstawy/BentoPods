@@ -1,6 +1,12 @@
 package eu.darken.capod.main.ui.overview.cards.components
 
 import androidx.annotation.DrawableRes
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.spring
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -46,7 +52,7 @@ data class HeroUnit(
 )
 
 /**
- * Carefold Home hero (mockups v4): lime-mint card, white connection chip, and the
+ * Home hero with connection status and the
  * left/case/right illustration trio with percentage + state under each unit.
  * Every unit gets an equal-weight column and an identical image box with
  * [ContentScale.Fit], so the left and right pods always render the same size
@@ -59,6 +65,11 @@ fun PodsIllustrationHero(
     isConnected: Boolean,
     modifier: Modifier = Modifier,
 ) {
+    val preview = LocalInspectionMode.current
+    val reveal = remember { Animatable(if (preview) 1f else 0f) }
+    LaunchedEffect(Unit) {
+        reveal.animateTo(1f, spring(dampingRatio = 0.86f, stiffness = 220f))
+    }
     val onHero = if (carefoldDark()) Color.White else Carefold.Ink
     Column(
         modifier = modifier
@@ -76,19 +87,19 @@ fun PodsIllustrationHero(
                     if (isConnected) R.string.nav_home_connected else R.string.nav_home_not_connected
                 ),
                 style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
-                color = if (isConnected) Carefold.Teal else MaterialTheme.colorScheme.onSurfaceVariant,
+                color = if (isConnected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp),
             )
         }
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(16.dp))
 
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceAround,
             verticalAlignment = Alignment.Bottom,
         ) {
-            units.forEach { unit ->
+            units.forEachIndexed { index, unit ->
                 Column(
                     modifier = Modifier
                         .weight(1f)
@@ -107,10 +118,17 @@ fun PodsIllustrationHero(
                             contentDescription = null,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(84.dp),
+                                .height(84.dp)
+                                .graphicsLayer {
+                                    val remaining = 1f - reveal.value
+                                    translationX = (units.lastIndex / 2f - index) * size.width * 0.32f * remaining
+                                    translationY = size.height * 0.12f * remaining
+                                    alpha = reveal.value.coerceIn(0f, 1f)
+                                },
                             contentScale = ContentScale.Fit,
                         )
                     }
+                    Spacer(Modifier.height(10.dp))
                     Text(
                         text = unit.percentText,
                         style = MaterialTheme.typography.titleLarge.copy(

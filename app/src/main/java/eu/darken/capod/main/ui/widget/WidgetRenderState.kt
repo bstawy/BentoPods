@@ -85,9 +85,9 @@ sealed class WidgetRenderState {
     companion object {
         fun previewDualPod(
             theme: WidgetTheme = WidgetTheme.DEFAULT,
-            @ColorInt bgColor: Int = 0xFFEFF7E4.toInt(), // Carefold.BgTop
-            @ColorInt textColor: Int = 0xFF14201A.toInt(), // Carefold.Ink
-            @ColorInt iconColor: Int = 0xFF1F7A72.toInt(), // Carefold.Teal
+            @ColorInt bgColor: Int = 0xFFF2F2F7.toInt(), // Carefold.BgTop
+            @ColorInt textColor: Int = 0xFF1D1D1F.toInt(), // Carefold.Ink
+            @ColorInt iconColor: Int = 0xFF0064D2.toInt(), // Carefold.Teal
             layout: BatteryLayout = BatteryLayout.NARROW,
         ): DualPod = DualPod(
             theme = theme,
@@ -113,9 +113,9 @@ sealed class WidgetRenderState {
 
         fun previewSinglePod(
             theme: WidgetTheme = WidgetTheme.DEFAULT,
-            @ColorInt bgColor: Int = 0xFFEFF7E4.toInt(), // Carefold.BgTop
-            @ColorInt textColor: Int = 0xFF14201A.toInt(), // Carefold.Ink
-            @ColorInt iconColor: Int = 0xFF1F7A72.toInt(), // Carefold.Teal
+            @ColorInt bgColor: Int = 0xFFF2F2F7.toInt(), // Carefold.BgTop
+            @ColorInt textColor: Int = 0xFF1D1D1F.toInt(), // Carefold.Ink
+            @ColorInt iconColor: Int = 0xFF0064D2.toInt(), // Carefold.Teal
             layout: BatteryLayout = BatteryLayout.NARROW,
         ): SinglePod = SinglePod(
             theme = theme,

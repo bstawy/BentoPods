@@ -11,9 +11,7 @@ import androidx.compose.ui.unit.dp
 
 /**
  * BentoPods design foundation.
- * Carefold direction (mockups v4, approved 26 Dec 2026): pale gradient
- * background, oversized bento cards with uniform corner radius, lime-mint
- * hero, periwinkle/teal cards, white pill chips, huge typography.
+ * Neutral grouped surfaces, blue controls and green battery indicators.
  */
 object BentoPalette {
     val Background = Color(0xFFF5F5F7)
@@ -36,39 +34,39 @@ object BentoPalette {
 }
 
 object Carefold {
-    val Ink = Color(0xFF14201A)
-    val InkSecondary = Color(0xFF5A6B60)
-    val Lime = Color(0xFFC8F542)
-    val Mint = Color(0xFF7ED3A6)
-    val Periwinkle = Color(0xFF8B9CF9)
-    val Teal = Color(0xFF1F7A72)
-    val BgTop = Color(0xFFEFF7E4)
-    val BgBottom = Color(0xFFE4EEFA)
-    val DarkBgTop = Color(0xFF101A14)
-    val DarkBgBottom = Color(0xFF101623)
-    val DarkCard = Color(0xFF1E2A22)
-    val DarkPeriwinkle = Color(0xFF3D4A8F)
-    val DarkTeal = Color(0xFF14524C)
-    val HeroGradient = Brush.linearGradient(listOf(Lime, Mint))
+    val Ink = Color(0xFF1D1D1F)
+    val InkSecondary = Color(0xFF636366)
+    val Lime = Color(0xFF78B9FF)
+    val Mint = Color(0xFF30D158)
+    val Periwinkle = Color(0xFF005EBF)
+    val Teal = Color(0xFF0064D2)
+    val BgTop = Color(0xFFF2F2F7)
+    val BgBottom = Color(0xFFF2F2F7)
+    val DarkBgTop = Color(0xFF000000)
+    val DarkBgBottom = Color(0xFF000000)
+    val DarkCard = Color(0xFF1C1C1E)
+    val DarkPeriwinkle = Color(0xFF293B58)
+    val DarkTeal = Color(0xFF183558)
+    val HeroGradient = Brush.linearGradient(listOf(Color.White, Color(0xFFE1ECFA)))
     val BackgroundGradient = Brush.verticalGradient(listOf(BgTop, BgBottom))
     val DarkBackgroundGradient = Brush.verticalGradient(listOf(DarkBgTop, DarkBgBottom))
     /** Uniform radius on all four corners, per Mohamed's v4 feedback. */
-    val CardRadius = 38.dp
-    val SheetRadius = 44.dp
+    val CardRadius = 22.dp
+    val SheetRadius = 28.dp
 }
 
 val BentoShapes = Shapes(
     extraSmall = RoundedCornerShape(12.dp),
     small = RoundedCornerShape(18.dp),
-    medium = RoundedCornerShape(28.dp),
-    large = RoundedCornerShape(38.dp),
-    extraLarge = RoundedCornerShape(44.dp),
+    medium = RoundedCornerShape(20.dp),
+    large = RoundedCornerShape(22.dp),
+    extraLarge = RoundedCornerShape(28.dp),
 )
 
 fun bentoLightColorScheme(): ColorScheme = lightColorScheme(
     primary = Carefold.Teal,
     onPrimary = Color.White,
-    primaryContainer = Carefold.Lime,
+    primaryContainer = Color(0xFFDCEBFF),
     onPrimaryContainer = BentoPalette.TextPrimary,
     secondary = Carefold.Periwinkle,
     onSecondary = Color.White,
@@ -82,7 +80,7 @@ fun bentoLightColorScheme(): ColorScheme = lightColorScheme(
     onBackground = Carefold.Ink,
     surface = BentoPalette.Surface,
     onSurface = Carefold.Ink,
-    surfaceVariant = Color(0xFFF2F7EC),
+    surfaceVariant = Color(0xFFE9E9EF),
     onSurfaceVariant = Carefold.InkSecondary,
     outline = BentoPalette.Hairline,
     outlineVariant = BentoPalette.Hairline,

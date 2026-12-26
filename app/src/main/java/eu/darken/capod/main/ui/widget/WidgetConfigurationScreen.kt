@@ -536,8 +536,8 @@ private fun WidgetConfigPreview(
                             bgColor = WidgetRenderStateMapper.resolvedBgColor(context, theme),
                             textColor = WidgetRenderStateMapper.resolvedTextColor(context, theme),
                             iconColor = WidgetRenderStateMapper.resolvedIconColor(context, theme),
-                            activeColor = 0xFFC8F542.toInt(), // Carefold.Lime
-                            onActiveColor = 0xFF14201A.toInt(), // Carefold.Ink
+                            activeColor = 0xFF78B9FF.toInt(), // Carefold.Lime
+                            onActiveColor = 0xFF1D1D1F.toInt(), // Carefold.Ink
                             deviceLabel = deviceLabel,
                         )
                     }

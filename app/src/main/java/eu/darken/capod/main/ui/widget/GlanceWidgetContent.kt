@@ -14,6 +14,7 @@ import androidx.glance.ColorFilter
 import androidx.glance.GlanceModifier
 import androidx.glance.Image
 import androidx.glance.ImageProvider
+import androidx.glance.LocalSize
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.cornerRadius
@@ -41,7 +42,7 @@ import kotlin.math.sin
 /**
  * Carefold battery widget (mockups v4). Glance has no gradient brush or
  * Canvas, so the background is the solid Carefold color resolved by
- * [WidgetRenderStateMapper], the uniform 38dp radius comes from
+ * [WidgetRenderStateMapper], the uniform 22dp radius comes from
  * `cornerRadius`, and the tick-ring gauge is a small generated bitmap.
  * Device illustrations are shown as actual images, never tinted; only the
  * small status glyphs (charging / in-ear) take the icon tint.
@@ -74,17 +75,21 @@ private fun GlanceDualPod(
 
     when (state.layout) {
         BatteryLayout.WIDE -> {
-            GlanceWidgetRoot(state.resolvedBgColor, clickModifier) {
+            val height = LocalSize.current.height
+            val stacked = height >= 64.dp
+            val iconSize = if (stacked) 30 else 18
+            val percentSize = if (stacked) 16 else 13
+            GlanceWidgetRoot(state.resolvedBgColor, clickModifier, horizontalPadding = 6.dp, verticalPadding = 0.dp) {
                 Row(
-                    modifier = GlanceModifier.fillMaxWidth().padding(top = 10.dp, bottom = 6.dp),
+                    modifier = GlanceModifier.fillMaxWidth().padding(top = 2.dp, bottom = 2.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    GlancePodItem(state.leftIcon, state.leftPercent, state.leftCharging, state.leftInEar, state, iconTint, iconSize = 40, percentSize = 20, estimate = state.leftEstimate, estimateBelow = true, modifier = GlanceModifier.defaultWeight())
-                    GlancePodItem(state.caseIcon, state.casePercent, state.caseCharging, false, state, iconTint, iconSize = 40, percentSize = 20, modifier = GlanceModifier.defaultWeight())
-                    GlancePodItem(state.rightIcon, state.rightPercent, state.rightCharging, state.rightInEar, state, iconTint, iconSize = 40, percentSize = 20, estimate = state.rightEstimate, estimateBelow = true, modifier = GlanceModifier.defaultWeight())
+                    GlancePodItem(state.leftIcon, state.leftPercent, state.leftCharging, state.leftInEar, state, iconTint, stacked = stacked, iconSize = iconSize, percentSize = percentSize, estimate = state.leftEstimate.takeIf { height >= 110.dp }, estimateBelow = true, modifier = GlanceModifier.defaultWeight())
+                    GlancePodItem(state.caseIcon, state.casePercent, state.caseCharging, false, state, iconTint, stacked = stacked, iconSize = iconSize, percentSize = percentSize, modifier = GlanceModifier.defaultWeight())
+                    GlancePodItem(state.rightIcon, state.rightPercent, state.rightCharging, state.rightInEar, state, iconTint, stacked = stacked, iconSize = iconSize, percentSize = percentSize, estimate = state.rightEstimate.takeIf { height >= 110.dp }, estimateBelow = true, modifier = GlanceModifier.defaultWeight())
                 }
-                GlanceDeviceLabel(state.deviceLabel, state.theme.showDeviceLabel, state.resolvedTextColor)
+                GlanceDeviceLabel(state.deviceLabel, state.theme.showDeviceLabel && height >= 90.dp, state.resolvedTextColor)
             }
         }
 
@@ -337,7 +342,7 @@ private fun GlanceWidgetRoot(
         modifier = clickModifier
             .fillMaxSize()
             .background(fixedColor(bgColor))
-            .cornerRadius(38.dp)
+            .cornerRadius(22.dp)
             .padding(horizontal = horizontalPadding, vertical = verticalPadding),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalAlignment = Alignment.CenterVertically,
@@ -356,6 +361,7 @@ private fun GlancePodItem(
     iconTint: ColorFilter,
     iconSize: Int = 20,
     percentSize: Int = 18,
+    stacked: Boolean = false,
     estimate: String? = null,
     estimateBelow: Boolean = false,
     modifier: GlanceModifier = GlanceModifier,
@@ -372,7 +378,7 @@ private fun GlancePodItem(
     )
     Column(
         modifier = modifier,
-        horizontalAlignment = Alignment.Start,
+        horizontalAlignment = if (stacked) Alignment.CenterHorizontally else Alignment.Start,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             // Actual illustration image, untinted — it identifies the part.
@@ -381,12 +387,14 @@ private fun GlancePodItem(
                 contentDescription = null,
                 modifier = GlanceModifier.size(iconSize.dp),
             )
-            Text(
-                text = formatGlancePercent(percent) + if (estimateBelow) "" else estimateSuffix(estimate),
-                style = percentStyle,
-                maxLines = 1,
-                modifier = GlanceModifier.padding(horizontal = 4.dp),
-            )
+            if (!stacked) {
+                Text(
+                    text = formatGlancePercent(percent) + if (estimateBelow) "" else estimateSuffix(estimate),
+                    style = percentStyle,
+                    maxLines = 1,
+                    modifier = GlanceModifier.padding(horizontal = 4.dp),
+                )
+            }
             if (charging) {
                 Image(
                     provider = ImageProvider(R.drawable.ic_baseline_power_24),
@@ -403,6 +411,14 @@ private fun GlancePodItem(
                     colorFilter = iconTint,
                 )
             }
+        }
+        if (stacked) {
+            Text(
+                text = formatGlancePercent(percent),
+                style = percentStyle,
+                maxLines = 1,
+                modifier = GlanceModifier.padding(horizontal = 4.dp),
+            )
         }
         if (estimateBelow && estimate != null) {
             Text(

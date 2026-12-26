@@ -120,9 +120,9 @@ object WidgetRenderStateMapper {
         return if (bgColor != null) {
             WidgetTheme.applyAlpha(bgColor, theme.backgroundAlpha)
         } else if (isNight(context)) {
-            0xFF101A14.toInt() // Carefold.DarkBgTop
+            0xFF1C1C1E.toInt() // Carefold.DarkBgTop
         } else {
-            0xFFEFF7E4.toInt() // Carefold.BgTop
+            0xFFF2F2F7.toInt() // Carefold.BgTop
         }
     }
 
@@ -131,16 +131,16 @@ object WidgetRenderStateMapper {
         return theme.foregroundColor ?: if (isNight(context)) {
             0xFFF5F5F7.toInt()
         } else {
-            0xFF14201A.toInt() // Carefold.Ink
+            0xFF1D1D1F.toInt() // Carefold.Ink
         }
     }
 
     @ColorInt
     fun resolvedIconColor(context: Context, theme: WidgetTheme): Int {
         return theme.foregroundColor ?: if (isNight(context)) {
-            0xFFC8F542.toInt() // Carefold.Lime
+            0xFF78B9FF.toInt() // Carefold.Lime
         } else {
-            0xFF1F7A72.toInt() // Carefold.Teal
+            0xFF0064D2.toInt() // Carefold.Teal
         }
     }
 

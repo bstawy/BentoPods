@@ -55,7 +55,6 @@ import eu.darken.capod.main.ui.overview.cards.components.PodsIllustrationHero
 import eu.darken.capod.main.ui.overview.cards.components.SignalIndicator
 import eu.darken.capod.main.ui.overview.cards.components.TickRingGauge
 import eu.darken.capod.main.ui.overview.cards.components.carefoldCardColor
-import eu.darken.capod.main.ui.overview.cards.components.carefoldPeriwinkle
 import eu.darken.capod.monitor.core.PodDevice
 import eu.darken.capod.monitor.core.battery.BatteryEstimate
 import eu.darken.capod.monitor.core.battery.CaseCharges
@@ -387,7 +386,7 @@ private fun ColumnScope.DualPodsCardExpanded(
     } else {
         null
     }
-    // Bento row: periwinkle case-charges card + white tick-ring Overall card,
+    // Bento row: case-charges card + tick-ring Overall card,
     // equal height (mockups v4).
     val knownLevels = listOf(device.batteryLeft, device.batteryRight, device.batteryCase)
         .filter { it.isFinite() && it >= 0f }
@@ -402,7 +401,7 @@ private fun ColumnScope.DualPodsCardExpanded(
             if (charges != null) {
                 Surface(
                     shape = CarefoldCardShape,
-                    color = carefoldPeriwinkle(),
+                    color = carefoldCardColor(),
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxHeight(),
@@ -546,16 +545,16 @@ private fun CaseChargesLine(
         Text(
             text = stringResource(R.string.home_case_charges_label),
             style = MaterialTheme.typography.bodyMedium,
-            color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.8f),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Text(
             text = shortText,
             style = MaterialTheme.typography.headlineMedium.copy(
                 fontWeight = FontWeight.Bold,
-                fontSize = 30.sp,
+                fontSize = 24.sp,
                 letterSpacing = (-0.5).sp,
             ),
-            color = androidx.compose.ui.graphics.Color.White,
+            color = MaterialTheme.colorScheme.onSurface,
             maxLines = 1,
             modifier = Modifier
                 .padding(vertical = 6.dp)
@@ -566,12 +565,12 @@ private fun CaseChargesLine(
         )
         Surface(
             shape = CircleShape,
-            color = Carefold.Lime,
+            color = MaterialTheme.colorScheme.primaryContainer,
         ) {
             Text(
                 text = stringResource(R.string.home_full_charges_chip),
                 style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
-                color = Carefold.Ink,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
                 modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp),
             )
         }

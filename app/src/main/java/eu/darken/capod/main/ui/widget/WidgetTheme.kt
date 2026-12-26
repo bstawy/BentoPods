@@ -22,10 +22,10 @@ data class WidgetTheme(
         // colors are Carefold light/dark following the system night mode at
         // render time (see WidgetRenderStateMapper).
         MATERIAL_YOU(null, null),
-        CLASSIC_DARK(0xFF1E2A22.toInt(), 0xFFF5F5F7.toInt()), // Carefold.DarkCard
-        CLASSIC_LIGHT(0xFFFFFFFF.toInt(), 0xFF14201A.toInt()), // white / Carefold.Ink
-        BLUE(0xFF8B9CF9.toInt(), 0xFFFFFFFF.toInt()), // Carefold.Periwinkle
-        GREEN(0xFFC8F542.toInt(), 0xFF14201A.toInt()), // Carefold.Lime / Ink
+        CLASSIC_DARK(0xFF1C1C1E.toInt(), 0xFFF5F5F7.toInt()), // Carefold.DarkCard
+        CLASSIC_LIGHT(0xFFFFFFFF.toInt(), 0xFF1D1D1F.toInt()), // white / Carefold.Ink
+        BLUE(0xFF005EBF.toInt(), 0xFFFFFFFF.toInt()), // Carefold.Periwinkle
+        GREEN(0xFF34C759.toInt(), 0xFF1D1D1F.toInt()), // Carefold.Lime / Ink
         RED(0xFFFF3B30.toInt(), 0xFFFFFFFF.toInt()),
     }
 
