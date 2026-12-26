@@ -41,6 +41,8 @@ import androidx.compose.material.icons.twotone.Check
 import androidx.compose.material.icons.twotone.Palette
 import androidx.compose.material.icons.twotone.Tune
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
@@ -72,13 +74,17 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import eu.darken.capod.R
 import eu.darken.capod.common.compose.Preview2
 import eu.darken.capod.common.compose.PreviewWrapper
 import eu.darken.capod.common.compose.preview.MockPodDataProvider
 import eu.darken.capod.common.compose.systemBarsAndCutoutInsets
 import eu.darken.capod.common.settings.CompactSwitch
-import eu.darken.capod.common.settings.SettingsSection
+import eu.darken.capod.common.theming.Carefold
+import eu.darken.capod.main.ui.settings.CarefoldGradientBackground
+import eu.darken.capod.main.ui.settings.CarefoldHugeTitle
+import eu.darken.capod.main.ui.settings.carefoldIsDark
 import eu.darken.capod.pods.core.apple.PodModel
 import eu.darken.capod.profiles.core.DeviceProfile
 
@@ -99,12 +105,11 @@ fun WidgetConfigurationScreen(
     onCancel: () -> Unit,
 ) {
     val screenHPad = 16.dp
-    val cardPad = 16.dp
 
+    CarefoldGradientBackground {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
             .imePadding(),
     ) {
         Column(
@@ -114,11 +119,8 @@ fun WidgetConfigurationScreen(
                 .windowInsetsPadding(systemBarsAndCutoutInsets.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
                 .padding(top = 24.dp, bottom = 16.dp),
         ) {
-            Text(
+            CarefoldHugeTitle(
                 text = stringResource(R.string.widget_config_screen_title),
-                style = MaterialTheme.typography.headlineLarge,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onBackground,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(start = screenHPad, end = screenHPad, bottom = 16.dp),
@@ -130,27 +132,35 @@ fun WidgetConfigurationScreen(
                         .fillMaxWidth()
                         .padding(horizontal = screenHPad),
                     colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.primaryContainer,
+                        containerColor = if (carefoldIsDark()) Carefold.DarkPeriwinkle else Carefold.Periwinkle,
+                        contentColor = Color.White,
                     ),
-                    shape = RoundedCornerShape(20.dp),
+                    shape = RoundedCornerShape(Carefold.CardRadius),
                 ) {
                     Text(
                         text = stringResource(R.string.anc_widget_config_aap_required_hint),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer,
-                        modifier = Modifier.padding(16.dp),
+                        color = Color.White,
+                        modifier = Modifier.padding(20.dp),
                     )
                 }
                 Spacer(modifier = Modifier.height(16.dp))
             }
 
             // Card A — Select Device (iOS grouped card)
-            SettingsSection(modifier = Modifier.fillMaxWidth()) {
-                Column(modifier = Modifier.padding(cardPad)) {
+            Surface(
+                color = if (carefoldIsDark()) Carefold.DarkCard else Color.White,
+                contentColor = MaterialTheme.colorScheme.onSurface,
+                shape = RoundedCornerShape(Carefold.CardRadius),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 6.dp),
+            ) {
+                Column(modifier = Modifier.padding(20.dp)) {
                     Text(
                         text = stringResource(R.string.widget_configuration_title),
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.SemiBold,
+                        style = MaterialTheme.typography.titleLarge.copy(fontSize = 22.sp),
+                        fontWeight = FontWeight.Bold,
                     )
                     Text(
                         text = stringResource(R.string.widget_configuration_description),
@@ -175,20 +185,35 @@ fun WidgetConfigurationScreen(
             Spacer(modifier = Modifier.height(16.dp))
 
             // Card B — Appearance (iOS grouped card)
-            SettingsSection(modifier = Modifier.fillMaxWidth()) {
-                Column(modifier = Modifier.padding(cardPad)) {
+            Surface(
+                color = if (carefoldIsDark()) Carefold.DarkCard else Color.White,
+                contentColor = MaterialTheme.colorScheme.onSurface,
+                shape = RoundedCornerShape(Carefold.CardRadius),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 6.dp),
+            ) {
+                Column(modifier = Modifier.padding(20.dp)) {
                     // Appearance header + reset
                     Column(modifier = Modifier.fillMaxWidth()) {
                         Text(
                             text = stringResource(R.string.widget_config_appearance_label),
-                            style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.SemiBold,
+                            style = MaterialTheme.typography.titleLarge.copy(fontSize = 22.sp),
+                            fontWeight = FontWeight.Bold,
                         )
-                        TextButton(
-                            onClick = onReset,
+                        Surface(
+                            color = if (carefoldIsDark()) Carefold.DarkTeal else Carefold.Lime,
+                            contentColor = if (carefoldIsDark()) Color.White else Carefold.Ink,
+                            shape = CircleShape,
                             modifier = Modifier.align(Alignment.End),
                         ) {
-                            Text(text = stringResource(R.string.widget_config_reset_label))
+                            TextButton(onClick = onReset) {
+                                Text(
+                                    text = stringResource(R.string.widget_config_reset_label),
+                                    fontWeight = FontWeight.Bold,
+                                    color = if (carefoldIsDark()) Color.White else Carefold.Ink,
+                                )
+                            }
                         }
                     }
 
@@ -236,6 +261,11 @@ fun WidgetConfigurationScreen(
                         valueRange = 0f..100f,
                         steps = 19,
                         enabled = hasCustomBg,
+                        colors = SliderDefaults.colors(
+                            thumbColor = if (carefoldIsDark()) Carefold.Lime else Carefold.Teal,
+                            activeTrackColor = if (carefoldIsDark()) Carefold.Lime else Carefold.Teal,
+                            inactiveTrackColor = MaterialTheme.colorScheme.outlineVariant,
+                        ),
                     )
 
                     // Show device label switch
@@ -337,7 +367,7 @@ fun WidgetConfigurationScreen(
         }
 
         // Bottom bar
-        Surface(color = MaterialTheme.colorScheme.surface, tonalElevation = 0.dp) {
+        Surface(color = Color.Transparent, tonalElevation = 0.dp) {
             Column(modifier = Modifier.windowInsetsPadding(systemBarsAndCutoutInsets.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal))) {
                 if (!state.isPro) {
                     Text(
@@ -358,8 +388,13 @@ fun WidgetConfigurationScreen(
                 ) {
                     OutlinedButton(
                         onClick = onCancel,
-                        modifier = Modifier.height(48.dp),
-                        shape = RoundedCornerShape(24.dp),
+                        modifier = Modifier.height(52.dp),
+                        shape = CircleShape,
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            containerColor = if (carefoldIsDark()) Carefold.DarkCard else Color.White,
+                            contentColor = MaterialTheme.colorScheme.onSurface,
+                        ),
+                        border = BorderStroke(0.dp, Color.Transparent),
                     ) {
                         Text(text = stringResource(android.R.string.cancel))
                     }
@@ -367,8 +402,14 @@ fun WidgetConfigurationScreen(
                     Button(
                         onClick = onConfirm,
                         enabled = if (state.isPro) state.canConfirm else true,
-                        modifier = Modifier.height(48.dp),
-                        shape = RoundedCornerShape(24.dp),
+                        modifier = Modifier.height(52.dp),
+                        shape = CircleShape,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Carefold.Ink,
+                            contentColor = Carefold.Lime,
+                            disabledContainerColor = Carefold.Ink.copy(alpha = 0.35f),
+                            disabledContentColor = Carefold.Lime.copy(alpha = 0.7f),
+                        ),
                     ) {
                         Text(
                             text = if (state.isPro) {
@@ -382,6 +423,7 @@ fun WidgetConfigurationScreen(
             }
         }
     }
+    }
 }
 
 @Composable
@@ -392,7 +434,7 @@ private fun ProfileSelectionItem(
 ) {
     val borderColor by animateColorAsState(
         targetValue = if (isSelected) {
-            MaterialTheme.colorScheme.primary
+            if (carefoldIsDark()) Carefold.Lime else Carefold.Teal
         } else {
             MaterialTheme.colorScheme.outlineVariant
         },
@@ -406,9 +448,9 @@ private fun ProfileSelectionItem(
     )
     val containerColor by animateColorAsState(
         targetValue = if (isSelected) {
-            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f)
+            if (carefoldIsDark()) Carefold.DarkTeal else Carefold.Lime.copy(alpha = 0.35f)
         } else {
-            MaterialTheme.colorScheme.surface
+            if (carefoldIsDark()) Carefold.DarkCard else Color.White
         },
         animationSpec = tween(durationMillis = 200),
         label = "profileContainerColor",
@@ -416,7 +458,7 @@ private fun ProfileSelectionItem(
 
     OutlinedCard(
         onClick = onClick,
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(28.dp),
         border = BorderStroke(borderWidth, borderColor),
         colors = CardDefaults.outlinedCardColors(
             containerColor = containerColor,
@@ -431,7 +473,7 @@ private fun ProfileSelectionItem(
             androidx.compose.foundation.Image(
                 painter = androidx.compose.ui.res.painterResource(profile.model.iconRes),
                 contentDescription = null,
-                modifier = Modifier.size(36.dp),
+                modifier = Modifier.size(44.dp),
             )
 
             Spacer(modifier = Modifier.width(16.dp))
@@ -471,11 +513,13 @@ private fun WidgetConfigPreview(
     val context = LocalContext.current
     val hasTransparency = theme.backgroundColor != null && theme.backgroundAlpha < 255
 
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
-        tonalElevation = 0.dp,
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(Carefold.CardRadius))
+            .background(
+                if (carefoldIsDark()) Carefold.DarkBackgroundGradient else Carefold.BackgroundGradient,
+            ),
     ) {
         Box(
             modifier = Modifier
@@ -492,8 +536,8 @@ private fun WidgetConfigPreview(
                             bgColor = WidgetRenderStateMapper.resolvedBgColor(context, theme),
                             textColor = WidgetRenderStateMapper.resolvedTextColor(context, theme),
                             iconColor = WidgetRenderStateMapper.resolvedIconColor(context, theme),
-                            activeColor = WidgetRenderStateMapper.resolveThemeColor(context, com.google.android.material.R.attr.colorSecondaryContainer),
-                            onActiveColor = WidgetRenderStateMapper.resolveThemeColor(context, com.google.android.material.R.attr.colorOnSecondaryContainer),
+                            activeColor = 0xFFC8F542.toInt(), // Carefold.Lime
+                            onActiveColor = 0xFF14201A.toInt(), // Carefold.Ink
                             deviceLabel = deviceLabel,
                         )
                     }
@@ -550,6 +594,15 @@ private fun PresetChips(
             FilterChip(
                 selected = activePreset == preset,
                 onClick = { onSelectPreset(preset) },
+                shape = CircleShape,
+                border = null,
+                colors = FilterChipDefaults.filterChipColors(
+                    containerColor = if (carefoldIsDark()) Carefold.DarkTeal else Color.White,
+                    labelColor = MaterialTheme.colorScheme.onSurface,
+                    selectedContainerColor = Carefold.Lime,
+                    selectedLabelColor = Carefold.Ink,
+                    selectedLeadingIconColor = Carefold.Ink,
+                ),
                 label = { Text(presetNames[preset] ?: preset.name) },
                 leadingIcon = if (preset == WidgetTheme.Preset.MATERIAL_YOU) {
                     {
@@ -581,6 +634,15 @@ private fun PresetChips(
         }
         FilterChip(
             selected = isCustomMode,
+            shape = CircleShape,
+            border = null,
+            colors = FilterChipDefaults.filterChipColors(
+                containerColor = if (carefoldIsDark()) Carefold.DarkTeal else Color.White,
+                labelColor = MaterialTheme.colorScheme.onSurface,
+                selectedContainerColor = Carefold.Lime,
+                selectedLabelColor = Carefold.Ink,
+                selectedLeadingIconColor = Carefold.Ink,
+            ),
             onClick = {
                 val defaultBg = WidgetRenderStateMapper.resolveThemeColor(context, android.R.attr.colorBackground)
                 val defaultFg = WidgetRenderStateMapper.resolveThemeColor(context, android.R.attr.textColorPrimary)
@@ -639,7 +701,7 @@ private fun ColorSwatch(
     )
     val borderColor by animateColorAsState(
         targetValue = if (isSelected) {
-            MaterialTheme.colorScheme.primary
+            if (carefoldIsDark()) Carefold.Lime else Carefold.Teal
         } else {
             MaterialTheme.colorScheme.outlineVariant
         },
@@ -731,6 +793,7 @@ private fun HexColorInput(
         },
         label = { Text("#") },
         singleLine = true,
+        shape = RoundedCornerShape(28.dp),
         modifier = modifier.width(160.dp),
     )
 }

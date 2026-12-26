@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -37,15 +38,18 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
-import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -62,6 +66,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -71,6 +77,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
@@ -83,6 +90,7 @@ import eu.darken.capod.common.compose.PreviewWrapper
 import eu.darken.capod.common.error.ErrorEventHandler
 import eu.darken.capod.common.navigation.NavigationEventHandler
 import eu.darken.capod.common.settings.SettingsSection
+import eu.darken.capod.common.theming.Carefold
 import eu.darken.capod.common.toHex
 import eu.darken.capod.main.ui.overview.cards.components.StatusChip
 import eu.darken.capod.pods.core.apple.PodModel
@@ -215,25 +223,46 @@ fun DeviceProfileCreationScreen(
         stringResource(R.string.profiles_create_title)
     }
 
+    // Carefold: pale gradient background (dark variant in dark theme).
+    val carefoldGradient = if (MaterialTheme.colorScheme.background.luminance() < 0.5f) {
+        Carefold.DarkBackgroundGradient
+    } else {
+        Carefold.BackgroundGradient
+    }
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(carefoldGradient),
+    ) {
     Scaffold(
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = Color.Transparent,
         topBar = {
             TopAppBar(
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.background,
+                    containerColor = Color.Transparent,
                 ),
                 title = {
-                    // BentoPods: iOS large title.
+                    // Carefold: huge title.
                     Text(
                         text = title,
-                        style = MaterialTheme.typography.headlineLarge,
-                        fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.headlineLarge.copy(
+                            fontSize = 34.sp,
+                            lineHeight = 38.sp,
+                            letterSpacing = (-0.6).sp,
+                        ),
+                        fontWeight = FontWeight.ExtraBold,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
+                    IconButton(
+                        onClick = onBack,
+                        modifier = Modifier.background(
+                            MaterialTheme.colorScheme.surface,
+                            CircleShape,
+                        ),
+                    ) {
                         Icon(
                             imageVector = BentoIcons.ChevronLeft,
                             contentDescription = null,
@@ -244,6 +273,9 @@ fun DeviceProfileCreationScreen(
                     IconButton(
                         onClick = onSave,
                         enabled = state.canSave,
+                        modifier = Modifier
+                            .padding(horizontal = 3.dp)
+                            .background(MaterialTheme.colorScheme.surface, CircleShape),
                     ) {
                         Icon(
                             imageVector = Icons.TwoTone.Save,
@@ -256,7 +288,12 @@ fun DeviceProfileCreationScreen(
                         )
                     }
                     if (state.isEditMode) {
-                        IconButton(onClick = onDelete) {
+                        IconButton(
+                            onClick = onDelete,
+                            modifier = Modifier
+                                .padding(horizontal = 3.dp)
+                                .background(MaterialTheme.colorScheme.surface, CircleShape),
+                        ) {
                             Icon(
                                 imageVector = Icons.TwoTone.Delete,
                                 contentDescription = stringResource(R.string.profiles_delete_action),
@@ -329,6 +366,7 @@ fun DeviceProfileCreationScreen(
             Spacer(modifier = Modifier.height(48.dp))
         }
     }
+    }
 }
 
 @Composable
@@ -340,28 +378,28 @@ private fun ProfileSectionCard(
     headerEnd: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    // BentoPods: iOS grouped card (white surface, hairline border, generous radius).
+    // Carefold: grouped white bento card (section surface, circular icon tile).
     SettingsSection(modifier = modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     modifier = Modifier
                         .padding(end = 12.dp)
-                        .size(32.dp)
-                        .clip(RoundedCornerShape(9.dp))
+                        .size(36.dp)
+                        .clip(CircleShape)
                         .background(MaterialTheme.colorScheme.primaryContainer),
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
                         imageVector = icon,
                         contentDescription = null,
-                        modifier = Modifier.size(19.dp),
+                        modifier = Modifier.size(20.dp),
                         tint = MaterialTheme.colorScheme.primary,
                     )
                 }
                 Text(
                     text = title,
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.weight(1f),
                     maxLines = 1,
@@ -400,6 +438,8 @@ private fun DeviceLinkCard(
     if (showUnlinkDialog && isLinked) {
         AlertDialog(
             onDismissRequest = { showUnlinkDialog = false },
+            shape = RoundedCornerShape(Carefold.CardRadius),
+            containerColor = MaterialTheme.colorScheme.surface,
             title = { Text(text = stringResource(R.string.profiles_device_link_unlink_title)) },
             text = {
                 Text(
@@ -446,11 +486,21 @@ private fun DeviceLinkCard(
         Row(modifier = Modifier.fillMaxWidth()) {
             Spacer(modifier = Modifier.weight(1f))
             if (isLinked) {
-                OutlinedButton(onClick = { showUnlinkDialog = true }) {
+                OutlinedButton(
+                    onClick = { showUnlinkDialog = true },
+                    shape = RoundedCornerShape(50),
+                ) {
                     Text(text = stringResource(R.string.profiles_device_link_unlink_action))
                 }
             } else {
-                FilledTonalButton(onClick = onLink) {
+                Button(
+                    onClick = onLink,
+                    shape = RoundedCornerShape(50),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Carefold.Lime,
+                        contentColor = Carefold.Ink,
+                    ),
+                ) {
                     Text(text = stringResource(R.string.profiles_device_link_action))
                 }
             }
@@ -504,7 +554,13 @@ private fun DeviceInfoCard(
             isError = nameError != null,
             supportingText = nameError?.let { { Text(text = it) } },
             singleLine = true,
-            shape = RoundedCornerShape(12.dp),
+            shape = RoundedCornerShape(20.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                focusedBorderColor = MaterialTheme.colorScheme.primary,
+                unfocusedBorderColor = Color.Transparent,
+            ),
             modifier = Modifier.fillMaxWidth(),
         )
 
@@ -532,7 +588,13 @@ private fun DeviceInfoCard(
                     }
                 },
                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = modelExpanded) },
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(20.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                focusedBorderColor = MaterialTheme.colorScheme.primary,
+                unfocusedBorderColor = Color.Transparent,
+            ),
                 modifier = Modifier
                     .fillMaxWidth()
                     .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
@@ -585,7 +647,13 @@ private fun DeviceInfoCard(
                 readOnly = true,
                 label = { Text(text = stringResource(R.string.profiles_paired_device_label)) },
                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = deviceExpanded) },
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(20.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                focusedBorderColor = MaterialTheme.colorScheme.primary,
+                unfocusedBorderColor = Color.Transparent,
+            ),
                 modifier = Modifier
                     .fillMaxWidth()
                     .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
@@ -745,15 +813,30 @@ private fun KeyCard(
                 PasswordVisualTransformation()
             },
             trailingIcon = {
-                IconButton(onClick = { keyVisible = !keyVisible }) {
+                IconButton(
+                    onClick = { keyVisible = !keyVisible },
+                    modifier = Modifier
+                        .size(40.dp)
+                        .background(
+                            MaterialTheme.colorScheme.secondaryContainer,
+                            CircleShape,
+                        ),
+                ) {
                     Icon(
                         imageVector = if (keyVisible) Icons.TwoTone.VisibilityOff else Icons.TwoTone.Visibility,
                         contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
                     )
                 }
             },
             textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
-            shape = RoundedCornerShape(12.dp),
+            shape = RoundedCornerShape(20.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                focusedBorderColor = MaterialTheme.colorScheme.primary,
+                unfocusedBorderColor = Color.Transparent,
+            ),
             modifier = Modifier.fillMaxWidth(),
         )
 
@@ -763,6 +846,7 @@ private fun KeyCard(
             Spacer(modifier = Modifier.weight(1f))
             OutlinedButton(
                 onClick = onKeyGuide,
+                shape = RoundedCornerShape(50),
             ) {
                 Text(text = stringResource(R.string.general_guide_action))
             }
@@ -791,12 +875,19 @@ private fun SignalQualityCard(
                 value = clamped * 100f,
                 onValueChange = { onSignalQualityChange(it / 100f) },
                 valueRange = 0f..100f,
+                colors = SliderDefaults.colors(
+                    thumbColor = MaterialTheme.colorScheme.primary,
+                    activeTrackColor = MaterialTheme.colorScheme.primary,
+                    inactiveTrackColor = MaterialTheme.colorScheme.surfaceVariant,
+                ),
                 modifier = Modifier.weight(1f),
             )
             Spacer(modifier = Modifier.width(12.dp))
             Text(
                 text = "$percentage%",
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary,
             )
         }
         Row(modifier = Modifier.fillMaxWidth()) {
@@ -823,6 +914,8 @@ private fun UnsavedChangesDialog(
 ) {
     AlertDialog(
         onDismissRequest = onKeepEditing,
+        shape = RoundedCornerShape(Carefold.CardRadius),
+        containerColor = MaterialTheme.colorScheme.surface,
         title = { Text(text = stringResource(R.string.general_unsaved_changes_title)) },
         text = { Text(text = stringResource(R.string.general_unsaved_changes_message)) },
         confirmButton = {
@@ -945,6 +1038,8 @@ private fun DeleteConfirmationDialog(
 ) {
     AlertDialog(
         onDismissRequest = onCancel,
+        shape = RoundedCornerShape(Carefold.CardRadius),
+        containerColor = MaterialTheme.colorScheme.surface,
         title = { Text(text = stringResource(R.string.profiles_delete_title)) },
         text = { Text(text = stringResource(R.string.profiles_delete_message)) },
         confirmButton = {

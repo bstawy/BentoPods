@@ -85,9 +85,9 @@ sealed class WidgetRenderState {
     companion object {
         fun previewDualPod(
             theme: WidgetTheme = WidgetTheme.DEFAULT,
-            @ColorInt bgColor: Int = 0xFFFFFFFF.toInt(),
-            @ColorInt textColor: Int = 0xFF1E1E1E.toInt(),
-            @ColorInt iconColor: Int = 0xFF1E1E1E.toInt(),
+            @ColorInt bgColor: Int = 0xFFEFF7E4.toInt(), // Carefold.BgTop
+            @ColorInt textColor: Int = 0xFF14201A.toInt(), // Carefold.Ink
+            @ColorInt iconColor: Int = 0xFF1F7A72.toInt(), // Carefold.Teal
             layout: BatteryLayout = BatteryLayout.NARROW,
         ): DualPod = DualPod(
             theme = theme,
@@ -96,26 +96,26 @@ sealed class WidgetRenderState {
             resolvedIconColor = iconColor,
             layout = layout,
             deviceLabel = "My AirPods Pro",
-            leftIcon = R.drawable.device_airpods_pro2_left,
+            leftIcon = R.drawable.device_airpods_gen4anc_left,
             leftPercent = 0.85f,
             leftCharging = false,
             leftInEar = true,
             leftEstimate = "4h 55m",
-            rightIcon = R.drawable.device_airpods_pro2_right,
+            rightIcon = R.drawable.device_airpods_gen4anc_right,
             rightPercent = 0.92f,
             rightCharging = true,
             rightInEar = false,
             rightEstimate = "25m",
-            caseIcon = R.drawable.device_airpods_pro2_case,
+            caseIcon = R.drawable.device_airpods_gen4anc_case,
             casePercent = 1.0f,
             caseCharging = false,
         )
 
         fun previewSinglePod(
             theme: WidgetTheme = WidgetTheme.DEFAULT,
-            @ColorInt bgColor: Int = 0xFFFFFFFF.toInt(),
-            @ColorInt textColor: Int = 0xFF1E1E1E.toInt(),
-            @ColorInt iconColor: Int = 0xFF1E1E1E.toInt(),
+            @ColorInt bgColor: Int = 0xFFEFF7E4.toInt(), // Carefold.BgTop
+            @ColorInt textColor: Int = 0xFF14201A.toInt(), // Carefold.Ink
+            @ColorInt iconColor: Int = 0xFF1F7A72.toInt(), // Carefold.Teal
             layout: BatteryLayout = BatteryLayout.NARROW,
         ): SinglePod = SinglePod(
             theme = theme,

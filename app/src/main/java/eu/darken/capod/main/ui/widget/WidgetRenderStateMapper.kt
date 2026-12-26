@@ -105,24 +105,43 @@ object WidgetRenderStateMapper {
     private fun BatteryEstimate.Pod?.estimateText(context: Context, charging: Boolean): String? =
         this?.displayMinutes(charging)?.let { formatBatteryDurationShort(context, it) }
 
+    // Carefold defaults (mockups v4): the default/Material-You preset renders
+    // the pale Carefold background in light mode and the dark Carefold
+    // background at night. Glance has no gradient brush, so the widget uses
+    // the gradient's top color as a solid; custom/preset colors stored on
+    // the widget are always respected.
+    private fun isNight(context: Context): Boolean =
+        (context.resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
+            android.content.res.Configuration.UI_MODE_NIGHT_YES
+
     @ColorInt
     fun resolvedBgColor(context: Context, theme: WidgetTheme): Int {
         val bgColor = theme.backgroundColor
         return if (bgColor != null) {
             WidgetTheme.applyAlpha(bgColor, theme.backgroundAlpha)
+        } else if (isNight(context)) {
+            0xFF101A14.toInt() // Carefold.DarkBgTop
         } else {
-            resolveThemeColor(context, android.R.attr.colorBackground)
+            0xFFEFF7E4.toInt() // Carefold.BgTop
         }
     }
 
     @ColorInt
     fun resolvedTextColor(context: Context, theme: WidgetTheme): Int {
-        return theme.foregroundColor ?: resolveThemeColor(context, android.R.attr.textColorPrimary)
+        return theme.foregroundColor ?: if (isNight(context)) {
+            0xFFF5F5F7.toInt()
+        } else {
+            0xFF14201A.toInt() // Carefold.Ink
+        }
     }
 
     @ColorInt
     fun resolvedIconColor(context: Context, theme: WidgetTheme): Int {
-        return theme.foregroundColor ?: resolveThemeColor(context, android.R.attr.colorAccent)
+        return theme.foregroundColor ?: if (isNight(context)) {
+            0xFFC8F542.toInt() // Carefold.Lime
+        } else {
+            0xFF1F7A72.toInt() // Carefold.Teal
+        }
     }
 
     @ColorInt

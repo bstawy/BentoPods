@@ -302,7 +302,7 @@ private fun AncGridButton(
         modifier = bgModifier
             .padding(4.dp)
             .size(52.dp)
-            .cornerRadius(16.dp)
+            .cornerRadius(26.dp)
             .clickable(ancModeAction(item, appWidgetId)),
         contentAlignment = Alignment.Center,
     ) {
@@ -385,7 +385,7 @@ private fun ColumnScope.AncColumnItem(
         modifier = bgModifier
             .fillMaxWidth()
             .defaultWeight()
-            .cornerRadius(16.dp)
+            .cornerRadius(28.dp)
             .clickable(ancModeAction(item, appWidgetId))
             .padding(horizontal = 12.dp, vertical = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -436,7 +436,7 @@ private fun AncLabeledButton(
         Row(
             modifier = bgModifier
                 .fillMaxWidth()
-                .cornerRadius(16.dp)
+                .cornerRadius(28.dp)
                 .clickable(ancModeAction(item, appWidgetId))
                 .padding(horizontal = 12.dp, vertical = 6.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -458,7 +458,7 @@ private fun AncLabeledButton(
         Column(
             modifier = bgModifier
                 .padding(horizontal = 14.dp, vertical = 10.dp)
-                .cornerRadius(16.dp)
+                .cornerRadius(28.dp)
                 .clickable(ancModeAction(item, appWidgetId)),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
@@ -485,7 +485,7 @@ private fun GlanceAncMessage(
 ) {
     val textStyle = TextStyle(
         color = fixedAncColor(state.resolvedTextColor),
-        fontSize = 12.sp,
+        fontSize = 14.sp,
         fontWeight = FontWeight.Bold,
         textAlign = TextAlign.Center,
     )
@@ -521,7 +521,7 @@ private fun AncWidgetRoot(
         modifier = extraModifier
             .fillMaxSize()
             .background(fixedAncColor(bgColor))
-            .cornerRadius(24.dp)
+            .cornerRadius(38.dp)
             .padding(horizontal = 8.dp, vertical = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalAlignment = Alignment.CenterVertically,
@@ -537,17 +537,25 @@ private fun GlanceAncDeviceLabel(
     textColor: Int,
 ) {
     if (visible && label != null) {
-        Text(
-            text = label,
-            style = TextStyle(
-                color = fixedAncColor(textColor),
-                fontSize = 11.sp,
-                fontWeight = FontWeight.Medium,
-                textAlign = TextAlign.Center,
-            ),
-            maxLines = 1,
-            modifier = GlanceModifier.padding(top = 8.dp),
-        )
+        Box(
+            modifier = GlanceModifier
+                .padding(top = 8.dp)
+                .background(fixedAncColor(applyAncAlpha(textColor, 30)))
+                .cornerRadius(999.dp)
+                .padding(horizontal = 10.dp, vertical = 3.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                text = label,
+                style = TextStyle(
+                    color = fixedAncColor(textColor),
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center,
+                ),
+                maxLines = 1,
+            )
+        }
     }
 }
 

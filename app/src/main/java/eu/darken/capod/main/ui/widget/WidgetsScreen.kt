@@ -4,7 +4,6 @@ import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
 import android.os.Build
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -24,8 +23,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -39,26 +36,31 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import dagger.hilt.android.lifecycle.HiltViewModel
 import eu.darken.capod.R
-import eu.darken.capod.common.compose.BentoIcons
 import eu.darken.capod.common.compose.Preview2
 import eu.darken.capod.common.compose.PreviewWrapper
 import eu.darken.capod.common.coroutine.DispatcherProvider
 import eu.darken.capod.common.hasApiLevel
 import eu.darken.capod.common.navigation.NavigationEventHandler
-import eu.darken.capod.common.settings.SettingsSection
+import eu.darken.capod.common.theming.Carefold
+import eu.darken.capod.main.ui.settings.CarefoldBackButton
+import eu.darken.capod.main.ui.settings.CarefoldGradientBackground
+import eu.darken.capod.main.ui.settings.CarefoldHugeTitle
+import eu.darken.capod.main.ui.settings.CarefoldPillChip
+import eu.darken.capod.main.ui.settings.carefoldIsDark
 import eu.darken.capod.common.uix.ViewModel4
 import javax.inject.Inject
 
@@ -123,29 +125,19 @@ fun WidgetsScreen(
     onNavigateUp: () -> Unit,
     onAddBatteryWidget: () -> Unit,
 ) {
+    CarefoldGradientBackground {
     Scaffold(
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = Color.Transparent,
         topBar = {
             TopAppBar(
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.background,
+                    containerColor = Color.Transparent,
                 ),
                 title = {
-                    Text(
-                        text = stringResource(R.string.widgets_screen_title),
-                        style = MaterialTheme.typography.headlineLarge,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
+                    CarefoldHugeTitle(text = stringResource(R.string.widgets_screen_title))
                 },
                 navigationIcon = {
-                    IconButton(onClick = onNavigateUp) {
-                        Icon(
-                            imageVector = BentoIcons.ChevronLeft,
-                            contentDescription = stringResource(R.string.general_navigate_up_action),
-                        )
-                    }
+                    CarefoldBackButton(onClick = onNavigateUp)
                 },
             )
         },
@@ -157,22 +149,19 @@ fun WidgetsScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(bottom = 24.dp),
         ) {
-            // Hero: illustration trio on a soft panel, like Home/popup.
-            Surface(
-                color = MaterialTheme.colorScheme.surface,
-                shape = RoundedCornerShape(24.dp),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+            // Carefold hero: lime-mint bento card with the illustration trio.
+            Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 6.dp),
+                    .padding(horizontal = 16.dp, vertical = 6.dp)
+                    .clip(RoundedCornerShape(Carefold.CardRadius))
+                    .background(Carefold.HeroGradient),
             ) {
-                Column(modifier = Modifier.padding(16.dp)) {
+                Column(modifier = Modifier.padding(20.dp)) {
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(20.dp))
-                            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
-                            .padding(horizontal = 24.dp, vertical = 20.dp),
+                            .padding(horizontal = 12.dp, vertical = 12.dp),
                         contentAlignment = Alignment.Center,
                     ) {
                         Row(
@@ -201,10 +190,12 @@ fun WidgetsScreen(
 
                     Text(
                         text = stringResource(R.string.widgets_screen_subtitle),
-                        style = MaterialTheme.typography.bodyLarge,
+                        style = MaterialTheme.typography.titleLarge.copy(fontSize = 20.sp),
+                        fontWeight = FontWeight.Bold,
+                        color = Carefold.Ink,
                     )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
+                    Spacer(modifier = Modifier.height(10.dp))
+                    CarefoldPillChip(
                         text = if (placedCount > 0) {
                             pluralStringResource(
                                 R.plurals.widgets_screen_placed_count,
@@ -214,8 +205,6 @@ fun WidgetsScreen(
                         } else {
                             stringResource(R.string.widgets_screen_placed_none)
                         },
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
 
                     Spacer(modifier = Modifier.height(16.dp))
@@ -225,11 +214,13 @@ fun WidgetsScreen(
                         enabled = pinSupported,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(52.dp),
-                        shape = RoundedCornerShape(26.dp),
+                            .height(56.dp),
+                        shape = androidx.compose.foundation.shape.CircleShape,
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = MaterialTheme.colorScheme.primary,
-                            contentColor = MaterialTheme.colorScheme.onPrimary,
+                            containerColor = Carefold.Ink,
+                            contentColor = Carefold.Lime,
+                            disabledContainerColor = Carefold.Ink.copy(alpha = 0.35f),
+                            disabledContentColor = Carefold.Lime.copy(alpha = 0.7f),
                         ),
                     ) {
                         Text(
@@ -244,17 +235,30 @@ fun WidgetsScreen(
                         Text(
                             text = stringResource(R.string.widgets_screen_add_unsupported),
                             style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = Carefold.Ink.copy(alpha = 0.75f),
                         )
                     }
                 }
             }
 
-            // Manual placement instructions
-            SettingsSection(
-                modifier = Modifier.fillMaxWidth(),
-                title = stringResource(R.string.widgets_screen_instructions_title),
+            // Manual placement instructions: white bento card.
+            Surface(
+                color = if (carefoldIsDark()) Carefold.DarkCard else Color.White,
+                contentColor = MaterialTheme.colorScheme.onSurface,
+                shape = RoundedCornerShape(Carefold.CardRadius),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 6.dp),
             ) {
+                Column {
+                    Text(
+                        text = stringResource(R.string.widgets_screen_instructions_title).uppercase(),
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = 0.8.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 2.dp),
+                    )
                 InstructionRow(
                     number = 1,
                     text = stringResource(R.string.widgets_screen_instructions_step1),
@@ -275,6 +279,8 @@ fun WidgetsScreen(
                     number = 3,
                     text = stringResource(R.string.widgets_screen_instructions_step3),
                 )
+                Spacer(modifier = Modifier.height(8.dp))
+                }
             }
 
             Text(
@@ -284,6 +290,7 @@ fun WidgetsScreen(
                 modifier = Modifier.padding(horizontal = 32.dp, vertical = 12.dp),
             )
         }
+    }
     }
 }
 
@@ -295,12 +302,20 @@ private fun InstructionRow(number: Int, text: String) {
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.Top,
     ) {
-        Text(
-            text = number.toString(),
-            style = MaterialTheme.typography.bodyLarge,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.primary,
-        )
+        Box(
+            modifier = Modifier
+                .size(30.dp)
+                .clip(androidx.compose.foundation.shape.CircleShape)
+                .background(Carefold.Lime),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                text = number.toString(),
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.Bold,
+                color = Carefold.Ink,
+            )
+        }
         Spacer(modifier = Modifier.size(12.dp))
         Text(
             text = text,

@@ -1,7 +1,11 @@
 package eu.darken.capod.main.ui.widget
 
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Paint
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -14,8 +18,8 @@ import androidx.glance.action.clickable
 import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.background
-import androidx.glance.unit.ColorProvider
 import androidx.glance.layout.Alignment
+import androidx.glance.layout.Box
 import androidx.glance.layout.Column
 import androidx.glance.layout.Row
 import androidx.glance.layout.fillMaxSize
@@ -26,11 +30,22 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextAlign
 import androidx.glance.text.TextStyle
+import androidx.glance.unit.ColorProvider
 import eu.darken.capod.R
 import eu.darken.capod.main.ui.MainActivity
 import eu.darken.capod.pods.core.apple.ble.isKnownBattery
+import kotlin.math.cos
 import kotlin.math.roundToInt
+import kotlin.math.sin
 
+/**
+ * Carefold battery widget (mockups v4). Glance has no gradient brush or
+ * Canvas, so the background is the solid Carefold color resolved by
+ * [WidgetRenderStateMapper], the uniform 38dp radius comes from
+ * `cornerRadius`, and the tick-ring gauge is a small generated bitmap.
+ * Device illustrations are shown as actual images, never tinted; only the
+ * small status glyphs (charging / in-ear) take the icon tint.
+ */
 @Composable
 fun GlanceWidgetContent(
     state: WidgetRenderState,
@@ -59,35 +74,32 @@ private fun GlanceDualPod(
 
     when (state.layout) {
         BatteryLayout.WIDE -> {
-            val textStyle = TextStyle(color = fixedColor(state.resolvedTextColor), fontSize = 13.sp, fontWeight = FontWeight.Medium)
             GlanceWidgetRoot(state.resolvedBgColor, clickModifier) {
                 Row(
                     modifier = GlanceModifier.fillMaxWidth().padding(top = 10.dp, bottom = 6.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    GlancePodItem(state.leftIcon, state.leftPercent, state.leftCharging, state.leftInEar, textStyle, iconTint, iconSize = 40, estimate = state.leftEstimate, estimateBelow = true, modifier = GlanceModifier.defaultWeight())
-                    GlancePodItem(state.caseIcon, state.casePercent, state.caseCharging, false, textStyle, iconTint, iconSize = 40, modifier = GlanceModifier.defaultWeight())
-                    GlancePodItem(state.rightIcon, state.rightPercent, state.rightCharging, state.rightInEar, textStyle, iconTint, iconSize = 40, estimate = state.rightEstimate, estimateBelow = true, modifier = GlanceModifier.defaultWeight())
+                    GlancePodItem(state.leftIcon, state.leftPercent, state.leftCharging, state.leftInEar, state, iconTint, iconSize = 40, percentSize = 20, estimate = state.leftEstimate, estimateBelow = true, modifier = GlanceModifier.defaultWeight())
+                    GlancePodItem(state.caseIcon, state.casePercent, state.caseCharging, false, state, iconTint, iconSize = 40, percentSize = 20, modifier = GlanceModifier.defaultWeight())
+                    GlancePodItem(state.rightIcon, state.rightPercent, state.rightCharging, state.rightInEar, state, iconTint, iconSize = 40, percentSize = 20, estimate = state.rightEstimate, estimateBelow = true, modifier = GlanceModifier.defaultWeight())
                 }
                 GlanceDeviceLabel(state.deviceLabel, state.theme.showDeviceLabel, state.resolvedTextColor)
             }
         }
 
         BatteryLayout.NARROW -> {
-            val textStyle = TextStyle(color = fixedColor(state.resolvedTextColor), fontSize = 13.sp, fontWeight = FontWeight.Medium)
             GlanceWidgetRoot(state.resolvedBgColor, clickModifier) {
                 Column(horizontalAlignment = Alignment.Start) {
-                    GlancePodItem(state.leftIcon, state.leftPercent, state.leftCharging, state.leftInEar, textStyle, iconTint, estimate = state.leftEstimate)
-                    GlancePodItem(state.rightIcon, state.rightPercent, state.rightCharging, state.rightInEar, textStyle, iconTint, estimate = state.rightEstimate)
-                    GlancePodItem(state.caseIcon, state.casePercent, state.caseCharging, false, textStyle, iconTint)
+                    GlancePodItem(state.leftIcon, state.leftPercent, state.leftCharging, state.leftInEar, state, iconTint, iconSize = 28, percentSize = 18, estimate = state.leftEstimate)
+                    GlancePodItem(state.rightIcon, state.rightPercent, state.rightCharging, state.rightInEar, state, iconTint, iconSize = 28, percentSize = 18, estimate = state.rightEstimate)
+                    GlancePodItem(state.caseIcon, state.casePercent, state.caseCharging, false, state, iconTint, iconSize = 28, percentSize = 18)
                 }
                 GlanceDeviceLabel(state.deviceLabel, state.theme.showDeviceLabel, state.resolvedTextColor)
             }
         }
 
         BatteryLayout.TINY_COLUMN -> {
-            val textStyle = TextStyle(color = fixedColor(state.resolvedTextColor), fontSize = 13.sp, fontWeight = FontWeight.Medium)
             GlanceWidgetRoot(
                 bgColor = state.resolvedBgColor,
                 clickModifier = clickModifier,
@@ -95,9 +107,9 @@ private fun GlanceDualPod(
                 verticalPadding = 0.dp,
             ) {
                 Column(horizontalAlignment = Alignment.Start) {
-                    GlanceTinyPodItem(state.leftIcon, state.leftPercent, textStyle, iconTint)
-                    GlanceTinyPodItem(state.rightIcon, state.rightPercent, textStyle, iconTint)
-                    GlanceTinyPodItem(state.caseIcon, state.casePercent, textStyle, iconTint)
+                    GlanceTinyPodItem(state.leftIcon, state.leftPercent, state.leftCharging, state)
+                    GlanceTinyPodItem(state.rightIcon, state.rightPercent, state.rightCharging, state)
+                    GlanceTinyPodItem(state.caseIcon, state.casePercent, state.caseCharging, state)
                 }
             }
         }
@@ -113,40 +125,55 @@ private fun GlanceSinglePod(
 
     when (state.layout) {
         BatteryLayout.WIDE, BatteryLayout.NARROW -> {
-            val textStyle = TextStyle(color = fixedColor(state.resolvedTextColor), fontSize = 13.sp, fontWeight = FontWeight.Medium)
             GlanceWidgetRoot(state.resolvedBgColor, clickModifier) {
                 Row(
                     modifier = GlanceModifier.fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
+                    // Actual headset illustration, untinted.
                     Image(
-                        provider = ImageProvider(state.batteryIcon),
+                        provider = ImageProvider(state.headsetIcon),
                         contentDescription = null,
-                        modifier = GlanceModifier.size(20.dp),
-                        colorFilter = iconTint,
+                        modifier = GlanceModifier.size(52.dp),
                     )
-                    Text(
-                        text = formatGlancePercent(state.percent) + estimateSuffix(state.estimate),
-                        style = textStyle,
-                        maxLines = 1,
-                        modifier = GlanceModifier.padding(horizontal = 8.dp),
+                    GlanceTickRing(
+                        percent = state.percent,
+                        charging = state.charging,
+                        accentColor = state.resolvedIconColor,
+                        textColor = state.resolvedTextColor,
+                        modifier = GlanceModifier.padding(horizontal = 10.dp),
                     )
-                    if (state.charging) {
-                        Image(
-                            provider = ImageProvider(R.drawable.ic_baseline_power_24),
-                            contentDescription = null,
-                            modifier = GlanceModifier.size(20.dp),
-                            colorFilter = iconTint,
-                        )
-                    }
-                    if (state.worn) {
-                        Image(
-                            provider = ImageProvider(R.drawable.ic_baseline_hearing_24),
-                            contentDescription = null,
-                            modifier = GlanceModifier.size(20.dp),
-                            colorFilter = iconTint,
-                        )
+                    Column(horizontalAlignment = Alignment.Start) {
+                        if (state.estimate != null) {
+                            Text(
+                                text = state.estimate,
+                                style = TextStyle(
+                                    color = fixedColor(state.resolvedTextColor),
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.Bold,
+                                ),
+                                maxLines = 1,
+                            )
+                        }
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            if (state.charging) {
+                                Image(
+                                    provider = ImageProvider(R.drawable.ic_baseline_power_24),
+                                    contentDescription = null,
+                                    modifier = GlanceModifier.size(18.dp),
+                                    colorFilter = iconTint,
+                                )
+                            }
+                            if (state.worn) {
+                                Image(
+                                    provider = ImageProvider(R.drawable.ic_baseline_hearing_24),
+                                    contentDescription = null,
+                                    modifier = GlanceModifier.size(18.dp),
+                                    colorFilter = iconTint,
+                                )
+                            }
+                        }
                     }
                 }
                 GlanceDeviceLabel(state.deviceLabel, state.theme.showDeviceLabel, state.resolvedTextColor)
@@ -154,17 +181,81 @@ private fun GlanceSinglePod(
         }
 
         BatteryLayout.TINY_COLUMN -> {
-            val textStyle = TextStyle(color = fixedColor(state.resolvedTextColor), fontSize = 13.sp, fontWeight = FontWeight.Medium)
             GlanceWidgetRoot(
                 bgColor = state.resolvedBgColor,
                 clickModifier = clickModifier,
                 horizontalPadding = 4.dp,
                 verticalPadding = 0.dp,
             ) {
-                GlanceTinyPodItem(state.batteryIcon, state.percent, textStyle, iconTint)
+                GlanceTinyPodItem(state.headsetIcon, state.percent, state.charging, state)
             }
         }
     }
+}
+
+/** Tick-ring gauge: generated bitmap ring with the percentage in the middle. */
+@Composable
+private fun GlanceTickRing(
+    percent: Float,
+    charging: Boolean,
+    accentColor: Int,
+    textColor: Int,
+    modifier: GlanceModifier = GlanceModifier,
+) {
+    val filledColor = percentColor(percent, charging, accentColor)
+    val trackColor = applyAlpha(textColor, 56)
+    val bitmap = remember(percent, filledColor, trackColor) {
+        tickRingBitmap(percent, filledColor, trackColor)
+    }
+    Box(
+        modifier = modifier.size(64.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Image(
+            provider = ImageProvider(bitmap),
+            contentDescription = null,
+            modifier = GlanceModifier.size(64.dp),
+        )
+        Text(
+            text = formatGlancePercent(percent),
+            style = TextStyle(
+                color = fixedColor(textColor),
+                fontSize = 15.sp,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
+            ),
+            maxLines = 1,
+        )
+    }
+}
+
+private fun tickRingBitmap(percent: Float, filledColor: Int, trackColor: Int): Bitmap {
+    val sizePx = 160
+    val bitmap = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888)
+    val canvas = Canvas(bitmap)
+    val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        strokeWidth = 11f
+        strokeCap = Paint.Cap.ROUND
+    }
+    val center = sizePx / 2f
+    val radius = center - 12f
+    val tickLength = 13f
+    val ticks = 40
+    val filled = if (isKnownBattery(percent)) (percent.coerceIn(0f, 1f) * ticks).roundToInt() else 0
+    for (i in 0 until ticks) {
+        val angle = Math.toRadians(-90.0 + i * 360.0 / ticks)
+        val cosA = cos(angle).toFloat()
+        val sinA = sin(angle).toFloat()
+        paint.color = if (i < filled) filledColor else trackColor
+        canvas.drawLine(
+            center + cosA * (radius - tickLength),
+            center + sinA * (radius - tickLength),
+            center + cosA * radius,
+            center + sinA * radius,
+            paint,
+        )
+    }
+    return bitmap
 }
 
 @Composable
@@ -173,7 +264,7 @@ private fun GlanceMessage(
     clickModifier: GlanceModifier,
 ) {
     val isCompact = state.layout == BatteryLayout.TINY_COLUMN
-    val fontSize = if (isCompact) 10.sp else 12.sp
+    val fontSize = if (isCompact) 10.sp else 14.sp
     val hPad = if (isCompact) 4.dp else 16.dp
     val vPad = if (isCompact) 0.dp else 4.dp
 
@@ -198,8 +289,8 @@ private fun GlanceMessage(
             Text(
                 text = state.secondaryText,
                 style = TextStyle(
-                    color = fixedColor(state.resolvedTextColor),
-                    fontSize = 11.sp,
+                    color = fixedColor(applyAlpha(state.resolvedTextColor, 190)),
+                    fontSize = 12.sp,
                     textAlign = TextAlign.Center,
                 ),
                 modifier = GlanceModifier.fillMaxWidth(),
@@ -225,7 +316,7 @@ private fun GlanceLoading(
             text = "…",
             style = TextStyle(
                 color = fixedColor(state.resolvedTextColor),
-                fontSize = if (isCompact) 10.sp else 12.sp,
+                fontSize = if (isCompact) 10.sp else 14.sp,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center,
             ),
@@ -246,7 +337,7 @@ private fun GlanceWidgetRoot(
         modifier = clickModifier
             .fillMaxSize()
             .background(fixedColor(bgColor))
-            .cornerRadius(24.dp)
+            .cornerRadius(38.dp)
             .padding(horizontal = horizontalPadding, vertical = verticalPadding),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalAlignment = Alignment.CenterVertically,
@@ -261,27 +352,38 @@ private fun GlancePodItem(
     percent: Float,
     charging: Boolean,
     inEar: Boolean,
-    textStyle: TextStyle,
+    state: WidgetRenderState,
     iconTint: ColorFilter,
     iconSize: Int = 20,
+    percentSize: Int = 18,
     estimate: String? = null,
     estimateBelow: Boolean = false,
     modifier: GlanceModifier = GlanceModifier,
 ) {
+    val percentStyle = TextStyle(
+        color = fixedColor(percentColor(percent, charging, state.resolvedTextColor)),
+        fontSize = percentSize.sp,
+        fontWeight = FontWeight.Bold,
+    )
+    val estimateStyle = TextStyle(
+        color = fixedColor(applyAlpha(state.resolvedTextColor, 170)),
+        fontSize = 12.sp,
+        fontWeight = FontWeight.Medium,
+    )
     Column(
         modifier = modifier,
         horizontalAlignment = Alignment.Start,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
+            // Actual illustration image, untinted — it identifies the part.
             Image(
                 provider = ImageProvider(icon),
                 contentDescription = null,
                 modifier = GlanceModifier.size(iconSize.dp),
-                colorFilter = iconTint,
             )
             Text(
                 text = formatGlancePercent(percent) + if (estimateBelow) "" else estimateSuffix(estimate),
-                style = textStyle,
+                style = percentStyle,
                 maxLines = 1,
                 modifier = GlanceModifier.padding(horizontal = 4.dp),
             )
@@ -289,7 +391,7 @@ private fun GlancePodItem(
                 Image(
                     provider = ImageProvider(R.drawable.ic_baseline_power_24),
                     contentDescription = null,
-                    modifier = GlanceModifier.size(20.dp),
+                    modifier = GlanceModifier.size(18.dp),
                     colorFilter = iconTint,
                 )
             }
@@ -297,7 +399,7 @@ private fun GlancePodItem(
                 Image(
                     provider = ImageProvider(R.drawable.ic_baseline_hearing_24),
                     contentDescription = null,
-                    modifier = GlanceModifier.size(20.dp),
+                    modifier = GlanceModifier.size(18.dp),
                     colorFilter = iconTint,
                 )
             }
@@ -305,8 +407,9 @@ private fun GlancePodItem(
         if (estimateBelow && estimate != null) {
             Text(
                 text = estimate,
-                style = textStyle,
+                style = estimateStyle,
                 maxLines = 1,
+                modifier = GlanceModifier.padding(start = 4.dp),
             )
         }
     }
@@ -316,8 +419,8 @@ private fun GlancePodItem(
 private fun GlanceTinyPodItem(
     icon: Int,
     percent: Float,
-    textStyle: TextStyle,
-    iconTint: ColorFilter,
+    charging: Boolean,
+    state: WidgetRenderState,
     modifier: GlanceModifier = GlanceModifier,
 ) {
     Row(
@@ -328,11 +431,14 @@ private fun GlanceTinyPodItem(
             provider = ImageProvider(icon),
             contentDescription = null,
             modifier = GlanceModifier.size(14.dp),
-            colorFilter = iconTint,
         )
         Text(
             text = formatGlancePercent(percent),
-            style = textStyle,
+            style = TextStyle(
+                color = fixedColor(percentColor(percent, charging, state.resolvedTextColor)),
+                fontSize = 13.sp,
+                fontWeight = FontWeight.Bold,
+            ),
             maxLines = 1,
             modifier = GlanceModifier.padding(start = 4.dp),
         )
@@ -346,19 +452,46 @@ private fun GlanceDeviceLabel(
     textColor: Int,
 ) {
     if (visible && label != null) {
-        Text(
-            text = label,
-            style = TextStyle(
-                color = fixedColor(textColor),
-                fontSize = 11.sp,
-                fontWeight = FontWeight.Medium,
-                textAlign = TextAlign.Center,
-            ),
-        )
+        // White-pill style chip, derived from the text color so custom themes
+        // keep a readable label.
+        Box(
+            modifier = GlanceModifier
+                .padding(top = 4.dp)
+                .background(fixedColor(applyAlpha(textColor, 30)))
+                .cornerRadius(999.dp)
+                .padding(horizontal = 10.dp, vertical = 3.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                text = label,
+                style = TextStyle(
+                    color = fixedColor(textColor),
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center,
+                ),
+                maxLines = 1,
+            )
+        }
     }
 }
 
 private fun fixedColor(argb: Int): ColorProvider = ColorProvider(Color(argb))
+
+private fun applyAlpha(color: Int, alpha: Int): Int = android.graphics.Color.argb(
+    alpha,
+    android.graphics.Color.red(color),
+    android.graphics.Color.green(color),
+    android.graphics.Color.blue(color),
+)
+
+/** Low battery reads red/amber; otherwise the theme text color. */
+private fun percentColor(percent: Float, charging: Boolean, textColor: Int): Int = when {
+    charging || !isKnownBattery(percent) -> textColor
+    percent <= 0.10f -> 0xFFFF3B30.toInt()
+    percent <= 0.20f -> 0xFFFF9500.toInt()
+    else -> textColor
+}
 
 private fun formatGlancePercent(percent: Float): String =
     if (isKnownBattery(percent)) "${(percent * 100).roundToInt()}%" else "—"

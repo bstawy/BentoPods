@@ -4,6 +4,8 @@ import android.content.ActivityNotFoundException
 import android.text.format.DateUtils
 import android.text.format.Formatter
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -20,7 +22,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.twotone.ArrowBack
 import androidx.compose.material.icons.twotone.BugReport
 import androidx.compose.material.icons.twotone.Cancel
 import androidx.compose.material.icons.twotone.Delete
@@ -29,7 +30,10 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -42,6 +46,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -50,6 +55,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -68,6 +75,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import eu.darken.capod.common.debug.recording.ui.RecorderConsentDialog
 import eu.darken.capod.common.error.ErrorEventHandler
 import eu.darken.capod.common.navigation.NavigationEventHandler
+import eu.darken.capod.common.theming.Carefold
+import eu.darken.capod.main.ui.settings.CarefoldBackButton
+import eu.darken.capod.main.ui.settings.CarefoldGradientBackground
+import eu.darken.capod.main.ui.settings.CarefoldHugeTitle
+import eu.darken.capod.main.ui.settings.carefoldIsDark
 import eu.darken.capod.main.ui.settings.support.contactform.ContactFormViewModel.Category
 
 private sealed interface ContactFormDialog {
@@ -156,6 +168,8 @@ fun ContactFormScreenHost(vm: ContactFormViewModel = hiltViewModel()) {
 
         is ContactFormDialog.ShortRecordingWarning -> {
             AlertDialog(
+                shape = RoundedCornerShape(Carefold.CardRadius),
+                containerColor = if (carefoldIsDark()) Carefold.DarkCard else Color.White,
                 onDismissRequest = { dialog = null },
                 title = { Text(text = stringResource(R.string.debug_debuglog_short_recording_title)) },
                 text = { Text(text = stringResource(R.string.debug_debuglog_short_recording_message)) },
@@ -228,19 +242,15 @@ fun ContactFormScreen(
 ) {
     val context = LocalContext.current
 
+    CarefoldGradientBackground {
     Scaffold(
         modifier = modifier,
+        containerColor = Color.Transparent,
         topBar = {
             TopAppBar(
-                title = { Text(text = stringResource(R.string.support_contact_label)) },
-                navigationIcon = {
-                    IconButton(onClick = onNavigateUp) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.TwoTone.ArrowBack,
-                            contentDescription = null,
-                        )
-                    }
-                },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
+                title = { CarefoldHugeTitle(text = stringResource(R.string.support_contact_label)) },
+                navigationIcon = { CarefoldBackButton(onClick = onNavigateUp) },
             )
         },
         snackbarHost = { SnackbarHost(snackbarHostState, modifier = Modifier.imePadding()) },
@@ -257,7 +267,8 @@ fun ContactFormScreen(
             // Category Card
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+                shape = RoundedCornerShape(Carefold.CardRadius),
+                colors = CardDefaults.cardColors(containerColor = if (carefoldIsDark()) Carefold.DarkCard else Color.White),
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     SectionHeader(
@@ -269,16 +280,43 @@ fun ContactFormScreen(
                         FilterChip(
                             selected = state.category == Category.QUESTION,
                             onClick = { onCategoryChange(Category.QUESTION) },
+                            colors = FilterChipDefaults.filterChipColors(
+                                containerColor = if (carefoldIsDark()) Carefold.DarkTeal else Color.White,
+                                labelColor = MaterialTheme.colorScheme.onSurface,
+                                selectedContainerColor = Carefold.Lime,
+                                selectedLabelColor = Carefold.Ink,
+                            ),
+                            shape = CircleShape,
+                            border = null,
+
                             label = { Text(stringResource(R.string.support_contact_category_question_label)) },
                         )
                         FilterChip(
                             selected = state.category == Category.FEATURE,
                             onClick = { onCategoryChange(Category.FEATURE) },
+                            colors = FilterChipDefaults.filterChipColors(
+                                containerColor = if (carefoldIsDark()) Carefold.DarkTeal else Color.White,
+                                labelColor = MaterialTheme.colorScheme.onSurface,
+                                selectedContainerColor = Carefold.Lime,
+                                selectedLabelColor = Carefold.Ink,
+                            ),
+                            shape = CircleShape,
+                            border = null,
+
                             label = { Text(stringResource(R.string.support_contact_category_feature_label)) },
                         )
                         FilterChip(
                             selected = state.category == Category.BUG,
                             onClick = { onCategoryChange(Category.BUG) },
+                            colors = FilterChipDefaults.filterChipColors(
+                                containerColor = if (carefoldIsDark()) Carefold.DarkTeal else Color.White,
+                                labelColor = MaterialTheme.colorScheme.onSurface,
+                                selectedContainerColor = Carefold.Lime,
+                                selectedLabelColor = Carefold.Ink,
+                            ),
+                            shape = CircleShape,
+                            border = null,
+
                             label = { Text(stringResource(R.string.support_contact_category_bug_label)) },
                         )
                     }
@@ -289,7 +327,8 @@ fun ContactFormScreen(
             if (state.isBug) {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+                    shape = RoundedCornerShape(Carefold.CardRadius),
+                colors = CardDefaults.cardColors(containerColor = if (carefoldIsDark()) Carefold.DarkCard else Color.White),
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         SectionHeader(
@@ -330,6 +369,9 @@ fun ContactFormScreen(
                                     RadioButton(
                                         selected = isSelected,
                                         onClick = { onSelectSession(session.id) },
+                                        colors = RadioButtonDefaults.colors(
+                                            selectedColor = if (carefoldIsDark()) Carefold.Lime else Carefold.Teal,
+                                        ),
                                     )
                                     Column(
                                         modifier = Modifier
@@ -369,13 +411,27 @@ fun ContactFormScreen(
                             horizontalArrangement = Arrangement.End,
                         ) {
                             if (state.isRecording) {
-                                androidx.compose.material3.FilledTonalButton(onClick = onStopRecording) {
+                                androidx.compose.material3.FilledTonalButton(
+                                    onClick = onStopRecording,
+                                    shape = CircleShape,
+                                    colors = ButtonDefaults.filledTonalButtonColors(
+                                        containerColor = if (carefoldIsDark()) Carefold.DarkPeriwinkle else Carefold.Periwinkle,
+                                        contentColor = Color.White,
+                                    ),
+                                ) {
                                     Icon(Icons.TwoTone.Cancel, null, Modifier.size(18.dp))
                                     Spacer(Modifier.width(4.dp))
                                     Text(stringResource(R.string.debug_debuglog_stop_action))
                                 }
                             } else {
-                                androidx.compose.material3.FilledTonalButton(onClick = onStartRecording) {
+                                androidx.compose.material3.FilledTonalButton(
+                                    onClick = onStartRecording,
+                                    shape = CircleShape,
+                                    colors = ButtonDefaults.filledTonalButtonColors(
+                                        containerColor = if (carefoldIsDark()) Carefold.DarkTeal else Carefold.Teal,
+                                        contentColor = Color.White,
+                                    ),
+                                ) {
                                     Icon(Icons.TwoTone.BugReport, null, Modifier.size(18.dp))
                                     Spacer(Modifier.width(4.dp))
                                     Text(stringResource(R.string.debug_debuglog_record_action))
@@ -389,7 +445,8 @@ fun ContactFormScreen(
             // Description Card
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+                shape = RoundedCornerShape(Carefold.CardRadius),
+                colors = CardDefaults.cardColors(containerColor = if (carefoldIsDark()) Carefold.DarkCard else Color.White),
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     OutlinedTextField(
@@ -398,6 +455,7 @@ fun ContactFormScreen(
                         label = { Text(stringResource(R.string.support_contact_description_label)) },
                         modifier = Modifier.fillMaxWidth(),
                         minLines = 4,
+                        shape = RoundedCornerShape(28.dp),
                         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
                     )
                     Spacer(modifier = Modifier.height(4.dp))
@@ -422,7 +480,8 @@ fun ContactFormScreen(
             if (state.isBug) {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+                    shape = RoundedCornerShape(Carefold.CardRadius),
+                colors = CardDefaults.cardColors(containerColor = if (carefoldIsDark()) Carefold.DarkCard else Color.White),
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         OutlinedTextField(
@@ -431,7 +490,8 @@ fun ContactFormScreen(
                             label = { Text(stringResource(R.string.support_contact_expected_label)) },
                             modifier = Modifier.fillMaxWidth(),
                             minLines = 3,
-                            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+                            shape = RoundedCornerShape(28.dp),
+                        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         WordCountText(
@@ -449,19 +509,27 @@ fun ContactFormScreen(
             }
 
             // Personal Note Card
-            OutlinedCard(modifier = Modifier.fillMaxWidth()) {
+            OutlinedCard(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(Carefold.CardRadius),
+                colors = CardDefaults.outlinedCardColors(
+                    containerColor = if (carefoldIsDark()) Carefold.DarkTeal else Carefold.Teal,
+                    contentColor = Color.White,
+                ),
+                border = androidx.compose.foundation.BorderStroke(0.dp, Color.Transparent),
+            ) {
                 Row(modifier = Modifier.padding(16.dp)) {
                     Icon(
                         painterResource(R.drawable.ic_contact_support_24),
                         contentDescription = null,
                         modifier = Modifier.size(32.dp),
-                        tint = MaterialTheme.colorScheme.primary,
+                        tint = Carefold.Lime,
                     )
                     Spacer(modifier = Modifier.width(12.dp))
                     Text(
                         text = stringResource(R.string.support_contact_welcome),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = Color.White.copy(alpha = 0.92f),
                     )
                 }
             }
@@ -469,8 +537,15 @@ fun ContactFormScreen(
             // Send Button
             androidx.compose.material3.Button(
                 onClick = onSend,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().height(56.dp),
                 enabled = state.canSend,
+                shape = CircleShape,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Carefold.Ink,
+                    contentColor = Carefold.Lime,
+                    disabledContainerColor = Carefold.Ink.copy(alpha = 0.35f),
+                    disabledContentColor = Carefold.Lime.copy(alpha = 0.7f),
+                ),
             ) {
                 if (state.isSending) {
                     CircularProgressIndicator(
@@ -495,6 +570,7 @@ fun ContactFormScreen(
             Spacer(modifier = Modifier.height(16.dp))
         }
     }
+    }
 }
 
 @Composable
@@ -507,7 +583,8 @@ private fun SectionHeader(
         Spacer(modifier = Modifier.width(8.dp))
         Text(
             text = title,
-            style = MaterialTheme.typography.titleSmall,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
         )
     }
 }

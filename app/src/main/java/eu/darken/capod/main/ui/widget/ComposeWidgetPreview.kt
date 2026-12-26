@@ -1,5 +1,6 @@
 package eu.darken.capod.main.ui.widget
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -22,6 +23,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -33,7 +35,9 @@ import eu.darken.capod.R
 import eu.darken.capod.common.compose.Preview2
 import eu.darken.capod.common.compose.PreviewWrapper
 import eu.darken.capod.pods.core.apple.ble.isKnownBattery
+import kotlin.math.cos
 import kotlin.math.roundToInt
+import kotlin.math.sin
 
 @Composable
 fun ComposeWidgetPreview(
@@ -86,8 +90,7 @@ private fun DualPodPreview(
 ) {
     val bgColor = Color(state.resolvedBgColor)
     val textColor = Color(state.resolvedTextColor)
-    val iconColor = Color(state.resolvedIconColor)
-    val iconTint = ColorFilter.tint(iconColor)
+    val iconTint = ColorFilter.tint(Color(state.resolvedIconColor))
 
     when (state.layout) {
         BatteryLayout.WIDE -> {
@@ -96,9 +99,9 @@ private fun DualPodPreview(
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    PodItemRow(state.leftIcon, state.leftPercent, state.leftCharging, state.leftInEar, textColor, iconTint, iconSize = 40, estimate = state.leftEstimate, estimateBelow = true, modifier = Modifier.weight(1f))
-                    PodItemRow(state.caseIcon, state.casePercent, state.caseCharging, false, textColor, iconTint, iconSize = 40, modifier = Modifier.weight(1f))
-                    PodItemRow(state.rightIcon, state.rightPercent, state.rightCharging, state.rightInEar, textColor, iconTint, iconSize = 40, estimate = state.rightEstimate, estimateBelow = true, modifier = Modifier.weight(1f))
+                    PodItemRow(state.leftIcon, state.leftPercent, state.leftCharging, state.leftInEar, textColor, iconTint, iconSize = 40, percentSize = 20, estimate = state.leftEstimate, estimateBelow = true, modifier = Modifier.weight(1f))
+                    PodItemRow(state.caseIcon, state.casePercent, state.caseCharging, false, textColor, iconTint, iconSize = 40, percentSize = 20, modifier = Modifier.weight(1f))
+                    PodItemRow(state.rightIcon, state.rightPercent, state.rightCharging, state.rightInEar, textColor, iconTint, iconSize = 40, percentSize = 20, estimate = state.rightEstimate, estimateBelow = true, modifier = Modifier.weight(1f))
                 }
                 DeviceLabel(
                     label = state.deviceLabel,
@@ -112,9 +115,9 @@ private fun DualPodPreview(
         BatteryLayout.NARROW -> {
             WidgetContainer(bgColor = bgColor, modifier = modifier) {
                 Column(horizontalAlignment = Alignment.Start) {
-                    PodItemRow(state.leftIcon, state.leftPercent, state.leftCharging, state.leftInEar, textColor, iconTint, estimate = state.leftEstimate)
-                    PodItemRow(state.rightIcon, state.rightPercent, state.rightCharging, state.rightInEar, textColor, iconTint, estimate = state.rightEstimate)
-                    PodItemRow(state.caseIcon, state.casePercent, state.caseCharging, false, textColor, iconTint)
+                    PodItemRow(state.leftIcon, state.leftPercent, state.leftCharging, state.leftInEar, textColor, iconTint, iconSize = 28, percentSize = 18, estimate = state.leftEstimate)
+                    PodItemRow(state.rightIcon, state.rightPercent, state.rightCharging, state.rightInEar, textColor, iconTint, iconSize = 28, percentSize = 18, estimate = state.rightEstimate)
+                    PodItemRow(state.caseIcon, state.casePercent, state.caseCharging, false, textColor, iconTint, iconSize = 28, percentSize = 18)
                 }
                 DeviceLabel(
                     label = state.deviceLabel,
@@ -132,9 +135,9 @@ private fun DualPodPreview(
                 verticalPadding = 0.dp,
             ) {
                 Column(horizontalAlignment = Alignment.Start) {
-                    TinyPodItem(state.leftIcon, state.leftPercent, textColor, iconTint)
-                    TinyPodItem(state.rightIcon, state.rightPercent, textColor, iconTint)
-                    TinyPodItem(state.caseIcon, state.casePercent, textColor, iconTint)
+                    TinyPodItem(state.leftIcon, state.leftPercent, state.leftCharging, textColor)
+                    TinyPodItem(state.rightIcon, state.rightPercent, state.rightCharging, textColor)
+                    TinyPodItem(state.caseIcon, state.casePercent, state.caseCharging, textColor)
                 }
             }
         }
@@ -154,37 +157,51 @@ private fun SinglePodPreview(
         BatteryLayout.WIDE, BatteryLayout.NARROW -> {
             WidgetContainer(bgColor = bgColor, modifier = modifier) {
                 Row(
+                    modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.Center,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
+                    // Actual headset illustration, untinted.
                     Image(
-                        painter = painterResource(state.batteryIcon),
+                        painter = painterResource(state.headsetIcon),
                         contentDescription = null,
-                        modifier = Modifier.size(20.dp),
-                        colorFilter = iconTint,
+                        modifier = Modifier.size(52.dp),
                     )
-                    Text(
-                        text = formatPercent(state.percent) + estimateSuffix(state.estimate),
-                        fontSize = 12.sp,
-                        color = textColor,
-                        maxLines = 1,
-                        modifier = Modifier.padding(horizontal = 8.dp),
+                    TickRingPreview(
+                        percent = state.percent,
+                        charging = state.charging,
+                        accentColor = Color(state.resolvedIconColor),
+                        textColor = textColor,
+                        modifier = Modifier.padding(horizontal = 10.dp),
                     )
-                    if (state.charging) {
-                        Image(
-                            painter = painterResource(R.drawable.ic_baseline_power_24),
-                            contentDescription = null,
-                            modifier = Modifier.size(20.dp),
-                            colorFilter = iconTint,
-                        )
-                    }
-                    if (state.worn) {
-                        Image(
-                            painter = painterResource(R.drawable.ic_baseline_hearing_24),
-                            contentDescription = null,
-                            modifier = Modifier.size(20.dp),
-                            colorFilter = iconTint,
-                        )
+                    Column(horizontalAlignment = Alignment.Start) {
+                        if (state.estimate != null) {
+                            Text(
+                                text = state.estimate,
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = textColor,
+                                maxLines = 1,
+                            )
+                        }
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            if (state.charging) {
+                                Image(
+                                    painter = painterResource(R.drawable.ic_baseline_power_24),
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp),
+                                    colorFilter = iconTint,
+                                )
+                            }
+                            if (state.worn) {
+                                Image(
+                                    painter = painterResource(R.drawable.ic_baseline_hearing_24),
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp),
+                                    colorFilter = iconTint,
+                                )
+                            }
+                        }
                     }
                 }
                 DeviceLabel(
@@ -202,9 +219,57 @@ private fun SinglePodPreview(
                 horizontalPadding = 4.dp,
                 verticalPadding = 0.dp,
             ) {
-                TinyPodItem(state.batteryIcon, state.percent, textColor, iconTint)
+                TinyPodItem(state.headsetIcon, state.percent, state.charging, textColor)
             }
         }
+    }
+}
+
+/** Tick-ring gauge drawn with Canvas; mirrors the Glance bitmap ring. */
+@Composable
+private fun TickRingPreview(
+    percent: Float,
+    charging: Boolean,
+    accentColor: Color,
+    textColor: Color,
+    modifier: Modifier = Modifier,
+) {
+    val filledColor = percentColor(percent, charging, accentColor)
+    val trackColor = textColor.copy(alpha = 0.22f)
+    Box(modifier = modifier.size(64.dp), contentAlignment = Alignment.Center) {
+        Canvas(modifier = Modifier.size(64.dp)) {
+            val center = Offset(size.width / 2f, size.height / 2f)
+            val radius = size.minDimension / 2f - 5.dp.toPx()
+            val tickLength = 6.dp.toPx()
+            val ticks = 40
+            val filled = if (isKnownBattery(percent)) {
+                (percent.coerceIn(0f, 1f) * ticks).roundToInt()
+            } else {
+                0
+            }
+            for (i in 0 until ticks) {
+                val angle = Math.toRadians(-90.0 + i * 360.0 / ticks)
+                val cosA = cos(angle).toFloat()
+                val sinA = sin(angle).toFloat()
+                drawLine(
+                    color = if (i < filled) filledColor else trackColor,
+                    start = Offset(
+                        center.x + cosA * (radius - tickLength),
+                        center.y + sinA * (radius - tickLength),
+                    ),
+                    end = Offset(center.x + cosA * radius, center.y + sinA * radius),
+                    strokeWidth = 3.dp.toPx(),
+                    cap = StrokeCap.Round,
+                )
+            }
+        }
+        Text(
+            text = formatPercent(percent),
+            fontSize = 15.sp,
+            fontWeight = FontWeight.Bold,
+            color = textColor,
+            maxLines = 1,
+        )
     }
 }
 
@@ -225,7 +290,7 @@ private fun MessagePreview(
     ) {
         Text(
             text = state.primaryText,
-            fontSize = if (isCompact) 10.sp else 12.sp,
+            fontSize = if (isCompact) 10.sp else 14.sp,
             fontWeight = FontWeight.Bold,
             color = textColor,
             textAlign = TextAlign.Center,
@@ -283,7 +348,7 @@ private fun WidgetContainer(
 ) {
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(24.dp))
+            .clip(RoundedCornerShape(38.dp))
             .background(bgColor)
             .padding(horizontal = horizontalPadding, vertical = verticalPadding),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -302,6 +367,7 @@ private fun PodItemRow(
     textColor: Color,
     iconTint: ColorFilter,
     iconSize: Int = 20,
+    percentSize: Int = 18,
     estimate: String? = null,
     estimateBelow: Boolean = false,
     modifier: Modifier = Modifier,
@@ -314,16 +380,17 @@ private fun PodItemRow(
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            // Actual illustration image, untinted.
             Image(
                 painter = painterResource(icon),
                 contentDescription = null,
                 modifier = Modifier.size(iconSize.dp),
-                colorFilter = iconTint,
             )
             Text(
                 text = formatPercent(percent) + if (estimateBelow) "" else estimateSuffix(estimate),
-                fontSize = 12.sp,
-                color = textColor,
+                fontSize = percentSize.sp,
+                fontWeight = FontWeight.Bold,
+                color = percentColor(percent, charging, textColor),
                 maxLines = 1,
                 modifier = Modifier.padding(horizontal = 4.dp),
             )
@@ -331,7 +398,7 @@ private fun PodItemRow(
                 Image(
                     painter = painterResource(R.drawable.ic_baseline_power_24),
                     contentDescription = null,
-                    modifier = Modifier.size(20.dp),
+                    modifier = Modifier.size(18.dp),
                     colorFilter = iconTint,
                 )
             }
@@ -339,7 +406,7 @@ private fun PodItemRow(
                 Image(
                     painter = painterResource(R.drawable.ic_baseline_hearing_24),
                     contentDescription = null,
-                    modifier = Modifier.size(20.dp),
+                    modifier = Modifier.size(18.dp),
                     colorFilter = iconTint,
                 )
             }
@@ -348,8 +415,10 @@ private fun PodItemRow(
             Text(
                 text = estimate,
                 fontSize = 12.sp,
-                color = textColor,
+                fontWeight = FontWeight.Medium,
+                color = textColor.copy(alpha = 0.67f),
                 maxLines = 1,
+                modifier = Modifier.padding(start = 4.dp),
             )
         }
     }
@@ -359,8 +428,8 @@ private fun PodItemRow(
 private fun TinyPodItem(
     icon: Int,
     percent: Float,
+    charging: Boolean,
     textColor: Color,
-    iconTint: ColorFilter,
     modifier: Modifier = Modifier,
 ) {
     Row(
@@ -371,14 +440,14 @@ private fun TinyPodItem(
             painter = painterResource(icon),
             contentDescription = null,
             modifier = Modifier.size(14.dp),
-            colorFilter = iconTint,
         )
         Text(
             text = formatPercent(percent),
-            fontSize = 12.sp,
-            color = textColor,
+            fontSize = 13.sp,
+            fontWeight = FontWeight.Bold,
+            color = percentColor(percent, charging, textColor),
             maxLines = 1,
-            modifier = Modifier.padding(start = 2.dp),
+            modifier = Modifier.padding(start = 4.dp),
         )
     }
 }
@@ -391,15 +460,32 @@ private fun DeviceLabel(
     modifier: Modifier = Modifier,
 ) {
     if (visible && label != null) {
-        Text(
-            text = label,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.Bold,
-            color = textColor,
-            textAlign = TextAlign.Center,
-            modifier = modifier,
-        )
+        Box(
+            modifier = modifier
+                .padding(top = 4.dp)
+                .clip(RoundedCornerShape(999.dp))
+                .background(textColor.copy(alpha = 0.12f))
+                .padding(horizontal = 10.dp, vertical = 3.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                text = label,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold,
+                color = textColor,
+                textAlign = TextAlign.Center,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
     }
+}
+
+private fun percentColor(percent: Float, charging: Boolean, fallback: Color): Color = when {
+    charging || !isKnownBattery(percent) -> fallback
+    percent <= 0.10f -> Color(0xFFFF3B30)
+    percent <= 0.20f -> Color(0xFFFF9500)
+    else -> fallback
 }
 
 private fun formatPercent(percent: Float): String =

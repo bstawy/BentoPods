@@ -38,11 +38,11 @@ sealed class AncWidgetRenderState {
         fun previewActive(
             context: Context,
             theme: WidgetTheme = WidgetTheme.DEFAULT,
-            @ColorInt bgColor: Int = 0xFFFFFFFF.toInt(),
-            @ColorInt textColor: Int = 0xFF1E1E1E.toInt(),
-            @ColorInt iconColor: Int = 0xFF1E1E1E.toInt(),
-            @ColorInt activeColor: Int = 0xFFCCE5FF.toInt(),
-            @ColorInt onActiveColor: Int = 0xFF001E30.toInt(),
+            @ColorInt bgColor: Int = 0xFFEFF7E4.toInt(), // Carefold.BgTop
+            @ColorInt textColor: Int = 0xFF14201A.toInt(), // Carefold.Ink
+            @ColorInt iconColor: Int = 0xFF1F7A72.toInt(), // Carefold.Teal
+            @ColorInt activeColor: Int = 0xFFC8F542.toInt(), // Carefold.Lime
+            @ColorInt onActiveColor: Int = 0xFF14201A.toInt(), // Carefold.Ink
             layout: AncLayout = AncLayout.GRID_2X2,
             modes: List<AapSetting.AncMode.Value> = AapSetting.AncMode.Value.entries,
             activeMode: AapSetting.AncMode.Value = AapSetting.AncMode.Value.ON,

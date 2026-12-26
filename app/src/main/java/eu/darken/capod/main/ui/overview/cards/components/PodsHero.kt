@@ -10,6 +10,7 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -30,6 +31,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -41,7 +43,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 
 /**
- * Apple-inspired Home hero: per-model AirPods artwork floats directly on the clean card surface
+ * Carefold Home hero: per-model AirPods artwork (Image, untinted) on the lime-mint gradient
  * with a diffused ground shadow and gentle living 3D motion when connected.
  */
 @Composable
@@ -97,7 +99,9 @@ fun PodsIllustrationHero(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(vertical = 8.dp)
+            .clip(CarefoldCardShape)
+            .background(carefoldHeroBrush())
+            .padding(horizontal = 12.dp, vertical = 14.dp)
             .alpha(if (isLive) 1f else 0.65f),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {

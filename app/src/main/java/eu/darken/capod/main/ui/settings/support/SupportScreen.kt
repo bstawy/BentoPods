@@ -3,7 +3,10 @@ package eu.darken.capod.main.ui.settings.support
 import android.content.Intent
 import android.text.format.DateUtils
 import android.text.format.Formatter
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -59,7 +62,6 @@ import eu.darken.capod.common.PrivacyPolicy
 import eu.darken.capod.common.SystemTimeSource
 import eu.darken.capod.common.WebpageTool
 import eu.darken.capod.common.compose.ConfirmationDialog
-import eu.darken.capod.common.compose.BentoIcons
 import eu.darken.capod.common.compose.Preview2
 import eu.darken.capod.common.compose.PreviewWrapper
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -69,7 +71,14 @@ import eu.darken.capod.common.debug.recording.ui.RecorderConsentDialog
 import eu.darken.capod.common.error.ErrorEventHandler
 import eu.darken.capod.common.navigation.NavigationEventHandler
 import eu.darken.capod.common.settings.SettingsBaseItem
-import eu.darken.capod.common.settings.SettingsSection
+import eu.darken.capod.main.ui.settings.CarefoldBackButton
+import eu.darken.capod.main.ui.settings.CarefoldGradientBackground
+import eu.darken.capod.main.ui.settings.CarefoldHugeTitle
+import eu.darken.capod.main.ui.settings.CarefoldSection
+import eu.darken.capod.main.ui.settings.carefoldIsDark
+import eu.darken.capod.common.theming.Carefold
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 
 private sealed interface SupportDialog {
     data object Consent : SupportDialog
@@ -129,6 +138,8 @@ fun SupportScreenHost(vm: SupportViewModel = hiltViewModel()) {
 
         is SupportDialog.ShortRecordingWarning -> {
             AlertDialog(
+                shape = RoundedCornerShape(Carefold.CardRadius),
+                containerColor = if (carefoldIsDark()) Carefold.DarkCard else Color.White,
                 onDismissRequest = { dialog = null },
                 title = { Text(text = stringResource(R.string.debug_debuglog_short_recording_title)) },
                 text = { Text(text = stringResource(R.string.debug_debuglog_short_recording_message)) },
@@ -216,31 +227,20 @@ fun SupportScreen(
     val context = LocalContext.current
     var showSessionsSheet by remember { mutableStateOf(false) }
 
+    CarefoldGradientBackground {
     Scaffold(
         modifier = modifier,
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = Color.Transparent,
         topBar = {
             TopAppBar(
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.background,
+                    containerColor = Color.Transparent,
                 ),
                 title = {
-                    // BentoPods: iOS large title (mirrors DeviceSettingsScreen).
-                    Text(
-                        text = stringResource(R.string.settings_support_label),
-                        style = MaterialTheme.typography.headlineLarge,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
+                    CarefoldHugeTitle(text = stringResource(R.string.settings_support_label))
                 },
                 navigationIcon = {
-                    IconButton(onClick = onNavigateUp) {
-                        Icon(
-                            imageVector = BentoIcons.ChevronLeft,
-                            contentDescription = null,
-                        )
-                    }
+                    CarefoldBackButton(onClick = onNavigateUp)
                 },
             )
         },
@@ -260,7 +260,7 @@ fun SupportScreen(
                 }
             }
             item {
-                SettingsSection(title = stringResource(R.string.settings_category_gethelp_label)) {
+                CarefoldSection(title = stringResource(R.string.settings_category_gethelp_label)) {
                     SettingsBaseItem(
                         title = stringResource(R.string.settings_wiki_label),
                         subtitle = stringResource(R.string.settings_wiki_description),
@@ -291,7 +291,7 @@ fun SupportScreen(
                 }
             }
             item {
-                SettingsSection(title = stringResource(R.string.settings_category_debug_label)) {
+                CarefoldSection(title = stringResource(R.string.settings_category_debug_label)) {
                     SettingsBaseItem(
                         title = if (state.isRecording) {
                             stringResource(R.string.debug_debuglog_stop_action)
@@ -335,6 +335,7 @@ fun SupportScreen(
             item { Spacer(modifier = Modifier.height(16.dp)) }
         }
     }
+    }
 
     if (showSessionsSheet) {
         DebugSessionsBottomSheet(
@@ -375,6 +376,8 @@ private fun DebugSessionsBottomSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
+        shape = RoundedCornerShape(Carefold.SheetRadius),
+        containerColor = if (carefoldIsDark()) Carefold.DarkCard else Carefold.BgTop,
     ) {
         Column(modifier = Modifier.padding(bottom = 24.dp)) {
             Row(
@@ -386,10 +389,11 @@ private fun DebugSessionsBottomSheet(
             ) {
                 Text(
                     text = stringResource(R.string.support_debuglog_sessions_label),
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
                 )
                 if (sessions.any { it !is DebugSession.Recording }) {
-                    IconButton(onClick = onClearAll) {
+                    IconButton(onClick = onClearAll, modifier = Modifier.clip(CircleShape).background(if (carefoldIsDark()) Carefold.DarkTeal else Color.White)) {
                         Icon(
                             painter = painterResource(R.drawable.ic_delete_sweep_24),
                             contentDescription = stringResource(R.string.support_debuglog_clear_action),
@@ -503,7 +507,7 @@ private fun SessionRow(
         // Trailing action
         when (session) {
             is DebugSession.Recording -> {
-                IconButton(onClick = onStop) {
+                IconButton(onClick = onStop, modifier = Modifier.clip(CircleShape).background(if (carefoldIsDark()) Carefold.DarkTeal else Color.White)) {
                     Icon(
                         imageVector = Icons.TwoTone.Cancel,
                         contentDescription = null,
@@ -517,7 +521,7 @@ private fun SessionRow(
             }
 
             is DebugSession.Ready -> {
-                IconButton(onClick = onDelete) {
+                IconButton(onClick = onDelete, modifier = Modifier.clip(CircleShape).background(if (carefoldIsDark()) Carefold.DarkTeal else Color.White)) {
                     Icon(
                         imageVector = Icons.TwoTone.Delete,
                         contentDescription = null,
@@ -527,7 +531,7 @@ private fun SessionRow(
             }
 
             is DebugSession.Failed -> {
-                IconButton(onClick = onDelete) {
+                IconButton(onClick = onDelete, modifier = Modifier.clip(CircleShape).background(if (carefoldIsDark()) Carefold.DarkTeal else Color.White)) {
                     Icon(
                         imageVector = Icons.TwoTone.Delete,
                         contentDescription = null,

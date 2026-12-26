@@ -7,27 +7,26 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import eu.darken.capod.R
-import eu.darken.capod.common.compose.BentoIcons
 import eu.darken.capod.common.compose.Preview2
 import eu.darken.capod.common.compose.PreviewWrapper
 import eu.darken.capod.common.error.ErrorEventHandler
 import eu.darken.capod.common.navigation.NavigationEventHandler
 import eu.darken.capod.common.settings.SettingsBaseItem
-import eu.darken.capod.common.settings.SettingsSection
+import eu.darken.capod.main.ui.settings.CarefoldBackButton
+import eu.darken.capod.main.ui.settings.CarefoldGradientBackground
+import eu.darken.capod.main.ui.settings.CarefoldHugeTitle
+import eu.darken.capod.main.ui.settings.CarefoldSection
+import androidx.compose.ui.graphics.Color
 
 @Composable
 fun AcknowledgementsScreenHost(vm: AcknowledgementsViewModel = hiltViewModel()) {
@@ -46,31 +45,20 @@ fun AcknowledgementsScreen(
     onOpenUrl: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    CarefoldGradientBackground {
     Scaffold(
         modifier = modifier,
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = Color.Transparent,
         topBar = {
             TopAppBar(
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.background,
+                    containerColor = Color.Transparent,
                 ),
                 title = {
-                    // BentoPods: iOS large title (mirrors DeviceSettingsScreen).
-                    Text(
-                        text = stringResource(R.string.settings_acknowledgements_label),
-                        style = MaterialTheme.typography.headlineLarge,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
+                    CarefoldHugeTitle(text = stringResource(R.string.settings_acknowledgements_label))
                 },
                 navigationIcon = {
-                    IconButton(onClick = onNavigateUp) {
-                        Icon(
-                            imageVector = BentoIcons.ChevronLeft,
-                            contentDescription = null,
-                        )
-                    }
+                    CarefoldBackButton(onClick = onNavigateUp)
                 },
             )
         },
@@ -80,7 +68,7 @@ fun AcknowledgementsScreen(
             contentPadding = innerPadding,
         ) {
             item {
-                SettingsSection(title = stringResource(R.string.general_thank_you_label)) {
+                CarefoldSection(title = stringResource(R.string.general_thank_you_label)) {
                     // BentoPods: upstream attribution (GPL-3.0 fork credit).
                     SettingsBaseItem(
                         title = "CAPod by d4rken-org",
@@ -138,7 +126,7 @@ fun AcknowledgementsScreen(
                 }
             }
             item {
-                SettingsSection(title = stringResource(R.string.settings_licenses_label)) {
+                CarefoldSection(title = stringResource(R.string.settings_licenses_label)) {
                     SettingsBaseItem(
                         title = "Material Design Icons",
                         subtitle = "materialdesignicons.com (SIL Open Font License 1.1 / Attribution 4.0 International)",
@@ -190,6 +178,7 @@ fun AcknowledgementsScreen(
             }
             item { Spacer(modifier = Modifier.height(16.dp)) }
         }
+    }
     }
 }
 

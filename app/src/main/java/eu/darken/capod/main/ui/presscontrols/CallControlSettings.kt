@@ -2,6 +2,7 @@ package eu.darken.capod.main.ui.presscontrols
 
 import eu.darken.capod.main.ui.devicesettings.components.SettingsCompoundHeader
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -21,12 +22,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import eu.darken.capod.R
 import eu.darken.capod.common.compose.Preview2
 import eu.darken.capod.common.compose.PreviewWrapper
+import eu.darken.capod.common.theming.Carefold
 import eu.darken.capod.pods.core.apple.aap.protocol.AapSetting
 
 @Composable
@@ -37,13 +42,13 @@ fun CallControlSettings(
 ) {
     val optionASelected = current.endCall == AapSetting.EndCallMuteMic.EndCallMode.SINGLE_PRESS
 
-    // BentoPods: matches the segmented rows it is grouped with.
+    // Carefold: pale periwinkle bento sub-card, matching the segmented rows.
     Surface(
-        color = MaterialTheme.colorScheme.surface,
-        shape = RoundedCornerShape(20.dp),
-        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+        color = MaterialTheme.colorScheme.secondaryContainer,
+        shape = RoundedCornerShape(Carefold.CardRadius),
+        modifier = Modifier.padding(horizontal = 4.dp, vertical = 6.dp),
     ) {
-        Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp)) {
+        Column(modifier = Modifier.padding(16.dp)) {
             SettingsCompoundHeader(
                 icon = Icons.TwoTone.TouchApp,
                 title = stringResource(R.string.device_settings_end_call_mute_mic_label),
@@ -53,9 +58,7 @@ fun CallControlSettings(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            Column(modifier = Modifier
-                .padding(horizontal = 12.dp,)
-                .selectableGroup()) {
+            Column(modifier = Modifier.selectableGroup()) {
                 CallControlOption(
                     title = stringResource(R.string.device_settings_end_call_mute_mic_option_a_title),
                     subtitle = stringResource(R.string.device_settings_end_call_mute_mic_option_a_subtitle),
@@ -103,13 +106,17 @@ private fun CallControlOption(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .selectable(
+                .selectable(
                 selected = selected,
                 enabled = enabled,
                 role = Role.RadioButton,
                 onClick = { if (!selected) onClick() },
             )
-            .padding(vertical = 4.dp),
+            .clip(RoundedCornerShape(50))
+            .background(
+                if (selected) MaterialTheme.colorScheme.surface else Color.Transparent,
+            )
+            .padding(horizontal = 12.dp, vertical = 8.dp),
     ) {
         RadioButton(
             selected = selected,
@@ -120,6 +127,7 @@ private fun CallControlOption(
             Text(
                 text = title,
                 style = MaterialTheme.typography.bodyMedium,
+                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = if (enabled) 1f else 0.5f),
             )
             Text(

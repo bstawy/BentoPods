@@ -30,7 +30,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bolt
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -46,13 +45,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
@@ -61,8 +56,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -73,16 +66,21 @@ import eu.darken.capod.R
 import eu.darken.capod.common.compose.Preview2
 import eu.darken.capod.common.compose.PreviewWrapper
 import eu.darken.capod.common.compose.preview.MockPodDataProvider
+import eu.darken.capod.common.theming.Carefold
 import eu.darken.capod.monitor.core.PodDevice
 import eu.darken.capod.pods.core.apple.PodModel
 import eu.darken.capod.pods.core.apple.ble.formatBatteryPercent
 
-private val AppleSheetShape = RoundedCornerShape(38.dp)
-private val AppleGreen = Color(0xFF34C759)
-private val AppleAmber = Color(0xFFFF9500)
-private val AppleRed = Color(0xFFFF3B30)
-private val AppleSettleEasing = CubicBezierEasing(0.16f, 1f, 0.3f, 1f)
+private val CarefoldSheetShape = RoundedCornerShape(Carefold.SheetRadius)
+private val CarefoldAmber = Color(0xFFFF9500)
+private val CarefoldRed = Color(0xFFFF3B30)
+private val CarefoldSettleEasing = CubicBezierEasing(0.16f, 1f, 0.3f, 1f)
 
+/**
+ * Carefold case-open popup (mockups v4): gradient bottom sheet with uniform
+ * radius, white "Connected" pill, the actual illustration trio with huge
+ * percentages underneath (never Left/Right/Case text), and a lime pill Close.
+ */
 @Composable
 fun PopUpContent(
     device: PodDevice,
@@ -92,14 +90,10 @@ fun PopUpContent(
     val context = LocalContext.current
     val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
 
-    val cardColor = if (isDark) Color(0xFF1C1C1E) else Color(0xFFFFFFFF)
     val rimColor = if (isDark) Color.White.copy(alpha = 0.11f) else Color.Black.copy(alpha = 0.05f)
-    val closeBgColor = if (isDark) Color(0xFF2C2C2E) else Color(0xFFE5E5EA)
-    val closeIconColor = if (isDark) Color(0xFF98989F) else Color(0xFF8E8E93)
-    val primaryTextColor = if (isDark) Color(0xFFF5F5F7) else Color(0xFF1D1D1F)
-    val secondaryTextColor = if (isDark) Color(0xFF98989F) else Color(0xFF86868B)
+    val primaryTextColor = if (isDark) Color(0xFFF5F5F7) else Carefold.Ink
+    val secondaryTextColor = if (isDark) Color(0xFF98989F) else Carefold.InkSecondary
 
-    // Staggered Apple entrance states
     var heroEntered by remember { mutableStateOf(false) }
     var batteriesEntered by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
@@ -109,25 +103,16 @@ fun PopUpContent(
 
     val heroEntrance by animateFloatAsState(
         targetValue = if (heroEntered) 1f else 0f,
-        animationSpec = spring(
-            dampingRatio = 0.78f,
-            stiffness = 260f,
-        ),
-        label = "appleHeroEntrance",
+        animationSpec = spring(dampingRatio = 0.78f, stiffness = 260f),
+        label = "carefoldHeroEntrance",
     )
-
     val batteryEntrance by animateFloatAsState(
         targetValue = if (batteriesEntered) 1f else 0f,
-        animationSpec = tween(
-            durationMillis = 420,
-            delayMillis = 120,
-            easing = AppleSettleEasing,
-        ),
-        label = "appleBatteryEntrance",
+        animationSpec = tween(durationMillis = 420, delayMillis = 120, easing = CarefoldSettleEasing),
+        label = "carefoldBatteryEntrance",
     )
 
-    // Continuous living Apple-style 3D float & subtle yaw rotation showcase
-    val infiniteTransition = rememberInfiniteTransition(label = "appleFloat")
+    val infiniteTransition = rememberInfiniteTransition(label = "carefoldFloat")
     val floatPhase by infiniteTransition.animateFloat(
         initialValue = 0f,
         targetValue = 1f,
@@ -156,8 +141,6 @@ fun PopUpContent(
         label = "ledPulse",
     )
 
-    val closeLabel = stringResource(R.string.general_close_action)
-
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -168,23 +151,110 @@ fun PopUpContent(
                 .fillMaxWidth()
                 .shadow(
                     elevation = if (isDark) 28.dp else 22.dp,
-                    shape = AppleSheetShape,
+                    shape = CarefoldSheetShape,
                     ambientColor = Color.Black.copy(alpha = if (isDark) 0.55f else 0.18f),
                     spotColor = Color.Black.copy(alpha = if (isDark) 0.65f else 0.22f),
                 ),
-            shape = AppleSheetShape,
-            color = cardColor,
+            shape = CarefoldSheetShape,
+            color = if (isDark) Carefold.DarkBgTop else Carefold.BgTop,
             border = BorderStroke(0.5.dp, rimColor),
         ) {
-            Box(modifier = Modifier.fillMaxWidth()) {
-                // Iconic iOS circular close button in top-right corner
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(
+                        if (isDark) Carefold.DarkBackgroundGradient else Carefold.BackgroundGradient,
+                    )
+                    .padding(horizontal = 20.dp)
+                    .padding(top = 20.dp, bottom = 20.dp),
+            ) {
+                // White pill status chip + device label.
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .alpha(0.35f + 0.65f * heroEntrance),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Surface(
+                        color = Color.White,
+                        contentColor = Carefold.Ink,
+                        shape = CircleShape,
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(8.dp)
+                                    .clip(CircleShape)
+                                    .background(Carefold.Teal),
+                            )
+                            Spacer(modifier = Modifier.width(7.dp))
+                            Text(
+                                text = stringResource(R.string.device_settings_status_connected),
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = Carefold.Ink,
+                            )
+                        }
+                    }
+                    Spacer(modifier = Modifier.weight(1f))
+                    Text(
+                        text = device.label?.takeIf { it.isNotBlank() } ?: device.getLabel(context),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = secondaryTextColor,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(start = 12.dp),
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(18.dp))
+
                 Box(
                     modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(top = 14.dp, end = 14.dp)
-                        .size(40.dp)
+                        .fillMaxWidth()
+                        .graphicsLayer {
+                            alpha = batteryEntrance
+                            translationY = (1f - batteryEntrance) * 14.dp.toPx()
+                        },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    when {
+                        device.hasDualPods -> CarefoldDualUnits(
+                            device = device,
+                            entrance = heroEntrance,
+                            floatPhase = floatPhase,
+                            yawPhase = yawPhase,
+                            ledPulse = ledPulse,
+                            isDark = isDark,
+                            primaryTextColor = primaryTextColor,
+                            secondaryTextColor = secondaryTextColor,
+                        )
+
+                        device.model != PodModel.UNKNOWN -> CarefoldSingleUnit(
+                            device = device,
+                            entrance = heroEntrance,
+                            floatPhase = floatPhase,
+                            yawPhase = yawPhase,
+                            isDark = isDark,
+                            primaryTextColor = primaryTextColor,
+                            secondaryTextColor = secondaryTextColor,
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(20.dp))
+
+                // Lime pill Close.
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(54.dp)
                         .clip(CircleShape)
-                        .semantics { contentDescription = closeLabel }
+                        .background(Carefold.Lime)
                         .clickable(
                             role = Role.Button,
                             interactionSource = remember { MutableInteractionSource() },
@@ -193,99 +263,12 @@ fun PopUpContent(
                         ),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .size(30.dp)
-                            .clip(CircleShape)
-                            .background(closeBgColor),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Close,
-                            contentDescription = null,
-                            modifier = Modifier.size(16.dp),
-                            tint = closeIconColor,
-                        )
-                    }
-                }
-
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 24.dp)
-                        .padding(top = 28.dp, bottom = 30.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    // Clean centered Apple device title
                     Text(
-                        text = device.label?.takeIf { it.isNotBlank() } ?: device.getLabel(context),
-                        style = MaterialTheme.typography.headlineSmall.copy(
-                            fontSize = 24.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            letterSpacing = (-0.4).sp,
-                        ),
-                        color = primaryTextColor,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier
-                            .padding(horizontal = 36.dp)
-                            .alpha(0.35f + 0.65f * heroEntrance),
+                        text = stringResource(R.string.general_close_action),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = Carefold.Ink,
                     )
-
-                    Spacer(modifier = Modifier.height(22.dp))
-
-                    // Living 3D-perspective hero artwork stage (pure card surface, no gray box)
-                    when {
-                        device.hasDualPods -> AppleDualHeroStage(
-                            leftPodIcon = device.leftPodIcon,
-                            caseIcon = if (device.hasCase) device.caseIcon else null,
-                            rightPodIcon = device.rightPodIcon,
-                            isCaseCharging = device.isCaseCharging ?: false,
-                            entrance = heroEntrance,
-                            floatPhase = floatPhase,
-                            yawPhase = yawPhase,
-                            ledPulse = ledPulse,
-                            isDark = isDark,
-                        )
-
-                        device.model != PodModel.UNKNOWN -> AppleSingleHeroStage(
-                            iconRes = device.iconRes,
-                            entrance = heroEntrance,
-                            floatPhase = floatPhase,
-                            yawPhase = yawPhase,
-                            isDark = isDark,
-                        )
-                    }
-
-                    Spacer(modifier = Modifier.height(22.dp))
-
-                    // Staggered Apple horizontal battery section
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .graphicsLayer {
-                                alpha = batteryEntrance
-                                translationY = (1f - batteryEntrance) * 14.dp.toPx()
-                            },
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        when {
-                            device.hasDualPods -> AppleDualBatteryRow(
-                                device = device,
-                                primaryTextColor = primaryTextColor,
-                                secondaryTextColor = secondaryTextColor,
-                                isDark = isDark,
-                            )
-
-                            device.model != PodModel.UNKNOWN -> AppleSingleBatteryRow(
-                                device = device,
-                                primaryTextColor = primaryTextColor,
-                                secondaryTextColor = secondaryTextColor,
-                                isDark = isDark,
-                            )
-                        }
-                    }
                 }
             }
         }
@@ -293,16 +276,15 @@ fun PopUpContent(
 }
 
 @Composable
-private fun AppleDualHeroStage(
-    leftPodIcon: Int,
-    caseIcon: Int?,
-    rightPodIcon: Int,
-    isCaseCharging: Boolean,
+private fun CarefoldDualUnits(
+    device: PodDevice,
     entrance: Float,
     floatPhase: Float,
     yawPhase: Float,
     ledPulse: Float,
     isDark: Boolean,
+    primaryTextColor: Color,
+    secondaryTextColor: Color,
 ) {
     val density = LocalDensity.current.density
     val baseBob = (floatPhase - 0.5f) * 6f
@@ -325,89 +307,77 @@ private fun AppleDualHeroStage(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(128.dp),
-            horizontalArrangement = Arrangement.Center,
-            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceEvenly,
+            verticalAlignment = Alignment.Bottom,
         ) {
-            // Left earbud — floats slightly higher & offset out-of-phase for natural depth
-            Image(
-                painter = painterResource(leftPodIcon),
-                contentDescription = null,
+            CarefoldUnit(
+                iconRes = device.leftPodIcon,
+                iconSize = 76.dp,
+                batteryPercent = device.batteryLeft,
+                isCharging = device.isLeftPodCharging ?: false,
+                isInEar = device.isLeftInEar ?: false,
+                primaryTextColor = primaryTextColor,
+                secondaryTextColor = secondaryTextColor,
+                isDark = isDark,
                 modifier = Modifier
-                    .size(84.dp)
+                    .weight(1f)
                     .graphicsLayer {
                         translationY = (entranceLift + baseBob * 1.15f - 4f) * density
                         translationX = ((1f - entrance) * 16f) * density
-                        rotationZ = -3f + yawPhase * 2f
                     },
-                contentScale = ContentScale.Fit,
+                imageModifier = Modifier.graphicsLayer { rotationZ = -3f + yawPhase * 2f },
             )
-
-            if (caseIcon != null) {
-                Spacer(modifier = Modifier.width(4.dp))
-                Box(contentAlignment = Alignment.BottomCenter) {
-                    Image(
-                        painter = painterResource(caseIcon),
-                        contentDescription = null,
-                        modifier = Modifier
-                            .size(112.dp)
-                            .graphicsLayer {
-                                translationY = (entranceLift + baseBob * 0.7f + 4f) * density
-                            },
-                        contentScale = ContentScale.Fit,
-                    )
-                    // Subtle glowing green charging LED indicator when case is charging
-                    if (isCaseCharging) {
-                        Box(
-                            modifier = Modifier
-                                .offset(y = (-6).dp)
-                                .size(7.dp)
-                                .alpha(ledPulse)
-                                .shadow(6.dp, CircleShape, ambientColor = AppleGreen, spotColor = AppleGreen)
-                                .clip(CircleShape)
-                                .background(AppleGreen),
-                        )
-                    }
-                }
-                Spacer(modifier = Modifier.width(4.dp))
-            } else {
-                Spacer(modifier = Modifier.width(24.dp))
+            if (device.hasCase) {
+                CarefoldUnit(
+                    iconRes = device.caseIcon,
+                    iconSize = 96.dp,
+                    batteryPercent = device.batteryCase,
+                    isCharging = device.isCaseCharging ?: false,
+                    isInEar = false,
+                    showLed = device.isCaseCharging ?: false,
+                    ledPulse = ledPulse,
+                    primaryTextColor = primaryTextColor,
+                    secondaryTextColor = secondaryTextColor,
+                    isDark = isDark,
+                    modifier = Modifier
+                        .weight(1f)
+                        .graphicsLayer {
+                            translationY = (entranceLift + baseBob * 0.7f + 4f) * density
+                        },
+                )
             }
-
-            // Right earbud — mirrors left bud entrance & phase
-            Image(
-                painter = painterResource(rightPodIcon),
-                contentDescription = null,
+            CarefoldUnit(
+                iconRes = device.rightPodIcon,
+                iconSize = 76.dp,
+                batteryPercent = device.batteryRight,
+                isCharging = device.isRightPodCharging ?: false,
+                isInEar = device.isRightInEar ?: false,
+                primaryTextColor = primaryTextColor,
+                secondaryTextColor = secondaryTextColor,
+                isDark = isDark,
                 modifier = Modifier
-                    .size(84.dp)
+                    .weight(1f)
                     .graphicsLayer {
                         translationY = (entranceLift - baseBob * 0.85f - 4f) * density
                         translationX = ((1f - entrance) * -16f) * density
-                        rotationZ = 3f - yawPhase * 2f
                     },
-                contentScale = ContentScale.Fit,
+                imageModifier = Modifier.graphicsLayer { rotationZ = 3f - yawPhase * 2f },
             )
         }
-
-        // Soft diffused ground shadow breathing inversely with float height
-        GroundShadow(
-            width = 196.dp,
-            height = 14.dp,
-            scale = shadowScale,
-            alpha = shadowAlpha,
-        )
+        GroundShadow(width = 196.dp, height = 14.dp, scale = shadowScale, alpha = shadowAlpha)
     }
 }
 
 @Composable
-private fun AppleSingleHeroStage(
-    iconRes: Int,
+private fun CarefoldSingleUnit(
+    device: PodDevice,
     entrance: Float,
     floatPhase: Float,
     yawPhase: Float,
     isDark: Boolean,
+    primaryTextColor: Color,
+    secondaryTextColor: Color,
 ) {
     val density = LocalDensity.current.density
     val baseBob = (floatPhase - 0.5f) * 7f
@@ -429,27 +399,106 @@ private fun AppleSingleHeroStage(
             },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Box(
-            modifier = Modifier.height(142.dp),
-            contentAlignment = Alignment.Center,
-        ) {
+        CarefoldUnit(
+            iconRes = device.iconRes,
+            iconSize = 124.dp,
+            batteryPercent = device.batteryHeadset,
+            isCharging = device.isHeadsetBeingCharged ?: false,
+            isInEar = device.isBeingWorn ?: false,
+            primaryTextColor = primaryTextColor,
+            secondaryTextColor = secondaryTextColor,
+            isDark = isDark,
+            modifier = Modifier.graphicsLayer {
+                translationY = (entranceLift + baseBob) * density
+            },
+        )
+        GroundShadow(width = 128.dp, height = 14.dp, scale = shadowScale, alpha = shadowAlpha)
+    }
+}
+
+/** One illustration with its huge percentage and status underneath. */
+@Composable
+private fun CarefoldUnit(
+    iconRes: Int,
+    iconSize: Dp,
+    batteryPercent: Float,
+    isCharging: Boolean,
+    isInEar: Boolean,
+    primaryTextColor: Color,
+    secondaryTextColor: Color,
+    isDark: Boolean,
+    modifier: Modifier = Modifier,
+    imageModifier: Modifier = Modifier,
+    showLed: Boolean = false,
+    ledPulse: Float = 1f,
+) {
+    val context = LocalContext.current
+    val percentColor = when {
+        batteryPercent in 0f..0.10f && !isCharging -> CarefoldRed
+        batteryPercent in 0f..0.20f && !isCharging -> CarefoldAmber
+        else -> primaryTextColor
+    }
+    Column(
+        modifier = modifier,
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(modifier = imageModifier, contentAlignment = Alignment.BottomCenter) {
+            // Actual illustration image, untinted.
             Image(
                 painter = painterResource(iconRes),
                 contentDescription = null,
-                modifier = Modifier
-                    .size(134.dp)
-                    .graphicsLayer {
-                        translationY = (entranceLift + baseBob) * density
-                    },
+                modifier = Modifier.size(iconSize),
                 contentScale = ContentScale.Fit,
             )
+            if (showLed) {
+                Box(
+                    modifier = Modifier
+                        .offset(y = (-6).dp)
+                        .size(7.dp)
+                        .alpha(ledPulse)
+                        .shadow(6.dp, CircleShape, ambientColor = Carefold.Mint, spotColor = Carefold.Mint)
+                        .clip(CircleShape)
+                        .background(if (isDark) Carefold.Lime else Carefold.Teal),
+                )
+            }
         }
-
-        GroundShadow(
-            width = 128.dp,
-            height = 14.dp,
-            scale = shadowScale,
-            alpha = shadowAlpha,
+        Spacer(modifier = Modifier.height(4.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = formatBatteryPercent(context, batteryPercent),
+                style = MaterialTheme.typography.headlineMedium.copy(
+                    fontSize = 30.sp,
+                    lineHeight = 32.sp,
+                    letterSpacing = (-0.6).sp,
+                    fontFeatureSettings = "tnum",
+                ),
+                fontWeight = FontWeight.Bold,
+                color = percentColor,
+                maxLines = 1,
+                textAlign = TextAlign.Center,
+            )
+            if (isCharging) {
+                Icon(
+                    imageVector = Icons.Rounded.Bolt,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                    tint = if (isDark) Carefold.Lime else Carefold.Teal,
+                )
+            }
+        }
+        // Fixed-height status line so the trio stays aligned.
+        Text(
+            text = when {
+                isCharging -> stringResource(R.string.pods_charging_label).uppercase()
+                isInEar -> stringResource(R.string.pods_inear_label).uppercase()
+                else -> " "
+            },
+            style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.8.sp),
+            fontWeight = FontWeight.Bold,
+            color = secondaryTextColor,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            textAlign = TextAlign.Center,
         )
     }
 }
@@ -480,257 +529,6 @@ private fun GroundShadow(
             topLeft = Offset.Zero,
             size = size,
         )
-    }
-}
-
-@Composable
-private fun AppleDualBatteryRow(
-    device: PodDevice,
-    primaryTextColor: Color,
-    secondaryTextColor: Color,
-    isDark: Boolean,
-) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceEvenly,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        AppleBatteryItem(
-            badgeLabel = "L",
-            miniIconRes = null,
-            batteryPercent = device.batteryLeft,
-            isCharging = device.isLeftPodCharging ?: false,
-            primaryTextColor = primaryTextColor,
-            secondaryTextColor = secondaryTextColor,
-            isDark = isDark,
-            modifier = Modifier.weight(1f),
-        )
-
-        if (device.hasCase) {
-            AppleBatteryItem(
-                badgeLabel = null,
-                miniIconRes = device.caseIcon,
-                batteryPercent = device.batteryCase,
-                isCharging = device.isCaseCharging ?: false,
-                primaryTextColor = primaryTextColor,
-                secondaryTextColor = secondaryTextColor,
-                isDark = isDark,
-                modifier = Modifier.weight(1f),
-            )
-        }
-
-        AppleBatteryItem(
-            badgeLabel = "R",
-            miniIconRes = null,
-            batteryPercent = device.batteryRight,
-            isCharging = device.isRightPodCharging ?: false,
-            primaryTextColor = primaryTextColor,
-            secondaryTextColor = secondaryTextColor,
-            isDark = isDark,
-            modifier = Modifier.weight(1f),
-        )
-    }
-}
-
-@Composable
-private fun AppleSingleBatteryRow(
-    device: PodDevice,
-    primaryTextColor: Color,
-    secondaryTextColor: Color,
-    isDark: Boolean,
-) {
-    AppleBatteryItem(
-        badgeLabel = null,
-        miniIconRes = null,
-        batteryPercent = device.batteryHeadset,
-        isCharging = device.isHeadsetBeingCharged ?: false,
-        primaryTextColor = primaryTextColor,
-        secondaryTextColor = secondaryTextColor,
-        isDark = isDark,
-    )
-}
-
-@Composable
-private fun AppleBatteryItem(
-    badgeLabel: String?,
-    miniIconRes: Int?,
-    batteryPercent: Float,
-    isCharging: Boolean,
-    primaryTextColor: Color,
-    secondaryTextColor: Color,
-    isDark: Boolean,
-    modifier: Modifier = Modifier,
-) {
-    val context = LocalContext.current
-    val badgeBg = if (isDark) Color(0xFF2C2C2E) else Color(0xFFF2F2F7)
-
-    Column(
-        modifier = modifier,
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        // Subtle Apple-style part identifier above the battery bar (L/R pill or mini case silhouette)
-        if (badgeLabel != null) {
-            Box(
-                modifier = Modifier
-                    .size(20.dp)
-                    .clip(CircleShape)
-                    .background(badgeBg),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = badgeLabel,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = secondaryTextColor,
-                    lineHeight = 11.sp,
-                )
-            }
-            Spacer(modifier = Modifier.height(7.dp))
-        } else if (miniIconRes != null) {
-            Image(
-                painter = painterResource(miniIconRes),
-                contentDescription = null,
-                modifier = Modifier.size(20.dp),
-                contentScale = ContentScale.Fit,
-            )
-            Spacer(modifier = Modifier.height(7.dp))
-        }
-
-        // Authentic iOS horizontal battery glyph with animated fill & charging bolt
-        AppleBatteryBar(
-            percent = batteryPercent,
-            isCharging = isCharging,
-            isDark = isDark,
-        )
-
-        Spacer(modifier = Modifier.height(6.dp))
-
-        // Tabular percentage matching SF Pro numerals
-        Text(
-            text = formatBatteryPercent(context, batteryPercent),
-            style = MaterialTheme.typography.titleMedium.copy(
-                fontSize = 16.sp,
-                fontWeight = FontWeight.SemiBold,
-                letterSpacing = (-0.2).sp,
-                fontFeatureSettings = "tnum",
-            ),
-            color = primaryTextColor,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            textAlign = TextAlign.Center,
-        )
-    }
-}
-
-/**
- * Authentic iOS horizontal battery glyph: crisp rounded capsule, right terminal nub,
- * smooth animated fill bar, and optional charging lightning bolt overlay.
- */
-@Composable
-private fun AppleBatteryBar(
-    percent: Float,
-    isCharging: Boolean,
-    isDark: Boolean,
-    modifier: Modifier = Modifier,
-) {
-    val isKnown = percent >= 0f && percent <= 1f
-    val targetFraction = if (isKnown) percent.coerceIn(0f, 1f) else 0f
-
-    val animatedFill by animateFloatAsState(
-        targetValue = targetFraction,
-        animationSpec = tween(
-            durationMillis = 680,
-            delayMillis = 150,
-            easing = AppleSettleEasing,
-        ),
-        label = "appleBatteryFill",
-    )
-
-    val fillColor = when {
-        !isKnown -> Color.Transparent
-        isCharging -> AppleGreen
-        percent <= 0.10f -> AppleRed
-        percent <= 0.20f -> AppleAmber
-        else -> AppleGreen
-    }
-    val outlineColor = if (isDark) Color.White.copy(alpha = 0.28f) else Color.Black.copy(alpha = 0.22f)
-    val trackColor = if (isDark) Color.White.copy(alpha = 0.10f) else Color.Black.copy(alpha = 0.06f)
-    val boltTint = if (isCharging) {
-        if (isDark) Color.Black else Color.White
-    } else {
-        Color.Transparent
-    }
-
-    Box(
-        modifier = modifier
-            .width(38.dp)
-            .height(16.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Canvas(modifier = Modifier.matchParentSize()) {
-            val strokePx = 1.3.dp.toPx()
-            val nubWidth = 2.6.dp.toPx()
-            val nubHeight = size.height * 0.40f
-            val nubGap = 1.5.dp.toPx()
-            val bodyWidth = size.width - nubWidth - nubGap
-            val corner = 4.2.dp.toPx()
-
-            // Track background
-            drawRoundRect(
-                color = trackColor,
-                topLeft = Offset(strokePx / 2f, strokePx / 2f),
-                size = Size(bodyWidth - strokePx, size.height - strokePx),
-                cornerRadius = CornerRadius(corner, corner),
-            )
-
-            // Crisp battery shell outline
-            drawRoundRect(
-                color = outlineColor,
-                topLeft = Offset(strokePx / 2f, strokePx / 2f),
-                size = Size(bodyWidth - strokePx, size.height - strokePx),
-                cornerRadius = CornerRadius(corner, corner),
-                style = Stroke(width = strokePx),
-            )
-
-            // Positive terminal nub on right
-            val nubPath = Path().apply {
-                addRoundRect(
-                    androidx.compose.ui.geometry.RoundRect(
-                        left = bodyWidth + nubGap,
-                        top = (size.height - nubHeight) / 2f,
-                        right = bodyWidth + nubGap + nubWidth,
-                        bottom = (size.height + nubHeight) / 2f,
-                        topRightCornerRadius = CornerRadius(2.dp.toPx(), 2.dp.toPx()),
-                        bottomRightCornerRadius = CornerRadius(2.dp.toPx(), 2.dp.toPx()),
-                    )
-                )
-            }
-            drawPath(path = nubPath, color = outlineColor)
-
-            // Animated inner fill level
-            if (isKnown && animatedFill > 0.01f) {
-                val inset = strokePx + 1.4.dp.toPx()
-                val maxFillWidth = (bodyWidth - inset * 2f).coerceAtLeast(0f)
-                val fillWidth = (maxFillWidth * animatedFill).coerceAtLeast(3.dp.toPx().coerceAtMost(maxFillWidth))
-                drawRoundRect(
-                    color = fillColor,
-                    topLeft = Offset(inset, inset),
-                    size = Size(fillWidth, size.height - inset * 2f),
-                    cornerRadius = CornerRadius(2.4.dp.toPx(), 2.4.dp.toPx()),
-                )
-            }
-        }
-
-        if (isCharging) {
-            Icon(
-                imageVector = Icons.Rounded.Bolt,
-                contentDescription = null,
-                modifier = Modifier
-                    .size(12.dp)
-                    .offset(x = (-1.5).dp),
-                tint = boltTint,
-            )
-        }
     }
 }
 

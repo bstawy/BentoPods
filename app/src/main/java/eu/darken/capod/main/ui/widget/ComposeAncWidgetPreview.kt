@@ -40,20 +40,20 @@ private fun ActiveAncPreview(
 ) {
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(24.dp))
+            .clip(RoundedCornerShape(38.dp))
             .background(Color(state.resolvedBgColor))
             .padding(horizontal = 12.dp, vertical = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        AncGridRow(state.modes.take(2), state.resolvedIconColor, state.resolvedBgColor)
+        AncGridRow(state.modes.take(2), state.resolvedIconColor, state.resolvedActiveColor, state.resolvedOnActiveColor)
         if (state.modes.size > 2) {
-            AncGridRow(state.modes.drop(2), state.resolvedIconColor, state.resolvedBgColor)
+            AncGridRow(state.modes.drop(2), state.resolvedIconColor, state.resolvedActiveColor, state.resolvedOnActiveColor)
         }
         if (state.theme.showDeviceLabel && state.deviceLabel != null) {
             Text(
                 text = state.deviceLabel,
-                fontSize = 10.sp,
+                fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
                 color = Color(state.resolvedTextColor),
                 textAlign = TextAlign.Center,
@@ -67,13 +67,14 @@ private fun ActiveAncPreview(
 private fun AncGridRow(
     items: List<ModeItem>,
     resolvedIconColor: Int,
-    resolvedBgColor: Int,
+    resolvedActiveColor: Int,
+    resolvedOnActiveColor: Int,
 ) {
     Row(
         horizontalArrangement = Arrangement.Center,
     ) {
         items.forEach { item ->
-            AncPreviewButton(item, resolvedIconColor, resolvedBgColor)
+            AncPreviewButton(item, resolvedIconColor, resolvedActiveColor, resolvedOnActiveColor)
         }
     }
 }
@@ -82,22 +83,24 @@ private fun AncGridRow(
 private fun AncPreviewButton(
     item: ModeItem,
     resolvedIconColor: Int,
-    resolvedBgColor: Int,
+    resolvedActiveColor: Int,
+    resolvedOnActiveColor: Int,
 ) {
+    // Mirrors Glance: active mode is a lime circle with ink glyph.
     val bgColor = when (item.state) {
-        ButtonState.ACTIVE -> Color(resolvedIconColor)
-        ButtonState.PENDING -> Color(resolvedIconColor).copy(alpha = 0.6f)
+        ButtonState.ACTIVE -> Color(resolvedActiveColor)
+        ButtonState.PENDING -> Color(resolvedActiveColor).copy(alpha = 0.6f)
         ButtonState.INACTIVE -> Color(resolvedIconColor).copy(alpha = 0.12f)
     }
     val tint = when (item.state) {
-        ButtonState.ACTIVE, ButtonState.PENDING -> Color(resolvedBgColor)
+        ButtonState.ACTIVE, ButtonState.PENDING -> Color(resolvedOnActiveColor)
         ButtonState.INACTIVE -> Color(resolvedIconColor)
     }
     Box(
         modifier = Modifier
             .padding(4.dp)
-            .size(48.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .size(52.dp)
+            .clip(RoundedCornerShape(26.dp))
             .background(bgColor),
         contentAlignment = Alignment.Center,
     ) {
@@ -117,7 +120,7 @@ private fun MessageAncPreview(
 ) {
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(24.dp))
+            .clip(RoundedCornerShape(38.dp))
             .background(Color(state.resolvedBgColor))
             .padding(12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -125,7 +128,7 @@ private fun MessageAncPreview(
     ) {
         Text(
             text = state.primaryText,
-            fontSize = 12.sp,
+            fontSize = 14.sp,
             fontWeight = FontWeight.Bold,
             color = Color(state.resolvedTextColor),
             textAlign = TextAlign.Center,

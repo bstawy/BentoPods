@@ -19,9 +19,7 @@ import androidx.compose.material.icons.twotone.Tune
 import androidx.compose.material.icons.twotone.VisibilityOff
 import androidx.compose.material.icons.automirrored.twotone.ViewList
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -33,19 +31,20 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import eu.darken.capod.R
-import eu.darken.capod.common.compose.BentoIcons
 import eu.darken.capod.common.compose.Preview2
 import eu.darken.capod.common.compose.PreviewWrapper
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import eu.darken.capod.common.error.ErrorEventHandler
 import eu.darken.capod.common.navigation.NavigationEventHandler
 import eu.darken.capod.common.settings.SettingsBaseItem
-import eu.darken.capod.common.settings.SettingsSection
+import eu.darken.capod.main.ui.settings.CarefoldBackButton
+import eu.darken.capod.main.ui.settings.CarefoldGradientBackground
+import eu.darken.capod.main.ui.settings.CarefoldHugeTitle
+import eu.darken.capod.main.ui.settings.CarefoldSection
+import androidx.compose.ui.graphics.Color
 import eu.darken.capod.common.settings.SettingsListPreferenceItem
 import eu.darken.capod.common.settings.SettingsSwitchItem
 import eu.darken.capod.common.settings.ThemeColorSelectorDialog
@@ -103,31 +102,20 @@ fun GeneralSettingsScreen(
     val isMaterialYouActive = state.themeState.style == ThemeStyle.MATERIAL_YOU &&
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
+    CarefoldGradientBackground {
     Scaffold(
         modifier = modifier,
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = Color.Transparent,
         topBar = {
             TopAppBar(
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.background,
+                    containerColor = Color.Transparent,
                 ),
                 title = {
-                    // BentoPods: iOS large title (mirrors DeviceSettingsScreen).
-                    Text(
-                        text = stringResource(R.string.settings_general_label),
-                        style = MaterialTheme.typography.headlineLarge,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
+                    CarefoldHugeTitle(text = stringResource(R.string.settings_general_label))
                 },
                 navigationIcon = {
-                    IconButton(onClick = onNavigateUp) {
-                        Icon(
-                            imageVector = BentoIcons.ChevronLeft,
-                            contentDescription = null,
-                        )
-                    }
+                    CarefoldBackButton(onClick = onNavigateUp)
                 },
             )
         },
@@ -137,7 +125,7 @@ fun GeneralSettingsScreen(
             contentPadding = innerPadding,
         ) {
             item {
-                SettingsSection(title = stringResource(R.string.settings_category_appearance_label)) {
+                CarefoldSection(title = stringResource(R.string.settings_category_appearance_label)) {
                     if (!state.isUpgradeLocked) {
                         SettingsListPreferenceItem(
                             icon = Icons.TwoTone.DarkMode,
@@ -196,7 +184,7 @@ fun GeneralSettingsScreen(
                 }
             }
             item {
-                SettingsSection(title = stringResource(R.string.settings_category_other_label)) {
+                CarefoldSection(title = stringResource(R.string.settings_category_other_label)) {
                     SettingsSwitchItem(
                         icon = Icons.TwoTone.Notifications,
                         title = stringResource(R.string.settings_monitor_connected_notification_label),
@@ -245,7 +233,7 @@ fun GeneralSettingsScreen(
                 }
             }
             item {
-                SettingsSection(title = stringResource(R.string.settings_category_compatibility_options_title)) {
+                CarefoldSection(title = stringResource(R.string.settings_category_compatibility_options_title)) {
                     Text(
                         text = stringResource(R.string.settings_category_compatibility_options_description),
                         style = MaterialTheme.typography.bodySmall,
@@ -282,6 +270,7 @@ fun GeneralSettingsScreen(
             }
             item { Spacer(modifier = Modifier.height(16.dp)) }
         }
+    }
     }
 
     if (showColorDialog) {

@@ -18,13 +18,14 @@ data class WidgetTheme(
         @ColorInt val presetBg: Int?,
         @ColorInt val presetFg: Int?,
     ) {
-        // BentoPods: Apple palette (BentoPalette). MATERIAL_YOU stays dynamic:
-        // resolved colors follow the system light/dark theme at render time.
+        // Carefold palette (mockups v4). MATERIAL_YOU is the default: resolved
+        // colors are Carefold light/dark following the system night mode at
+        // render time (see WidgetRenderStateMapper).
         MATERIAL_YOU(null, null),
-        CLASSIC_DARK(0xFF1C1C1E.toInt(), 0xFFF5F5F7.toInt()),
-        CLASSIC_LIGHT(0xFFFFFFFF.toInt(), 0xFF1D1D1F.toInt()),
-        BLUE(0xFF0071E3.toInt(), 0xFFFFFFFF.toInt()),
-        GREEN(0xFF248A3D.toInt(), 0xFFFFFFFF.toInt()),
+        CLASSIC_DARK(0xFF1E2A22.toInt(), 0xFFF5F5F7.toInt()), // Carefold.DarkCard
+        CLASSIC_LIGHT(0xFFFFFFFF.toInt(), 0xFF14201A.toInt()), // white / Carefold.Ink
+        BLUE(0xFF8B9CF9.toInt(), 0xFFFFFFFF.toInt()), // Carefold.Periwinkle
+        GREEN(0xFFC8F542.toInt(), 0xFF14201A.toInt()), // Carefold.Lime / Ink
         RED(0xFFFF3B30.toInt(), 0xFFFFFFFF.toInt()),
     }
 
@@ -95,6 +96,12 @@ data class WidgetTheme(
             Triple(Preset.BLUE, 0xFF1565C0.toInt(), 0xFFFFFFFF.toInt()),
             Triple(Preset.GREEN, 0xFF2E7D32.toInt(), 0xFFFFFFFF.toInt()),
             Triple(Preset.RED, 0xFFC62828.toInt(), 0xFFFFFFFF.toInt()),
+            // Pre-Carefold Apple-palette presets: stored colors keep rendering,
+            // only the selected chip in the config screen is mapped.
+            Triple(Preset.CLASSIC_DARK, 0xFF1C1C1E.toInt(), 0xFFF5F5F7.toInt()),
+            Triple(Preset.CLASSIC_LIGHT, 0xFFFFFFFF.toInt(), 0xFF1D1D1F.toInt()),
+            Triple(Preset.BLUE, 0xFF0071E3.toInt(), 0xFFFFFFFF.toInt()),
+            Triple(Preset.GREEN, 0xFF248A3D.toInt(), 0xFFFFFFFF.toInt()),
         )
     }
 

@@ -2,11 +2,15 @@ package eu.darken.capod.main.ui.presscontrols
 
 import android.content.Intent
 import android.provider.Settings
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.twotone.RestartAlt
 import androidx.compose.material3.AlertDialog
@@ -29,11 +33,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
@@ -48,6 +55,7 @@ import eu.darken.capod.common.navigation.NavigationEventHandler
 import eu.darken.capod.common.settings.InfoBoxType
 import eu.darken.capod.common.settings.SettingsInfoBox
 import eu.darken.capod.common.settings.SettingsSection
+import eu.darken.capod.common.theming.Carefold
 import eu.darken.capod.monitor.core.PodDevice
 import eu.darken.capod.pods.core.apple.PodModel
 import eu.darken.capod.pods.core.apple.aap.AapPodState
@@ -168,6 +176,8 @@ fun PressControlsScreen(
     if (showResetDialog) {
         AlertDialog(
             onDismissRequest = { showResetDialog = false },
+            shape = RoundedCornerShape(Carefold.CardRadius),
+            containerColor = MaterialTheme.colorScheme.surface,
             confirmButton = {
                 TextButton(onClick = {
                     onReset()
@@ -185,33 +195,60 @@ fun PressControlsScreen(
         )
     }
 
+    // Carefold: pale gradient background (dark variant in dark theme).
+    val carefoldGradient = if (MaterialTheme.colorScheme.background.luminance() < 0.5f) {
+        Carefold.DarkBackgroundGradient
+    } else {
+        Carefold.BackgroundGradient
+    }
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(carefoldGradient),
+    ) {
     Scaffold(
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = Color.Transparent,
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.background,
+                    containerColor = Color.Transparent,
                 ),
                 title = {
-                    // BentoPods: iOS large title.
+                    // Carefold: huge title.
                     Text(
                         text = stringResource(R.string.press_controls_title),
-                        style = MaterialTheme.typography.headlineLarge,
-                        fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.headlineLarge.copy(
+                            fontSize = 34.sp,
+                            lineHeight = 38.sp,
+                            letterSpacing = (-0.6).sp,
+                        ),
+                        fontWeight = FontWeight.ExtraBold,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = onNavigateUp) {
+                    IconButton(
+                        onClick = onNavigateUp,
+                        modifier = Modifier.background(
+                            MaterialTheme.colorScheme.surface,
+                            CircleShape,
+                        ),
+                    ) {
                         Icon(BentoIcons.ChevronLeft, contentDescription = null)
                     }
                 },
                 actions = {
                     // Without Pro the mappings in effect are already the defaults.
                     if (hasStemConfig && state.isPro) {
-                        IconButton(onClick = { showResetDialog = true }) {
+                        IconButton(
+                            onClick = { showResetDialog = true },
+                            modifier = Modifier.background(
+                                MaterialTheme.colorScheme.surface,
+                                CircleShape,
+                            ),
+                        ) {
                             Icon(
                                 imageVector = Icons.TwoTone.RestartAlt,
                                 contentDescription = stringResource(R.string.press_controls_reset_label),
@@ -231,7 +268,7 @@ fun PressControlsScreen(
                     text = stringResource(R.string.press_controls_description),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                    modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
                 )
             }
 
@@ -299,9 +336,10 @@ fun PressControlsScreen(
             }
 
             item("bottom_spacer") {
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(24.dp))
             }
         }
+    }
     }
 }
 
