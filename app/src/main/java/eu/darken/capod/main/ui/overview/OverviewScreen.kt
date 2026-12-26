@@ -9,7 +9,23 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
@@ -20,11 +36,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.twotone.Bluetooth
-import androidx.compose.material.icons.twotone.BluetoothAudio
-import androidx.compose.material.icons.twotone.Sensors
-import androidx.compose.material.icons.twotone.DevicesOther
-import androidx.compose.material.icons.twotone.Settings
 import androidx.compose.material.icons.twotone.Stars
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -32,12 +43,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
-import androidx.compose.foundation.layout.Column
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
@@ -53,7 +58,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
@@ -75,7 +79,6 @@ import eu.darken.capod.common.hasApiLevel
 import eu.darken.capod.common.navigation.NavigationEventHandler
 import eu.darken.capod.common.permissions.Permission
 import eu.darken.capod.common.upgrade.UpgradeRepo
-import eu.darken.capod.common.upgrade.ui.brandTitle
 import eu.darken.capod.main.core.MonitorMode
 import eu.darken.capod.main.ui.overview.cards.BackgroundMonitoringOffCard
 import eu.darken.capod.main.ui.overview.cards.BluetoothDisabledCard
@@ -299,141 +302,171 @@ fun OverviewScreen(
     Scaffold(
         containerColor = Color.Transparent,
         bottomBar = {
+            // Slim dark pill nav, icons only (mockups v4); labels stay as
+            // content descriptions for accessibility.
             Surface(
                 shape = RoundedCornerShape(percent = 50),
                 color = if (carefoldDark()) Carefold.DarkCard else Carefold.Ink,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                modifier = Modifier
+                    .navigationBarsPadding()
+                    .padding(horizontal = 16.dp, vertical = 10.dp),
             ) {
-                NavigationBar(
-                    containerColor = Color.Transparent,
-                    tonalElevation = 0.dp,
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(56.dp)
+                        .padding(horizontal = 26.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    val navColors = NavigationBarItemDefaults.colors(
-                        selectedIconColor = Carefold.Lime,
-                        selectedTextColor = Carefold.Lime,
-                        unselectedIconColor = Color.White.copy(alpha = 0.55f),
-                        unselectedTextColor = Color.White.copy(alpha = 0.55f),
-                        indicatorColor = Color.Transparent,
-                    )
-                    NavigationBarItem(
+                    HomeNavItem(
+                        icon = BentoIcons.Home,
+                        label = stringResource(R.string.nav_home_label),
                         selected = true,
                         onClick = {},
-                        icon = { Icon(BentoIcons.Home, contentDescription = null) },
-                        label = { Text(stringResource(R.string.nav_home_label)) },
-                        colors = navColors,
                     )
-                    NavigationBarItem(
+                    HomeNavItem(
+                        icon = BentoIcons.Headphones,
+                        label = stringResource(R.string.nav_device_label),
                         selected = false,
                         onClick = {
                             val first = state.visibleProfiledDevices.firstOrNull()
                             if (first != null) onDeviceSettings(first) else onManageDevices()
                         },
-                        icon = { Icon(BentoIcons.Headphones, contentDescription = null) },
-                        label = { Text(stringResource(R.string.nav_device_label)) },
-                        colors = navColors,
                     )
-                    NavigationBarItem(
+                    HomeNavItem(
+                        icon = BentoIcons.LayoutGrid,
+                        label = stringResource(R.string.nav_widget_label),
                         selected = false,
                         onClick = onWidgets,
-                        icon = { Icon(BentoIcons.LayoutGrid, contentDescription = null) },
-                        label = { Text(stringResource(R.string.nav_widget_label)) },
-                        colors = navColors,
                     )
-                    NavigationBarItem(
+                    HomeNavItem(
+                        icon = BentoIcons.SlidersHorizontal,
+                        label = stringResource(R.string.settings_general_label),
                         selected = false,
                         onClick = onSettings,
-                        icon = { Icon(BentoIcons.SlidersHorizontal, contentDescription = null) },
-                        label = { Text(stringResource(R.string.settings_general_label)) },
-                        colors = navColors,
                     )
                 }
             }
         },
         topBar = {
-            TopAppBar(
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color.Transparent,
-                ),
-                title = {
-                    Column {
+            // Mockups v4 top row: white device pill (grow) + circular icon buttons.
+            // No device switcher exists, so the pill only becomes tappable (chevron,
+            // opens device manager) when more than one device is visible; the two
+            // circles carry the existing Bluetooth and device-settings actions.
+            val firstDevice = state.visibleProfiledDevices.firstOrNull()
+            val pillLabel = firstDevice?.label
+                ?: firstDevice?.model?.label
+                ?: state.profiles.firstOrNull()?.label
+                ?: stringResource(R.string.nav_home_title)
+            val multipleDevices = state.visibleProfiledDevices.size > 1
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .statusBarsPadding()
+                    .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Surface(
+                    shape = CircleShape,
+                    color = carefoldCardColor(),
+                    modifier = Modifier
+                        .weight(1f)
+                        .then(
+                            if (multipleDevices) {
+                                Modifier.clickable(onClick = onManageDevices)
+                            } else {
+                                Modifier
+                            }
+                        ),
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                    ) {
                         Text(
-                            text = stringResource(R.string.nav_home_title),
-                            style = MaterialTheme.typography.headlineLarge.copy(
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 36.sp,
-                                letterSpacing = (-0.6).sp,
+                            text = pillLabel,
+                            style = MaterialTheme.typography.titleMedium.copy(
+                                fontWeight = FontWeight.SemiBold,
+                                fontSize = 15.sp,
                             ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f, fill = false),
                         )
-                        val anyLive = state.visibleProfiledDevices.any { it.isLive }
-                        // White pill chip status (mockups v4)
-                        Surface(
-                            shape = CircleShape,
-                            color = carefoldCardColor(),
-                            modifier = Modifier.padding(top = 6.dp),
-                        ) {
-                            Text(
-                                text = stringResource(
-                                    if (anyLive) R.string.nav_home_connected else R.string.nav_home_not_connected
-                                ),
-                                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
-                                color = if (anyLive) {
-                                    Carefold.Teal
-                                } else {
-                                    MaterialTheme.colorScheme.onSurfaceVariant
-                                },
-                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp),
+                        if (multipleDevices) {
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Icon(
+                                imageVector = BentoIcons.ChevronDown,
+                                contentDescription = stringResource(R.string.general_manage_devices_action),
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(18.dp),
                             )
                         }
                     }
-                },
-                actions = {
-                    // Bluetooth status icon
-                    val btState = state.bluetoothIconState
-                    if (btState != OverviewViewModel.BluetoothIconState.HIDDEN) {
+                }
+
+                val btState = state.bluetoothIconState
+                CarefoldCircleButton(
+                    icon = BentoIcons.Bluetooth,
+                    contentDescription = stringResource(
+                        when (btState) {
+                            OverviewViewModel.BluetoothIconState.DISABLED ->
+                                R.string.overview_bluetooth_disabled_icon_cd
+                            OverviewViewModel.BluetoothIconState.CONNECTED ->
+                                R.string.overview_bluetooth_connected_icon_cd
+                            OverviewViewModel.BluetoothIconState.NEARBY ->
+                                R.string.overview_bluetooth_nearby_icon_cd
+                            else -> R.string.overview_bluetooth_open_cd
+                        }
+                    ),
+                    onClick = onBluetoothSettings,
+                    tint = if (btState == OverviewViewModel.BluetoothIconState.DISABLED) {
+                        MaterialTheme.colorScheme.error
+                    } else {
+                        MaterialTheme.colorScheme.onSurface
+                    },
+                )
+
+                CarefoldCircleButton(
+                    icon = BentoIcons.SlidersHorizontal,
+                    contentDescription = stringResource(
+                        if (firstDevice?.profileId != null) R.string.device_settings_open_cd
+                        else R.string.general_manage_devices_action
+                    ),
+                    onClick = {
+                        if (firstDevice?.profileId != null) onDeviceSettings(firstDevice)
+                        else onManageDevices()
+                    },
+                )
+
+                // Upgrade/donate stays reachable on free tiers as an extra circle.
+                val info = state.upgradeInfo
+                when {
+                    info.type == UpgradeRepo.Type.GPLAY && !info.isPro -> {
                         CarefoldCircleButton(
-                            icon = BentoIcons.Bluetooth,
-                            contentDescription = stringResource(
-                                when (btState) {
-                                    OverviewViewModel.BluetoothIconState.DISABLED -> R.string.overview_bluetooth_disabled_icon_cd
-                                    OverviewViewModel.BluetoothIconState.CONNECTED -> R.string.overview_bluetooth_connected_icon_cd
-                                    else -> R.string.overview_bluetooth_nearby_icon_cd
-                                }
-                            ),
-                            onClick = onBluetoothSettings,
-                            tint = when (btState) {
-                                OverviewViewModel.BluetoothIconState.DISABLED -> MaterialTheme.colorScheme.error
-                                else -> MaterialTheme.colorScheme.onSurface
-                            },
+                            icon = Icons.TwoTone.Stars,
+                            contentDescription = stringResource(R.string.general_upgrade_action),
+                            onClick = onUpgrade,
                         )
                     }
 
-                    // Upgrade/donate button based on type and pro status
-                    val info = state.upgradeInfo
-                    when {
-                        info.type == UpgradeRepo.Type.GPLAY && !info.isPro -> {
-                            CarefoldCircleButton(
-                                icon = Icons.TwoTone.Stars,
-                                contentDescription = stringResource(R.string.general_upgrade_action),
-                                onClick = onUpgrade,
-                            )
-                        }
-
-                        info.type == UpgradeRepo.Type.FOSS && !info.isPro -> {
-                            CarefoldCircleButton(
-                                icon = Icons.TwoTone.Stars,
-                                contentDescription = stringResource(R.string.general_donate_action),
-                                onClick = onUpgrade,
-                            )
-                        }
+                    info.type == UpgradeRepo.Type.FOSS && !info.isPro -> {
+                        CarefoldCircleButton(
+                            icon = Icons.TwoTone.Stars,
+                            contentDescription = stringResource(R.string.general_donate_action),
+                            onClick = onUpgrade,
+                        )
                     }
-                },
-            )
+                }
+            }
         },
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
     ) { innerPadding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = innerPadding + PaddingValues(horizontal = 0.dp, vertical = 4.dp),
+            contentPadding = innerPadding + PaddingValues(top = 10.dp, bottom = 16.dp),
         ) {
             // 1. Permission cards
             items(
@@ -503,6 +536,7 @@ fun OverviewScreen(
                         showDebug = state.isDebug,
                         now = state.now,
                         isCollapsed = isCollapsed,
+                        showHeader = index > 0,
                         batteryEstimate = state.estimateFor(device),
                         onToggleCollapse = if (isToggleable) {
                             { onToggleDeviceExpansion(device) }
@@ -566,6 +600,7 @@ fun OverviewScreen(
                                 isPro = state.upgradeInfo.isPro,
                                 showDebug = state.isDebug,
                                 now = state.now,
+                                showHeader = true,
                                 onAncModeChange = { mode -> onAncModeChange(device, mode) },
                                 onUpgrade = onUpgrade,
                                 onDeviceSettings = { onDeviceSettings(device) },
@@ -579,6 +614,30 @@ fun OverviewScreen(
     }
 }
 
+/** Icon-only bottom-nav item; [label] is the accessibility name. */
+@Composable
+private fun HomeNavItem(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
+    Box(
+        modifier = Modifier
+            .size(48.dp)
+            .selectable(selected = selected, role = Role.Tab, onClick = onClick)
+            .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = if (selected) Carefold.Lime else Color.White.copy(alpha = 0.55f),
+            modifier = Modifier.size(24.dp),
+        )
+    }
+}
+
 @Composable
 private fun PodDeviceCard(
     device: PodDevice,
@@ -586,6 +645,7 @@ private fun PodDeviceCard(
     showDebug: Boolean,
     now: Instant,
     isCollapsed: Boolean = false,
+    showHeader: Boolean = false,
     batteryEstimate: BatteryEstimate? = null,
     onToggleCollapse: (() -> Unit)? = null,
     onAncModeChange: (AapSetting.AncMode.Value) -> Unit,
@@ -613,6 +673,7 @@ private fun PodDeviceCard(
             onLinkCompanion = onLinkCompanion,
             companionLinkRequiredForVolume = companionLinkRequiredForVolume,
             onDismissCompanionLink = onDismissCompanionLink,
+            showHeader = showHeader,
         )
         device.model != PodModel.UNKNOWN -> SinglePodsCard(
             device = device, isPro = isPro, showDebug = showDebug, now = now,
@@ -628,6 +689,7 @@ private fun PodDeviceCard(
             onLinkCompanion = onLinkCompanion,
             companionLinkRequiredForVolume = companionLinkRequiredForVolume,
             onDismissCompanionLink = onDismissCompanionLink,
+            showHeader = showHeader,
         )
         else -> UnknownPodDeviceCard(device = device, showDebug = showDebug)
     }

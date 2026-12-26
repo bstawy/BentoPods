@@ -56,6 +56,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -249,12 +251,14 @@ fun PopUpContent(
                 Spacer(modifier = Modifier.height(20.dp))
 
                 // Lime pill Close.
+                val closeLabel = stringResource(R.string.general_close_action)
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(54.dp)
                         .clip(CircleShape)
                         .background(Carefold.Lime)
+                        .semantics { contentDescription = closeLabel }
                         .clickable(
                             role = Role.Button,
                             interactionSource = remember { MutableInteractionSource() },
@@ -264,7 +268,7 @@ fun PopUpContent(
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        text = stringResource(R.string.general_close_action),
+                        text = closeLabel,
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = Carefold.Ink,

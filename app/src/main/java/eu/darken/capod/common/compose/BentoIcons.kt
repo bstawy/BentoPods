@@ -127,4 +127,10 @@ object BentoIcons {
             lineTo(7f, 17f)
         }
     }
+
+    val ChevronDown: ImageVector by lazy {
+        lucideIcon("bento-chevron-down") {
+            moveTo(5f, 9f); lineTo(12f, 16f); lineTo(19f, 9f)
+        }
+    }
 }

@@ -709,6 +709,17 @@
     <string name="nav_home_title">AirPods</string>
     <string name="nav_home_connected">● Connected</string>
     <string name="nav_home_not_connected">Not connected</string>
+    <string name="home_case_charges_label">Case charges</string>
+    <string name="home_case_charges_approx_short">~%1$d more</string>
+    <string name="home_case_charges_at_least_short">%1$d+ more</string>
+    <string name="home_case_charges_less_than_one_short">&lt;1 more</string>
+    <string name="home_case_charges_empty_short">0 more</string>
+    <string name="home_case_charges_uncertain_short">Not sure</string>
+    <string name="home_full_charges_chip">Full charges</string>
+    <string name="home_overall_label">Overall</string>
+    <string name="home_noise_change_action">Change</string>
+    <string name="home_noise_change_cd">Change noise control mode</string>
+    <string name="overview_bluetooth_open_cd">Open Bluetooth settings</string>
 
     <!-- Widgets screen (BentoPods) -->
     <string name="widgets_screen_title">Widget</string>

@@ -9,6 +9,8 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -48,8 +50,11 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.dp
+import eu.darken.capod.R
 import eu.darken.capod.common.compose.Preview2
 import eu.darken.capod.common.theming.Carefold
 import eu.darken.capod.common.compose.PreviewWrapper
@@ -77,6 +82,7 @@ fun AncModeSelector(
     onModeSelected: (AapSetting.AncMode.Value) -> Unit,
     pendingMode: AapSetting.AncMode.Value? = null,
     enabled: Boolean = true,
+    homeStyle: Boolean = false,
 ) {
     if (supportedModes.isEmpty()) return
 
@@ -129,9 +135,56 @@ fun AncModeSelector(
         shape = CarefoldCardShape,
         color = carefoldTeal(),
     ) {
+      Column {
+        if (homeStyle) {
+            // Mockups v4 Home: teal Noise control card, current mode in huge type,
+            // ghost Change chip (cycles to the next supported mode), selector below.
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = 20.dp, end = 20.dp, top = 18.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.device_settings_noise_control_label),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = Color.White.copy(alpha = 0.75f),
+                    )
+                    Text(
+                        text = stringResource(currentMode.shortLabelRes()),
+                        style = MaterialTheme.typography.headlineMedium.copy(
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 30.sp,
+                            letterSpacing = (-0.5).sp,
+                        ),
+                        color = Color.White,
+                        maxLines = 1,
+                    )
+                }
+                val changeCd = stringResource(R.string.home_noise_change_cd)
+                Surface(
+                    shape = RoundedCornerShape(percent = 50),
+                    color = Color.White.copy(alpha = 0.22f),
+                    modifier = Modifier
+                        .semantics { contentDescription = changeCd }
+                        .clickable(enabled = enabled && supportedModes.size > 1) {
+                            val next = supportedModes[(currentIndex + 1).mod(supportedModes.size)]
+                            onModeSelected(next)
+                        },
+                ) {
+                    Text(
+                        text = stringResource(R.string.home_noise_change_action),
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+                        color = Color.White,
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp),
+                    )
+                }
+            }
+        }
         BoxWithConstraints(
             modifier = Modifier
-                .padding(horizontal = 14.dp, vertical = 14.dp)
+                .padding(horizontal = 14.dp, vertical = if (homeStyle) 10.dp else 14.dp)
                 .clip(TrackShape)
                 .background(Color.White.copy(alpha = 0.18f))
                 .height(TrackHeight),
@@ -188,6 +241,7 @@ fun AncModeSelector(
                 }
             }
         }
+      }
     }
 }
 

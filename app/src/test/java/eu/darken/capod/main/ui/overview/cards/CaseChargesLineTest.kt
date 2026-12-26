@@ -16,7 +16,8 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.Density
@@ -68,12 +69,14 @@ class CaseChargesLineTest : BaseComposeRobolectricTest() {
         }
     }
 
+    // Mockups v4 card shows "~2 more" + "Full charges" chip; the full sentence
+    // is the content description of the short count, adequacy its state description.
     private fun assertLineDisplayed(text: String) {
-        composeRule.onNodeWithText(text).performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithContentDescription(text).performScrollTo().assertIsDisplayed()
     }
 
     private fun assertAdequacy(line: String, expected: Int) {
-        composeRule.onNodeWithText(line).assert(
+        composeRule.onNodeWithContentDescription(line).assert(
             SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, context.getString(expected))
         )
     }
@@ -90,9 +93,9 @@ class CaseChargesLineTest : BaseComposeRobolectricTest() {
     fun `a model without published case figures gets no line`() {
         setCard(device(case = 0.60f, model = PodModel.POWERBEATS_PRO))
 
-        composeRule.onAllNodesWithText(charges(2)).assertCountEquals(0)
-        composeRule.onAllNodesWithText(charges(1)).assertCountEquals(0)
-        composeRule.onAllNodesWithText(context.getString(R.string.battery_case_charges_less_than_one))
+        composeRule.onAllNodesWithContentDescription(charges(2)).assertCountEquals(0)
+        composeRule.onAllNodesWithContentDescription(charges(1)).assertCountEquals(0)
+        composeRule.onAllNodesWithContentDescription(context.getString(R.string.battery_case_charges_less_than_one))
             .assertCountEquals(0)
     }
 
@@ -136,7 +139,7 @@ class CaseChargesLineTest : BaseComposeRobolectricTest() {
         setCard(device(case = 0f))
 
         assertLineDisplayed(context.getString(R.string.battery_case_charges_empty))
-        composeRule.onAllNodesWithText(context.getString(R.string.battery_case_charges_less_than_one))
+        composeRule.onAllNodesWithContentDescription(context.getString(R.string.battery_case_charges_less_than_one))
             .assertCountEquals(0)
     }
 
@@ -157,7 +160,7 @@ class CaseChargesLineTest : BaseComposeRobolectricTest() {
         }
 
         assertLineDisplayed(charges(2))
-        assertLineDisplayed("60%")
+        composeRule.onNodeWithText("60%").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -167,7 +170,7 @@ class CaseChargesLineTest : BaseComposeRobolectricTest() {
         }
 
         assertLineDisplayed(charges(2))
-        assertLineDisplayed("60%")
+        composeRule.onNodeWithText("60%").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -177,6 +180,6 @@ class CaseChargesLineTest : BaseComposeRobolectricTest() {
         }
 
         assertLineDisplayed(charges(2))
-        assertLineDisplayed("60%")
+        composeRule.onNodeWithText("60%").performScrollTo().assertIsDisplayed()
     }
 }
